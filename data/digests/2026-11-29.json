@@ -1,0 +1,192 @@
+{
+  "date": "2026-11-29",
+  "generated_at": "2026-11-28T21:48:30+00:00",
+  "candidates": {
+    "hackernews": 30,
+    "hf_daily": 60,
+    "arxiv": 18
+  },
+  "usage": {
+    "input_tokens": 21428,
+    "output_tokens": 3584,
+    "calls": 2,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "items": [
+    {
+      "id": "hn:50672565",
+      "title": "Google's DeepCrossAttention achieves comparable model quality up to 3x faster",
+      "url": "https://research.google/blog/supercharging-transformer-residual-connections/",
+      "category": "LLM",
+      "published": "2026-11-27",
+      "sources": [
+        "hackernews"
+      ],
+      "signals": {
+        "hn_points": 572,
+        "hn_comments": 198
+      },
+      "links": {
+        "hn": "https://news.ycombinator.com/item?id=50672565"
+      },
+      "media": {
+        "type": "image",
+        "url": "https://storage.googleapis.com/gweb-research2023-media/images/HO_previewImage1.width-800.format-jpeg.jpg"
+      },
+      "headline": "DeepCrossAttention은 residual connection을 depth-wise attention으로 일반화해, 같은 품질에 최대 3배 빠르게 도달한다",
+      "tldr": "표준 residual connection은 이전 layer 표현을 모두 같은 가중치로 더하기 때문에, 깊은 네트워크에서는 앞 layer 정보가 희석된다. DCA는 token마다 이전 layer 출력들을 학습된 가중치와 depth 방향 cross-attention으로 동적으로 조합한다. 그 결과 parameter는 거의 늘지 않으면서 같은 품질에 최대 3배 빨리 도달한다.",
+      "key_points": [
+        "학습 가능한 정적 base에 input-dependent projection을 더해 token별 mixing weight를 만들고, 이전 layer embedding들에 대해 split Q/K/V depth-wise attention을 수행한다.",
+        "C4와 LM1B에서 표준 transformer의 성능에 최대 5배 적은 training step으로 도달했고, LM1B에서 perplexity <14를 달성하는 데 표준 모델은 42 layer, DCA는 30 layer면 충분했다(depth·parameter 29% 감소).",
+        "ICML 2025 논문을 소개하는 블로그 글이며, 제공된 텍스트에는 학습 속도 외의 실제 wall-clock 추론 오버헤드 수치가 없다."
+      ],
+      "efficiency": "같은 품질 기준으로 학습 step은 최대 5배, parameter는 최대 30-40% 줄어들며, 추가되는 parameter는 무시할 만한 수준이라고 한다.",
+      "tags": [
+        "residual-connections",
+        "architecture",
+        "training-efficiency"
+      ]
+    },
+    {
+      "id": "arxiv:2611.21072",
+      "title": "Sage S2.1 Flash Technical Report",
+      "url": "https://arxiv.org/abs/2611.21072",
+      "category": "LLM",
+      "published": "2026-11-17",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 102,
+        "github_stars": 38
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2611.21072",
+        "hf": "https://huggingface.co/papers/2611.21072",
+        "code": "https://github.com/InternLM/Sage-S2.1-Flash"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/638ef0b0c67af472d31674a6/R1BfWUInYLA2dtqRkJ8pW.mp4"
+      },
+      "headline": "320B MoE Sage S2.1 Flash가 OfficeQA Pro, MLE-bench Lite 등 agent·과학 벤치마크에서 1위를 기록했다",
+      "tldr": "과학적 근거를 추론하고 인터랙티브 환경에서 행동하는 범용 320B mixture-of-experts 모델이다. 분자 그래프, 생물학 서열, 스펙트럼 전용 encoder를 두고, 실행 결과로 검증 가능한 tool use·search·coding 환경에서 agent 능력을 학습했다. 7개 도메인 33개 벤치마크로 평가했다.",
+      "key_points": [
+        "modality별 encoder와 projector가 분자·서열·스펙트럼(순서 있는 측정 patch) 표현을 공유 backbone의 입력 공간에 매핑하고, backbone은 이를 텍스트·이미지와 함께 처리한다.",
+        "5개 baseline과 비교해 OfficeQA Pro(72.2), MLE-bench Lite(90.3 HumanRank), Harvey LAB, SpreadsheetBench 2에서 1위, OSWorld-Verified(85.2), WebArena-Verified(67.6), DeepResearch Bench II(54.2)에서 2위를 했다.",
+        "activated parameter 수와 추론 비용은 초록에 나오지 않는다."
+      ],
+      "efficiency": "효율이 목적인 연구는 아니며, 'Flash'라는 이름과 MoE 구조에도 불구하고 활성 parameter나 속도에 대한 수치는 제공되지 않는다.",
+      "tags": [
+        "mixture-of-experts",
+        "agents",
+        "scientific-multimodal"
+      ]
+    },
+    {
+      "id": "arxiv:2611.12068",
+      "title": "MIRIX-2.0: Multi-Agent Memory System",
+      "url": "https://arxiv.org/abs/2611.12068",
+      "category": "LLM",
+      "published": "2026-11-16",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 58,
+        "github_stars": 3521
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2611.12068",
+        "hf": "https://huggingface.co/papers/2611.12068",
+        "code": "https://github.com/Mirix-AI/MIRIX"
+      },
+      "media": {
+        "type": "image",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/6667e801fd95ddf66cac84ff/tn-IJw9hmtGQDCVvxxxM0.gif"
+      },
+      "headline": "MIRIX-2.0은 budget이 정해진 retrieval로 LongMemEval-S에서 최강 baseline을 14.3점 앞섰다",
+      "tldr": "LLM agent의 장기 기억은 parametric 방식이면 학습이 필요하고, consolidation을 하면 세부 정보가 사라지며, 기록을 전부 보관하면 검색 비용이 계속 커진다. MIRIX-2.0은 6개 typed memory agent가 전체 기록을 보존하고, provenance hypergraph로 이를 색인하며, 명시적 budget 안에서만 retrieval을 수행한다. 5개 QA 벤치마크 중 4개에서 비교 시스템 가운데 가장 정확했다.",
+      "key_points": [
+        "전체 기록을 system of record로 남기고, AutoDream이 write path 밖에서 중복 anchor를 병합하고 task session을 skill로 증류하되 기록 자체는 다시 쓰지 않는다.",
+        "LoCoMo 91.4%, LongMemEval-S 72.6%를 기록했고, MetaClaw-Bench에서는 49.2%로 MetaClaw skill library(44.0%)를 앞섰다.",
+        "HyperMem 대비 속도 우위와 document QA 수치(single-hop +31.0, multi-hop +22.0점)는 AutoDream을 끈 설정에서 얻은 결과다."
+      ],
+      "efficiency": "retrieval budget이 고정되어 있어 질문 하나가 살펴보는 evidence 양이 history 길이와 함께 늘지 않고, AutoDream을 끈 설정에서는 5개 timed 벤치마크 모두에서 HyperMem보다 빠르게 답했다(구체적 배율은 제시되지 않음).",
+      "tags": [
+        "agent-memory",
+        "retrieval",
+        "long-context"
+      ]
+    },
+    {
+      "id": "arxiv:2611.29338",
+      "title": "A Glimpse of Training VLMs as Foundation Models for Robotic Manipulation",
+      "url": "https://arxiv.org/abs/2611.29338",
+      "category": "VLA",
+      "published": "2026-11-24",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 46,
+        "github_stars": 36
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2611.29338",
+        "hf": "https://huggingface.co/papers/2611.29338",
+        "code": "https://github.com/Hugo-AGI/nanoAstra"
+      },
+      "media": null,
+      "headline": "nanoAstra-9B는 RoboTwin 2.0에서 zero-shot 17.8%를 기록했고 streaming 실행으로 로봇 idle time을 6.9%까지 줄였다",
+      "tldr": "GPT-6 Astra의 robot control 일반화 능력을 재현하는 방법을 찾기 위해, VLM을 manipulation foundation model로 학습하는 nanoAstra를 제안한다. 재사용 가능한 parameterized action primitive로 행동을 표현하는 semantic action modeling과 capability-preserving SFT를 결합했다. 학습에는 5,000시간 이상의 로봇 데이터와 일반 VQA 데이터를 함께 사용했다.",
+      "key_points": [
+        "CP-SFT는 로봇 전용 system prompt로 출력을 구조화된 action space에 묶어, 적응을 로봇 맥락에 집중시키고 사전학습된 일반 능력의 손상을 최소화한다.",
+        "RoboTwin 2.0 randomized 벤치마크에서 nanoAstra-9B가 zero-shot 17.8% 성공률로 VLA, WAM baseline과 비슷한 크기의 VLM들을 크게 앞섰다.",
+        "절대 성공률은 아직 17.8%로 낮고, 결과는 시뮬레이션 벤치마크 기준이다."
+      ],
+      "efficiency": "단일 H20 GPU에서 추론이 동작 실행보다 빨라 추론과 동작을 겹치는 streaming 실행이 가능하며, 이로써 로봇 idle time이 35.0%에서 6.9%로 줄었다.",
+      "tags": [
+        "vla",
+        "robotic-manipulation",
+        "vlm-finetuning"
+      ]
+    },
+    {
+      "id": "arxiv:2611.24636",
+      "title": "Clover-35B-A3B-Preview Technical Report",
+      "url": "https://arxiv.org/abs/2611.24636",
+      "category": "LLM",
+      "published": "2026-11-23",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 45,
+        "github_stars": 170
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2611.24636",
+        "hf": "https://huggingface.co/papers/2611.24636",
+        "code": "https://github.com/DiffuSpace/Clover-35B-A3B-Preview"
+      },
+      "media": null,
+      "headline": "35B-A3B MoE diffusion LM Clover는 GB300 한 장에서 680 tok/s를 내며 SWE-bench Verified 73.6을 기록했다",
+      "tldr": "thinking mode를 지원하는 MoE diffusion language model로, 총 35B parameter 중 3B만 활성화된다. Gated Delta Networks를 block diffusion에 맞게 적응시켜, 이전 context는 recurrent memory로 유지하고 현재 block 안에서는 bidirectional softmax attention을 쓴다. 평가한 7개 agent 지표 모두에서 선두였다.",
+      "key_points": [
+        "historical memory readout이 현재 block token들과 같은 softmax 안에서 경쟁하며, 학습 가능한 block-size calibration과 zero-init right-context convolution branch를 추가했다.",
+        "SWE-bench Verified 73.6, Terminal-Bench 2.1 51.7을 기록했고, decision-model variant는 내부 500개 group에서 joint prediction으로 질문 정확도를 90.37%에서 93.88%로 올렸다.",
+        "680 tok/s는 내부 agent workload에서 BF16, batch size 1 조건으로 측정한 수치라 외부 재현은 확인되지 않았다."
+      ],
+      "efficiency": "활성 parameter가 3B뿐이고 block diffusion으로 병렬 생성을 하므로 단일 GB300에서 680 tok/s에 이르며, 관련 질문 여러 개를 한 번의 denoising pass로 답할 수 있다.",
+      "tags": [
+        "diffusion-lm",
+        "mixture-of-experts",
+        "linear-attention",
+        "fast-decoding"
+      ]
+    }
+  ]
+}
