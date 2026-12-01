@@ -1,16 +1,17 @@
 name: Daily digest
 
 on:
-  # GitHub starts scheduled runs for this repository hours late and drops many of them, so a single
-  # daily time cannot be relied on. Instead a run is scheduled every hour: the first one that
-  # actually starts after midnight KST writes the day's digest, and every later one that day stops
-  # in the `check` job after a few seconds (no Claude call, no deploy).
+  # GitHub starts scheduled runs for this repository only two or three times a day, hours late and
+  # at unpredictable times, so "run at 7 am" cannot be relied on. Instead a run is requested every
+  # hour and a day's digest may be written from 15:00 KST the day before (DIGEST_LEAD_HOURS): the
+  # first run that actually starts in that window writes it, so it is there by morning. Every
+  # other run stops in the `check` job after a few seconds (no Claude call, no deploy).
   schedule:
     - cron: "23 * * * *"
   workflow_dispatch:
     inputs:
       force:
-        description: "Regenerate today's digest even if it already exists"
+        description: "Regenerate the current digest even if it already exists"
         type: boolean
         default: false
   push: # code or data changed: rebuild and redeploy the site (no Claude call)
@@ -35,6 +36,8 @@ jobs:
     if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    env:
+      DIGEST_LEAD_HOURS: ${{ vars.DIGEST_LEAD_HOURS }}
     outputs:
       run: ${{ steps.today.outputs.run }}
     steps:
@@ -42,7 +45,7 @@ jobs:
       - id: today
         name: Is there anything to do?
         run: |
-          file="data/digests/$(TZ=Asia/Seoul date +%F).json"
+          file="data/digests/$(python3 -m agent.digest --print-date).json"
           if [ "${{ github.event_name }}" = "schedule" ] && [ -f "$file" ]; then
             echo "$file already exists - nothing to do."
             echo "run=false" >> "$GITHUB_OUTPUT"
@@ -63,6 +66,7 @@ jobs:
       CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
       DIGEST_ITEMS: ${{ vars.DIGEST_ITEMS }}
       DIGEST_LANGUAGE: ${{ vars.DIGEST_LANGUAGE }}
+      DIGEST_LEAD_HOURS: ${{ vars.DIGEST_LEAD_HOURS }}
       SITE_TITLE: ${{ vars.SITE_TITLE }}
       SITE_TAGLINE: ${{ vars.SITE_TAGLINE }}
     steps:
@@ -82,7 +86,7 @@ jobs:
         if: github.event_name != 'push' && env.ANTHROPIC_API_KEY == '' && env.CLAUDE_CODE_OAUTH_TOKEN != ''
         run: npm install -g @anthropic-ai/claude-code
 
-      - name: Generate today's digest
+      - name: Generate the digest
         if: github.event_name != 'push'
         run: python -m agent.digest ${{ inputs.force && '--force' || '' }}
 
@@ -96,7 +100,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "digest: $(TZ=Asia/Seoul date +%F)"
+          git commit -m "digest: $(python -m agent.digest --print-date)"
           git push
 
       - id: pages

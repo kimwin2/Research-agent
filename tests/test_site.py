@@ -95,6 +95,18 @@ class ReadableTests(unittest.TestCase):
         self.assertEqual(picked[0].media, image)
 
 
+class TargetDateTests(unittest.TestCase):
+    def test_next_days_digest_opens_at_three_in_the_afternoon_kst(self):
+        from datetime import date, datetime, timezone
+
+        def at(hour_utc: int) -> date:
+            return digest.target_date(datetime(2026, 11, 30, hour_utc, 30, tzinfo=timezone.utc))
+
+        self.assertEqual(at(5), date(2026, 11, 30))  # 14:30 KST -> still today's
+        self.assertEqual(at(6), date(2026, 12, 1))  # 15:30 KST -> tomorrow's
+        self.assertEqual(at(23), date(2026, 12, 1))  # 08:30 KST on Dec 1 -> Dec 1
+
+
 class ContentTests(unittest.TestCase):
     def test_page_text_prefers_article_and_skips_scripts(self):
         body = "word " * 150

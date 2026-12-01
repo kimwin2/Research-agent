@@ -20,6 +20,12 @@ def _int(name: str, default: int) -> int:
 ITEMS_PER_DAY = _int("DIGEST_ITEMS", 5)
 LANGUAGE = os.environ.get("DIGEST_LANGUAGE", "").strip() or "Korean"
 TIMEZONE = ZoneInfo(os.environ.get("DIGEST_TIMEZONE", "").strip() or "Asia/Seoul")
+# A day's digest may be written this many hours before that day starts (like a morning paper
+# printed the evening before). GitHub starts scheduled runs only a few times a day at
+# unpredictable hours, so "write it at 7 am" does not work; with a 9-hour lead any run between
+# 15:00 the day before and 15:00 on the day itself produces it, which in practice means it is
+# there by morning.
+LEAD_HOURS = _int("DIGEST_LEAD_HOURS", 9)
 
 # --- Claude ----------------------------------------------------------------
 MODEL = os.environ.get("CLAUDE_MODEL", "").strip() or "claude-opus-5-5"

@@ -1,7 +1,7 @@
 """Build one day's digest: collect candidates -> Claude picks the best -> Claude writes TL;DRs.
 
-    python -m agent.digest              # today's digest (skipped if it already exists)
-    python -m agent.digest --force      # regenerate today's digest
+    python -m agent.digest              # the current digest (skipped if it already exists)
+    python -m agent.digest --force      # regenerate it
     python -m agent.digest --dry-run    # only list the candidates, no Claude call
 """
 
@@ -12,7 +12,7 @@ import json
 import os
 import sys
 from dataclasses import dataclass
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from urllib.parse import urlparse
 
 from . import config, llm
@@ -254,14 +254,24 @@ def write_step_summary(digest: dict) -> None:
         handle.write("\n".join(lines) + "\n")
 
 
+def target_date(now: datetime | None = None) -> date:
+    """The date of the digest to write now: the local date `LEAD_HOURS` from now."""
+    now = now or datetime.now(timezone.utc)
+    return (now.astimezone(config.TIMEZONE) + timedelta(hours=config.LEAD_HOURS)).date()
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--date", help="digest date, YYYY-MM-DD (default: today in DIGEST_TIMEZONE)")
+    parser.add_argument("--date", help="digest date, YYYY-MM-DD (default: see target_date)")
+    parser.add_argument("--print-date", action="store_true", help="print the default date and exit")
     parser.add_argument("--force", action="store_true", help="overwrite an existing digest")
     parser.add_argument("--dry-run", action="store_true", help="list candidates without calling Claude")
     args = parser.parse_args()
 
-    day = date.fromisoformat(args.date) if args.date else datetime.now(config.TIMEZONE).date()
+    day = date.fromisoformat(args.date) if args.date else target_date()
+    if args.print_date:
+        print(day.isoformat())
+        return 0
     path = config.DIGEST_DIR / f"{day.isoformat()}.json"
     if path.exists() and not (args.force or args.dry_run):
         print(f"{path.name} already exists - nothing to do (use --force to regenerate).")
