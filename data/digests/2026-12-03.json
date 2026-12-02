@@ -1,0 +1,196 @@
+{
+  "date": "2026-12-03",
+  "generated_at": "2026-12-02T21:42:49+00:00",
+  "candidates": {
+    "hackernews": 30,
+    "hf_daily": 60,
+    "arxiv": 20
+  },
+  "usage": {
+    "input_tokens": 21887,
+    "output_tokens": 3261,
+    "calls": 2,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "items": [
+    {
+      "id": "hn:50717029",
+      "title": "Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
+      "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
+      "category": "Systems",
+      "published": "2026-12-01",
+      "sources": [
+        "hackernews"
+      ],
+      "signals": {
+        "hn_points": 453,
+        "hn_comments": 201
+      },
+      "links": {
+        "hn": "https://news.ycombinator.com/item?id=50717029"
+      },
+      "media": {
+        "type": "image",
+        "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache/og.png"
+      },
+      "headline": "Claude의 5분 prompt cache TTL 때문에 coding agent 비용의 23.1%가 휴식 후 cache 재작성에 쓰였다.",
+      "tldr": "Requesty가 30일간의 coding-agent 트래픽을 분석해, 개발자가 자리를 비운 사이 만료된 prompt cache를 다시 만드는 비용을 측정했다. cache 단가 배수는 두 회사가 같지만 기본 TTL이 Claude는 5분, GPT는 30분이라서 낭비되는 비용 비중이 Claude 23.1%, GPT 9.3%로 크게 갈렸다.",
+      "key_points": [
+        "cache read는 0.05x, write는 1.25x로 두 회사가 같아서, TTL이 만료되면 다음 turn은 전체 prefix를 warm read 대비 25배 가격에 다시 쓴다.",
+        "5~30분 휴식에서 잃는 비용은 Claude 15.2%, GPT 0.8%이고, 210K-token Opus 5.5 세션에서 8분만 쉬어도 $0.04 read가 $1.05 write로 바뀐다.",
+        "30분을 넘는 휴식에서는 두 모델의 손실이 비슷하며(7.8% vs 8.5%), 대부분의 도구가 Claude의 1시간 TTL 옵션(2.0x write)을 거의 쓰지 않는다는 점이 원인이다."
+      ],
+      "efficiency": "5~30분 휴식 구간의 cache 만료를 막으면(예: 1시간 TTL 사용) Claude coding bill의 최대 15.2%를 아낄 수 있다.",
+      "tags": [
+        "prompt-caching",
+        "inference-cost",
+        "coding-agents"
+      ]
+    },
+    {
+      "id": "arxiv:2612.02442",
+      "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+      "url": "https://arxiv.org/abs/2612.02442",
+      "category": "LLM",
+      "published": "2026-12-02",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 139,
+        "github_stars": 79
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.02442",
+        "hf": "https://huggingface.co/papers/2612.02442",
+        "code": "https://github.com/microsoft/FreeHand"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/62d18eb81e36881a57f29bf4/z6vSw_bPopv0WX5rjQ7th.mp4"
+      },
+      "headline": "결정을 모델에 맡기는 최소주의 harness Freehand가 first-party harness보다 정확하고, 싸고, 빠르다.",
+      "tldr": "기존 agent harness는 prompt, tool, timeout, compaction을 미리 정해 두는데, 이것이 frontier 모델에는 오히려 족쇄가 된다고 주장한다. Freehand는 모델에 shell, 자체 memory, meter만 주고 나머지는 모델이 직접 결정하게 하며, 11개 설정 모두에서 Codex, Claude Code, Gemini CLI를 이겼다.",
+      "key_points": [
+        "핵심 원칙은 shell, 모델 자체 memory, 비용 meter만 제공하고 workflow와 timeout은 고정하지 않는 것이다.",
+        "5개 도메인과 3개 frontier 모델 계열에서 first-party harness보다 평균 5.1점 높았고, 비용은 49% 낮았으며, 다른 harness들은 17~62% 더 오래 걸렸다.",
+        "하위 tier 모델에서는 first-party harness가 다시 앞서므로, 이 효과는 강한 모델에 한정된다."
+      ],
+      "efficiency": "같은 작업을 49% 낮은 비용으로 처리하고, 다른 harness보다 17~62% 빨리 끝낸다.",
+      "tags": [
+        "agent-harness",
+        "llm-agents",
+        "cost-reduction"
+      ]
+    },
+    {
+      "id": "arxiv:2611.24578",
+      "title": "BaseRSI: Recursive Self-Improvement of a Base Vision-Language Model via Training-Free Harness Internalization",
+      "url": "https://arxiv.org/abs/2611.24578",
+      "category": "VLM",
+      "published": "2026-11-30",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 83,
+        "github_stars": 40
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2611.24578",
+        "hf": "https://huggingface.co/papers/2611.24578",
+        "code": "https://github.com/beita6969/BaseRSI"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/67a71c87378fb80128b5f483/VAEpsN_5jV8Rx8oLMVbuJ.mp4"
+      },
+      "headline": "BaseRSI는 harness가 주는 이득을 training-free edit으로 VLM weight에 반복해서 새겨 넣는다.",
+      "tldr": "recursive self-improvement(RSI)의 이득이 harness에만 머물고 base model에는 남지 않는 문제를 다룬다. BaseRSI는 block별 activation 차이로 지도하는 ReGap과, 이를 소수의 key-value neuron에 regression으로 써 넣는 ReKey를 써서 forward pass만으로 harness를 weight에 내재화하고, 10개 visual reasoning benchmark에서 성능을 높였다.",
+      "key_points": [
+        "ReGap은 harness가 각 transformer block에서 만드는 activation 차이를 신호로 삼아, 그 block의 weight를 저차원 subspace 안에서 갱신한다.",
+        "10개 visual reasoning benchmark의 in-distribution과 held-out 양쪽에서 일관되게 향상됐다고 하지만, 초록에 구체적 수치는 없다.",
+        "서로 다른 위치에 쓴 edit들은 refitting 없이 하나의 checkpoint로 합칠 수 있다."
+      ],
+      "efficiency": "gradient training 없이 forward pass만으로 개선을 weight에 반영하므로, 추론 때 harness를 돌리는 비용을 없앨 수 있다(정량 수치는 없음).",
+      "tags": [
+        "model-editing",
+        "self-improvement",
+        "vlm",
+        "training-free"
+      ]
+    },
+    {
+      "id": "arxiv:2611.26444",
+      "title": "Mind2Act World: A Diagnostic Benchmark for Embodied Mind, Physical Action, and Mind-Action Composition in Robotic Manipulation",
+      "url": "https://arxiv.org/abs/2611.26444",
+      "category": "VLA",
+      "published": "2026-11-20",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 57,
+        "github_stars": 56
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2611.26444",
+        "hf": "https://huggingface.co/papers/2611.26444",
+        "code": "https://github.com/Mind2Act/Mind2Act_World"
+      },
+      "media": null,
+      "headline": "가장 강한 agent도 reasoning과 실행을 함께 요구하는 Mind2Act task에서는 12.0%만 성공한다.",
+      "tldr": "기존 benchmark로는 로봇 manipulation 실패가 reasoning 때문인지, 실행 때문인지, 둘의 결합 때문인지 구분할 수 없다. Mind2Act World는 30개 task, 180개 configuration을 Mind, Act, Mind2Act 세 view로 나눠 진단하며, 한 view에서 잘해도 결합 task로는 이어지지 않는다는 결과를 보였다.",
+      "key_points": [
+        "Mind는 과거 관찰에 기반한 결정을, Act는 정밀하고 제때 하는 실행을, Mind2Act는 둘을 closed-loop로 결합하는 능력을 평가하고, diagnosis harness가 실패 원인을 이 셋 중 하나로 귀속시킨다.",
+        "가장 강한 agent의 성공률은 Mind 52.7%, Act 39.0%이지만 Mind2Act에서는 12.0%에 그친다.",
+        "시뮬레이션 기반 benchmark이며, multimodal agent는 지속적 접촉에 약하고 end-to-end VLA·WAM은 task state를 거의 유지하지 못한다."
+      ],
+      "efficiency": "효율화 연구는 아니지만, 경량 VLA를 설계할 때 task state를 유지하는 memory 모듈이 병목이 될 수 있음을 보여 준다.",
+      "tags": [
+        "vla",
+        "benchmark",
+        "robotic-manipulation"
+      ]
+    },
+    {
+      "id": "arxiv:2611.37375",
+      "title": "LightDecision-1: An Open-Vocabulary Probabilistic Multimodal Decision Model",
+      "url": "https://arxiv.org/abs/2611.37375",
+      "category": "VLA",
+      "published": "2026-11-30",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 50,
+        "github_stars": 36
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2611.37375",
+        "hf": "https://huggingface.co/papers/2611.37375",
+        "code": "https://github.com/LightDecision/lightdecision-1"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/687f853bb39262ba84f3eeff/ZigzS0jrdJg73e4Gera8Q.mp4"
+      },
+      "headline": "LightDecision-1은 forward pass 한 번으로 가변 option 집합에 대한 확률을 내는 System-1 결정 모델이다.",
+      "tldr": "기존 System-1 결정 모델은 vocabulary token을 재사용해 표현을 훼손할 수 있고, option 순서에 민감하며, option이 많아지면 잘 확장되지 않는다. 4B와 27B 모델은 option마다 branch를 두고 permutation-equivariant attention head로 option들을 함께 비교하며, SFT 뒤 RL로 calibration을 높였다.",
+      "key_points": [
+        "각 option을 같은 multimodal state와 query를 공유하는 별도 branch로 encode하고, permutation-equivariant head로 비교해 option 순서를 바꿔도 각 option의 확률이 유지된다.",
+        "27B 모델은 GameWorld progress 41.33%, EmbodiedBench-Habitat success 48.67%로 가장 강한 baseline을 각각 5.3점, 1.3점 앞섰다.",
+        "option은 자연어로 주어지는 행동이나 답이며, Habitat에서의 개선 폭은 작다."
+      ],
+      "efficiency": "forward pass 한 번으로 결정해 sub-second latency와 inference speedup을 얻었다고 하지만, 구체적인 배수는 제시하지 않았다.",
+      "tags": [
+        "visual-agents",
+        "decision-model",
+        "low-latency",
+        "vlm"
+      ]
+    }
+  ]
+}
