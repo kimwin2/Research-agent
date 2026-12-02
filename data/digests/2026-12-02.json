@@ -1,0 +1,192 @@
+{
+  "date": "2026-12-02",
+  "generated_at": "2026-12-02T00:00:00+00:00",
+  "candidates": {
+    "hackernews": 30,
+    "hf_daily": 60,
+    "arxiv": "failed: HTTPError"
+  },
+  "usage": {
+    "input_tokens": 20053,
+    "output_tokens": 3444,
+    "calls": 2,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "items": [
+    {
+      "id": "hn:50718402",
+      "title": "Amazon Ergo: A fast, cost-effective open-weights model",
+      "url": "https://www.aboutamazon.com/amazon-ergo",
+      "category": "LLM",
+      "published": "2026-12-01",
+      "sources": [
+        "hackernews"
+      ],
+      "signals": {
+        "hn_points": 823,
+        "hn_comments": 357
+      },
+      "links": {
+        "hn": "https://news.ycombinator.com/item?id=50718402"
+      },
+      "media": {
+        "type": "image",
+        "url": "https://assets.aboutamazon.com/dims4/default/2949f79/2147483647/strip/true/crop/2000x1000+0+63/resize/1200x600!/quality/90/?url=https%3A%2F%2Fassets.aboutamazon.com%2F06%2F6f%2Ff4da98dd4557afc36ebf304929a7%2Fergo-hyphen.jpg"
+      },
+      "headline": "Amazon이 agentic coding용 open-weights 모델 Ergo를 공개했고, 미국 open-weights 모델 중 coding 1위를 주장한다",
+      "tldr": "Amazon이 enterprise agent와 software 개발을 겨냥한 agentic reasoning 모델 Ergo를 open-weights로 공개했다. 빠르고 저렴하다고 내세우며, 공개한 coding 벤치마크 7개 모두에서 미국 open-weights 모델 중 1위, 전체 open-weights 모델 중 1~2위라고 밝혔다.",
+      "key_points": [
+        "학습에서 제외한 Amazon 내부 실업무 과제(retail부터 chip design까지) held-out 평가에서 다른 open-weights 모델과 이전 세대 closed 모델(GPT-5.5, Opus 4.8)을 모두 앞섰다고 주장한다.",
+        "DeepSWE 74.2(Kimi K3.1 Pro 77.9에 이은 2위), 내부 FMR-Bench AI SWE 65.4(Kimi 58.6)를 기록했다.",
+        "현세대 closed 모델에는 뒤처지고(FMR-Bench 기준 Opus 5.5 85.3, GPT-6 Astra 80.8), Terminal-Bench Science 0.1은 21.3으로 4위에 그쳤으며, 대부분 수치는 Amazon 자체 측정이다.",
+        "'가장 빠르고 저렴한 모델 중 하나'라고 하지만 원문에는 속도, 가격, 파라미터 수치가 없다."
+      ],
+      "efficiency": "저비용·고속을 내세우지만 원문에 latency, 가격, 모델 크기 수치가 없어 효율은 확인할 수 없고, 다만 open-weights라 직접 호스팅과 fine-tuning이 가능하다.",
+      "tags": [
+        "open-weights",
+        "agentic-coding",
+        "llm-release"
+      ]
+    },
+    {
+      "id": "arxiv:2611.34821",
+      "title": "LoopTitan: What Does Parameter Revisit Buy a Mixture-of-Experts?",
+      "url": "https://arxiv.org/abs/2611.34821",
+      "category": "LLM",
+      "published": "2026-12-01",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 92,
+        "github_stars": 175
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2611.34821",
+        "hf": "https://huggingface.co/papers/2611.34821",
+        "code": "https://github.com/datamllab/LoopTitan"
+      },
+      "media": {
+        "type": "image",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/6232a27c08bcea929181ceca/Mu7HWropaC0K7BOqSBI0f.png"
+      },
+      "headline": "Looped MoE의 성능 향상은 parameter revisit 자체가 아니라 network shape, optimizer, 추가 compute에서 나온다",
+      "tldr": "Looped MoE가 같은 예산에서 standard MoE보다 좋다는 기존 보고는 parameter revisit을 다른 설계 선택과 섞어서 비교했다. 저자들이 revisit만 뺀 control과 맞춰 비교하자 revisit 자체의 이득은 거의 없었고, 이를 바탕으로 더 강한 baseline인 LoopTitan-Base를 제안했다.",
+      "key_points": [
+        "예산을 맞춘 조건에서 non-revisit control이 이득을 모두 유지했고, 대부분은 network shape(층을 늘리고 층당 expert를 줄이는 것)에서, 나머지는 residual scale에서 나왔다.",
+        "residual scale은 revisit되는 층의 learning rate를 낮추는 효과임을 증명했는데, AdamW에서는 도움이 되지만 층별 step size를 거의 같게 유지하는 Muon에서는 효과가 사라진다.",
+        "같은 parameter에서 compute를 늘리면 visit 1회 추가가 expert 2배보다 낫지만, Muon에서는 같은 parameter·compute의 더 깊은 standard MoE가 그 이득의 90.2%를 얻으며, 이 보고서는 Phase 1 단계다."
+      ],
+      "efficiency": "looping 구조 없이 standard MoE를 더 깊고 좁게 만들고 Muon으로 학습하면 같은 parameter·FLOPs·KV cache에서 looped MoE와 비슷한 성능을 얻을 수 있다는 뜻이다.",
+      "tags": [
+        "mixture-of-experts",
+        "looped-transformer",
+        "optimizer",
+        "architecture"
+      ]
+    },
+    {
+      "id": "hn:50712416",
+      "title": "Hetzner Inference API",
+      "url": "https://www.hetzner.com/ai/inference-api/",
+      "category": "Systems",
+      "published": "2026-12-01",
+      "sources": [
+        "hackernews"
+      ],
+      "signals": {
+        "hn_points": 529,
+        "hn_comments": 174
+      },
+      "links": {
+        "hn": "https://news.ycombinator.com/item?id=50712416"
+      },
+      "media": null,
+      "headline": "Hetzner가 EU 호스팅·zero data retention 조건의 OpenAI 호환 open-weight 추론 API를 출시했다",
+      "tldr": "Hetzner가 자체 EU 데이터센터에서 open-weight 모델을 서빙하는 추론 API를 내놓았다. OpenAI·Anthropic API와 호환되고, 사용량 기반 과금에 prompt caching 할인을 제공한다.",
+      "key_points": [
+        "GLM 5.3(753B), GLM 5.3 Flash(320B, vision 지원, context 1M), Aleph-Alpha의 Kolibri 1(78B), BGE M3 임베딩 모델을 제공한다.",
+        "100만 토큰당 가격은 GLM 5.3 Flash가 input €0.10 / cached €0.025 / output €0.40, GLM 5.3이 €0.63 / €0.158 / €2.52다(VAT 별도).",
+        "chat 기록이나 출력을 저장하지 않고 GDPR·ISO 27001을 준수하지만, 성능이나 latency 수치는 원문에 없다."
+      ],
+      "efficiency": "cached input을 정가의 약 1/4로 받아 반복 prompt 비용이 줄고, 저가 open-weight 모델을 EU 규제 환경에서 바로 쓸 수 있다.",
+      "tags": [
+        "inference-api",
+        "open-weights",
+        "prompt-caching"
+      ]
+    },
+    {
+      "id": "arxiv:2611.30989",
+      "title": "WorldLeague: Benchmarking Physical Agency",
+      "url": "https://arxiv.org/abs/2611.30989",
+      "category": "VLA",
+      "published": "2026-11-24",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 88,
+        "github_stars": 27
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2611.30989",
+        "hf": "https://huggingface.co/papers/2611.30989",
+        "code": "https://github.com/xyangzhou/WorldLeague"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/6706ab1168e9971e91bad6f7/m1KBXMUNuBsaJWpMByiMn.mp4"
+      },
+      "headline": "60개 simulated robot task로 VLM·VLA·WAM을 비교한 결과, 최고 시스템도 60개 중 13개 목표만 달성했다",
+      "tldr": "WorldLeague는 VLM, VLA, world-action model을 각자의 native control로 같은 60개 robot task에서 비교하는 benchmark다. task는 탐색(WorldSeek), 재배치(WorldShape), 변화 적응(WorldShift)으로 나뉘며, 궤적에서 측정한 목표 진척도로 평가한다.",
+      "key_points": [
+        "6개 capability 차원마다 Interactive Score(목표 진척도)와 physical success rate를 측정해 시스템별 Physical Agency Profile을 만든다.",
+        "13개 시스템 중 Claude Fable 5.2가 60개 중 13개 목표를 달성하고 mean Interactive Score 28.58/100으로 1위였다.",
+        "VLM이 최종 질문에 모두 정답을 맞힌 episode 중에서도 71.8%는 Interactive Score가 0이어서, 질문에 답하는 능력과 물리적 수행 능력 사이에 큰 격차가 있다."
+      ],
+      "efficiency": "효율 연구는 아니지만, 경량 VLA나 압축한 VLM이 실제로 물리적 목표를 얼마나 달성하는지 같은 기준으로 검증하는 데 쓸 수 있다.",
+      "tags": [
+        "embodied-ai",
+        "vla",
+        "benchmark"
+      ]
+    },
+    {
+      "id": "arxiv:2611.37432",
+      "title": "Native Scalable Memory Models with Transformers",
+      "url": "https://arxiv.org/abs/2611.37432",
+      "category": "VLM",
+      "published": "2026-12-01",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 41,
+        "github_stars": 47
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2611.37432",
+        "hf": "https://huggingface.co/papers/2611.37432",
+        "code": "https://github.com/hustvl/MeT"
+      },
+      "media": null,
+      "headline": "MeT는 bounded recurrent memory를 ViT에 넣어 TRecViT보다 persistent state를 92.7% 줄이고 약 3배 빠르다",
+      "tldr": "Memory Transformer(MeT)는 계층형 recurrent memory를 vision Transformer에 내장해, backbone 크기와 별개로 늘릴 수 있는 scaling 축을 만든다. 입력 길이가 늘어도 state 크기는 일정하고, memory 용량을 늘려도 frame당 latency는 거의 그대로다.",
+      "key_points": [
+        "spatial feature로 recurrent state를 갱신하고 residual readout으로 되돌려주며, 별도의 hidden-state width가 memory 용량을 backbone의 width·depth와 독립적으로 조절한다.",
+        "MeT-Large는 같은 크기 ViT 대비 THUMOS14 mAP를 +6.69, SSv2 Top-1을 +26.91 높였고, parameter 수·GFLOPs·GPU peak는 비슷하다.",
+        "3개 모델 크기와 15개 용량 설정으로 실험했으며, 결과는 video action 계열 benchmark에서 검증되었다."
+      ],
+      "efficiency": "TRecViT-Large 대비 persistent state가 92.7% 작고 causal framewise inference가 약 3.0배 빨라, streaming video 처리에 적합하다.",
+      "tags": [
+        "video-understanding",
+        "recurrent-memory",
+        "vision-transformer",
+        "streaming-inference"
+      ]
+    }
+  ]
+}
