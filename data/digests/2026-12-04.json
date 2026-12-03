@@ -1,0 +1,191 @@
+{
+  "date": "2026-12-04",
+  "generated_at": "2026-12-03T21:37:51+00:00",
+  "candidates": {
+    "hackernews": 30,
+    "hf_daily": 60,
+    "arxiv": "failed: HTTPError"
+  },
+  "usage": {
+    "input_tokens": 15673,
+    "output_tokens": 3746,
+    "calls": 2,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "items": [
+    {
+      "id": "hn:50749376",
+      "title": "Prelude 9B open European model",
+      "url": "https://openeurollm.eu/blog/prelude-announcement",
+      "category": "LLM",
+      "published": "2026-12-03",
+      "sources": [
+        "hackernews"
+      ],
+      "signals": {
+        "hn_points": 544,
+        "hn_comments": 127
+      },
+      "links": {
+        "hn": "https://news.ycombinator.com/item?id=50749376"
+      },
+      "media": {
+        "type": "image",
+        "url": "https://openeurollm.eu/opengraph-image.jpg"
+      },
+      "headline": "OpenEuroLLM이 약 10T token으로 학습한 첫 모델 Prelude 9B base를 Apache 2.0으로 공개했다.",
+      "tldr": "OpenEuroLLM consortium이 첫 모델로 dense text-only base 모델 Prelude 9B를 내놓았다. 유럽 언어 중심 35개 언어 데이터로 학습했고, checkpoint·학습 데이터·코드·W&B log·평가 결과까지 Apache 2.0으로 모두 공개했다. 공개한 open 모델들과 비교한 multilingual benchmark에서 꾸준히 상위권에 들었다.",
+      "key_points": [
+        "Qwen 3 architecture(36 layers, dense decoder-only, RoPE, WSD)를 따랐고, 유럽 언어용 256k SentencePiece BPE tokenizer를 직접 학습했으며 128k 변형도 있다.",
+        "Leonardo(CINECA)의 1,024 GPU로 약 10T token을 학습했고, 데이터 비율은 English·math·code 80%, 나머지 언어 20%이며 context는 4K로 학습한 뒤 256k로 확장했다.",
+        "instruction tuning·alignment·safety filtering을 하지 않은 base 모델이고 instruct 버전은 몇 주 안에 나올 예정이며, 영어 benchmark에서는 비슷한 규모의 fully open 모델과 대체로 비슷한 수준이다."
+      ],
+      "efficiency": "효율화 자체가 목적인 연구는 아니지만, 9B dense 모델이 transformers, vLLM, SGLang에서 바로 돌아가고 pre-/post-anneal 및 중간 checkpoint가 모두 공개돼 있어 압축·distillation 연구의 출발점으로 쓰기 좋다.",
+      "tags": [
+        "open-llm",
+        "multilingual",
+        "pretraining"
+      ]
+    },
+    {
+      "id": "arxiv:2612.04362",
+      "title": "EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments",
+      "url": "https://arxiv.org/abs/2612.04362",
+      "category": "VLA",
+      "published": "2026-12-03",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 172,
+        "github_stars": 63
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.04362",
+        "hf": "https://huggingface.co/papers/2612.04362",
+        "code": "https://github.com/MirroS-Lab/EmbodiVerse"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/6577fd0c2c8d6e12c4df5865/9W3c41C-enxzE1Ab55nRU.mp4"
+      },
+      "headline": "143개 embodiment에 걸친 1,000개 task로 open-world physical AI를 평가하는 EmbodiVerse benchmark를 공개했다.",
+      "tldr": "기존 physical AI benchmark는 다루는 robot platform과 작업 종류가 좁아서, 낯선 embodiment를 예상 밖 조건에서 쓰는 능력을 평가하기 어렵다. EmbodiVerse는 real-to-sim pipeline으로 1,000개 task를 만들고 설정 정보 누락, sensor 고장, actuator 고장 같은 상황도 평가에 넣었다. 실험 결과 frontier foundation model에서 embodiment awareness가 나타나기 시작했지만, 이를 정밀하고 안정적인 행동으로 옮기는 데는 여전히 어려움이 있었다.",
+      "key_points": [
+        "실제 시나리오를 바탕으로 real-to-sim pipeline을 거쳐 143개 embodiment에서 manipulation과 locomotion task를 구성했다.",
+        "frontier 모델은 embodiment awareness와 online identification 능력을 보였으나, 정밀한 contact control과 연속적인 dynamic stabilization에서는 약했고 초록에 구체적인 수치는 없다.",
+        "시뮬레이션 기반 benchmark여서 실제 robot 성능과 얼마나 일치하는지는 초록에 나와 있지 않다."
+      ],
+      "efficiency": "효율화 연구가 아니며, 경량 VLA를 만드는 쪽에서는 compression 후에도 낯선 embodiment 일반화와 고장 상황 대응 능력이 유지되는지 확인하는 평가 도구로 쓸 수 있다.",
+      "tags": [
+        "embodied-ai",
+        "benchmark",
+        "vla",
+        "robustness"
+      ]
+    },
+    {
+      "id": "arxiv:2611.41434",
+      "title": "AgentDoG2: An Efficient Alignment Framework for Emergent Risk in Long-Horizon Agent Tasks",
+      "url": "https://arxiv.org/abs/2611.41434",
+      "category": "LLM",
+      "published": "2026-12-01",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 108
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2611.41434",
+        "hf": "https://huggingface.co/papers/2611.41434"
+      },
+      "media": null,
+      "headline": "0.8B–9B 규모의 AgentDoG2 safety evaluator가 AgentDoG1.5보다 거의 100배 빠르면서 closed-source 모델보다 나은 성능을 냈다.",
+      "tldr": "long-horizon LLM agent는 위험이 더 복잡하고 잘 드러나지 않는다. 저자들은 ATBench-Pro로 risk taxonomy를 갱신하고 ManipulationArena와 goal manipulation attack을 새로 만들었으며, trajectory 단위와 step 단위로 안전성을 평가하는 소형 guard 모델 계열을 학습했다. 이 모델들은 GPT-6.1-Sol 같은 closed-source 모델을 앞섰고, 전 버전보다 거의 100배 빨랐다.",
+      "key_points": [
+        "AgentDoG2, AgentDoG-Jev, AgentDoG-Step을 0.8B, 2B, 4B, 8B, 9B 크기로 학습해 trajectory 단위와 step 단위 safety evaluation에 맞췄다.",
+        "AgentDoG1.5 대비 거의 100배 빠르고 closed-source 모델보다 성능이 높다고 하지만, 초록에 구체적인 benchmark 점수는 없다.",
+        "safe agentic recursive self-improvement를 이용한 auto-alignment는 아직 초기 탐색 단계다."
+      ],
+      "efficiency": "agent 안전성 감시를 소형 guard 모델로 처리해 이전 버전 대비 거의 100배 빠르게 만들었다.",
+      "tags": [
+        "agent-safety",
+        "guard-model",
+        "long-horizon-agents"
+      ]
+    },
+    {
+      "id": "arxiv:2612.03216",
+      "title": "Beers: Unlocking Pixel-Space Generation in Pretrained Vision-Language Model",
+      "url": "https://arxiv.org/abs/2612.03216",
+      "category": "VLM",
+      "published": "2026-12-03",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 91,
+        "github_stars": 30
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.03216",
+        "hf": "https://huggingface.co/papers/2612.03216",
+        "code": "https://github.com/ernie-research/Beers"
+      },
+      "media": null,
+      "headline": "Beers는 별도 diffusion backbone이나 VAE 없이 pretrained VLM이 pixel을 직접 생성하게 한다.",
+      "tldr": "pretrained VLM을 이미지 생성으로 확장하려면 보통 별도의 diffusion backbone이나 VAE representation이 필요하다. Beers는 VLM의 vision encoder와 language backbone을 그대로 유지한 채 RGB를 직접 예측하는 end-to-end UMM이며, understanding·generation·editing이 연산을 공유한다. 비슷한 규모의 UMM 가운데 SOTA 생성 성능을 내면서도 VLM의 understanding 능력은 거의 그대로 유지했다.",
+      "key_points": [
+        "gated detail-residual pathway에 Dimension Bottleneck을 넣고 pixel prediction head에 Transformer block 3개를 덧붙여 RGB를 직접 예측하는 어려움을 해결했다.",
+        "pretraining 단계의 Masked Image Reconstruction과 instruction-based editing co-training을 결합한 progressive training으로 task 간 충돌을 줄였고, multi-turn editing에 zero-shot으로 일반화했다.",
+        "초록에는 구체적인 benchmark 수치가 없고, 성능 비교도 비슷한 규모의 UMM끼리로 한정된다."
+      ],
+      "efficiency": "별도 diffusion backbone이나 VAE 없이 VLM 하나로 이해와 생성을 처리해 모델 구성이 단순해지지만, 비용이 얼마나 줄어드는지는 수치로 제시되지 않았다.",
+      "tags": [
+        "unified-multimodal",
+        "image-generation",
+        "vlm"
+      ]
+    },
+    {
+      "id": "arxiv:2612.02557",
+      "title": "Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning",
+      "url": "https://arxiv.org/abs/2612.02557",
+      "category": "VLA",
+      "published": "2026-12-03",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 45,
+        "github_stars": 84
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.02557",
+        "hf": "https://huggingface.co/papers/2612.02557",
+        "code": "https://github.com/molinx-ai/Neso"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/66974212a9e7257fc37798dc/w8ODAVGx3l9E9Ls1sGVgO.mp4"
+      },
+      "headline": "expert demo 없이 RL만으로 학습한 Neso-4B가 LIBERO-Spatial에서 71.6% success rate를 달성했다.",
+      "tldr": "LLM이 end-effector command를 직접 출력해 closed-loop robot manipulation을 수행하는 robot-use agent Neso(4B/27B)를 제안했다. Neso-27B는 expert demonstration 없이 시뮬레이션 상호작용과 RL만으로 학습했고, 성공한 rollout을 4B 모델에 distill한 뒤 RL로 한 번 더 다듬었다. LIBERO-Spatial success rate는 27B가 0.2%에서 70.6%로, 4B는 71.6%까지 올랐다.",
+      "key_points": [
+        "Neso-RL은 tree-structured curriculum으로 탐색을 빠르게 하고, verifiable task progress로 sparse reward 문제를 풀며, staged context annealing으로 긴 rollout의 비용을 줄인다.",
+        "Neso-27B는 LIBERO-Plus 67.8%, LIBERO-PRO 68.2%를 기록했고, dual-arm인 RoboDojo general-pickup에서 zero-shot 60.0%를 냈다.",
+        "학습은 단일 arm Franka 시뮬레이션에서만 했으며, 처음 보는 실제 robot task(OpenARM)에서는 40회 중 12회만 성공해 실세계 성능은 아직 제한적이다."
+      ],
+      "efficiency": "27B의 RL 성공 rollout을 distill한 4B 모델이 27B와 같거나 조금 높은 success rate(71.6% vs 70.6%)를 내서 local 배포가 가능해졌고, staged context annealing으로 긴 rollout 비용도 줄였다.",
+      "tags": [
+        "vla",
+        "reinforcement-learning",
+        "distillation",
+        "robot-manipulation"
+      ]
+    }
+  ]
+}
