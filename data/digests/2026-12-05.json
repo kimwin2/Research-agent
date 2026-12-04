@@ -1,0 +1,193 @@
+{
+  "date": "2026-12-05",
+  "generated_at": "2026-12-04T11:06:56+00:00",
+  "candidates": {
+    "hackernews": 30,
+    "hf_daily": 60,
+    "arxiv": 20
+  },
+  "usage": {
+    "input_tokens": 20539,
+    "output_tokens": 3853,
+    "calls": 2,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "items": [
+    {
+      "id": "hn:50747624",
+      "title": "MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model",
+      "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+      "category": "VLM",
+      "published": "2026-12-03",
+      "sources": [
+        "hackernews"
+      ],
+      "signals": {
+        "hn_points": 510,
+        "hn_comments": 170
+      },
+      "links": {
+        "hn": "https://news.ycombinator.com/item?id=50747624"
+      },
+      "media": null,
+      "headline": "MiniMax-M4는 총 2.74T·활성 66B 파라미터, 1M context를 지원하는 open-weight 네이티브 멀티모달 MoE 모델이다.",
+      "tldr": "MiniMax는 제한된 compute 안에서 모델 지능을 계속 키우려고 model–system co-design을 적용한 MoE 모델 M4를 발표했다. MSA2와 MFlashKV로 KV cache를 SSD로 offload하고, 여러 클러스터에서 따로 학습한 전문가 모델들을 MOPD로 하나로 합쳤다. Ascend 950DT에서 GB300 위의 여러 소형 open-weight 모델보다 throughput이 높고 latency가 낮다고 주장하지만, weights는 아직 공개되지 않았다.",
+      "key_points": [
+        "MiniMax Sparse Attention 2(MSA2)와 MFlashKV로 runtime KV cache를 latency 손해 없이 SSD로 offload해 HBM 용량 제약을 줄였다.",
+        "Long-horizon coding·agentic task에서 경쟁력 있는 성능을 냈다고 하지만, 소스 텍스트에는 구체적인 벤치마크 수치가 없다.",
+        "Weights는 'soon' 공개 예정이며, 효율성 주장은 Ascend 950DT 하드웨어를 기준으로 한 것이다."
+      ],
+      "efficiency": "KV cache를 SSD로 offload해 HBM 요구량을 낮추고, Ascend 950DT에서 더 작은 모델보다 높은 throughput을 낸다고 하지만 정량적인 배수는 제시하지 않았다.",
+      "tags": [
+        "mixture-of-experts",
+        "sparse-attention",
+        "kv-cache-offload",
+        "distillation"
+      ]
+    },
+    {
+      "id": "arxiv:2611.41659",
+      "title": "Time to Ground: Can GUI Grounding Match Human Efficiency?",
+      "url": "https://arxiv.org/abs/2611.41659",
+      "category": "VLM",
+      "published": "2026-12-04",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 130,
+        "github_stars": 34
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2611.41659",
+        "hf": "https://huggingface.co/papers/2611.41659",
+        "code": "https://github.com/DANG-ai/ScreenSpot-Efficiency-Code"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/66189942f795e6fb97a38f43/KDlfM81Mz8nbj7_emOB2-.mp4"
+      },
+      "headline": "인간 대비 GUI grounding 효율 벤치마크 SS-E를 공개했으며, 작은 타깃과 복잡한 UI에서는 모든 agent가 인간에 크게 뒤처졌다.",
+      "tldr": "GUI agent는 정확도를 높이려고 reasoning, zooming, cropping을 많이 쓰지만, 이로 인한 latency 비용을 인간 기준으로 체계적으로 평가한 적은 없었다. 연구진은 9,160개 task로 된 ScreenSpot-Efficiency와 정확도·시간을 함께 보는 H-GATE metric을 제안하고 38개 모델을 평가했다. 단순한 task에서는 SOTA가 인간 전문가 수준에 근접했지만, 어려운 task에서는 모든 agent가 크게 뒤처졌다.",
+      "key_points": [
+        "SS-E와 기존 grounding 벤치마크 4개의 모든 task에 인간 전문가의 완료 시간을 annotation하고, 이를 task별 기준으로 삼아 정확도와 latency를 함께 평가하는 H-GATE를 제안했다.",
+        "5개 벤치마크, 7종 GPU, 38개 모델, 87개 inference 설정을 평가한 결과 extended reasoning과 zooming은 대체로 효율을 떨어뜨렸다.",
+        "Visual-token budget을 적당히 줄이면 일부 모델의 효율이 좋아지지만 공격적으로 줄이면 정확도가 급락했고, 가장 효율적인 모델은 하드웨어에 따라 달랐다."
+      ],
+      "efficiency": "정량적인 속도 향상 수치는 없지만, 적당한 visual-token 감축과 MoE 모델이 GUI grounding latency를 줄일 수 있는 유망한 방향으로 확인됐다.",
+      "tags": [
+        "gui-agent",
+        "benchmark",
+        "visual-token-budget",
+        "latency"
+      ]
+    },
+    {
+      "id": "arxiv:2612.03907",
+      "title": "Recurloop Transformer: Superposition Across Depth and Tokens",
+      "url": "https://arxiv.org/abs/2612.03907",
+      "category": "LLM",
+      "published": "2026-12-04",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 83,
+        "github_stars": 3
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.03907",
+        "hf": "https://huggingface.co/papers/2612.03907",
+        "code": "https://github.com/zgcagi/Recurloop"
+      },
+      "media": null,
+      "headline": "Recurloop Transformer는 depth와 token 방향 루프를 결합해 FLOP 효율을 최대 2.39x 높였다.",
+      "tldr": "고정된 파라미터 수에서 효율을 높이기 위해 vertical depth loop와 horizontal cross-token loop를 결합하면, token identity와 이전 토큰에서 넘어온 history가 충돌하는 문제가 생긴다. 연구진은 gated RMS-rescaled feedback, 비대칭 two-stream multiplexing, periodic multi-pass schedule로 이 충돌을 해결했다. 113M–1.3B 전 규모에서 같은 토큰 수와 FLOPs 조건으로 standard·looped baseline을 앞섰다.",
+      "key_points": [
+        "교란되지 않은 token pathway를 별도로 유지해 현재 토큰과 넘어온 history가 깔끔하게 융합되도록 했다.",
+        "FLOP 효율은 최대 2.39x(데이터 반복 없이 2.0x), H100 wall-clock 학습 속도는 1.64–1.85x 향상됐고, 1.3B 모델이 Qwen3.5-2B-Base를 10개 task 평균에서 앞섰다.",
+        "Parallel KV caching을 쓰는 full-prefix decoding은 +7.6점을 더하지만 decode 속도는 single-pass의 87–93% 수준으로 떨어지며, 실험은 1.3B 규모까지만 검증됐다."
+      ],
+      "efficiency": "같은 파라미터 수에서 FLOP 효율이 최대 2.39x, H100 학습 시간 기준 1.64–1.85x 빨라졌다.",
+      "tags": [
+        "looped-transformer",
+        "weight-sharing",
+        "training-efficiency",
+        "recurrence"
+      ]
+    },
+    {
+      "id": "hn:50748168",
+      "title": "How far behind are open-weight models?",
+      "url": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html",
+      "category": "LLM",
+      "published": "2026-12-03",
+      "sources": [
+        "hackernews"
+      ],
+      "signals": {
+        "hn_points": 682,
+        "hn_comments": 540
+      },
+      "links": {
+        "hn": "https://news.ycombinator.com/item?id=50748168"
+      },
+      "media": {
+        "type": "image",
+        "url": "https://sebastianraschka.com/images/blog/2026/how-far-behind-are-open-weight-models/open-weight-model-lag.webp"
+      },
+      "headline": "open-weight 선두 모델은 proprietary frontier에 약 3개월(중국)에서 6개월(미국) 뒤처져 있다.",
+      "tldr": "Sebastian Raschka는 Artificial Analysis Progress Index v1으로 2024년 5월부터 2026년 12월까지 open-weight 모델이 proprietary 모델보다 얼마나 늦게 같은 점수에 도달했는지를 그래프로 그렸다. 주요 open-weight 모델은 공개 시점 기준으로 대체로 2~6개월 뒤처져 있었다. 2026년 12월 3일 기준 Kimi K3.1 Pro는 93일, Amazon Ergo는 177일 뒤처져 있다.",
+      "key_points": [
+        "Lag는 open-weight 모델의 weights가 공개된 날과, 공개된 proprietary 모델이 처음으로 같은 점수 이상을 기록한 날 사이의 간격으로 정의했다.",
+        "공개 시점 lag는 Llama 3.1 405B 71일, DeepSeek-R1 130일, Kimi K3 95일, Amazon Ergo 175일이었다.",
+        "Lag는 공개된 proprietary 모델만 기준으로 측정했으므로, 연구소들이 비공개 모델로 더 일찍 같은 점수에 도달했을 가능성은 반영되지 않는다."
+      ],
+      "efficiency": "효율 관련 연구는 아니지만, 효율적인 시스템 구축에 쓸 open-weight base 모델이 frontier보다 대략 3~6개월 뒤처져 있다는 기준점을 준다.",
+      "tags": [
+        "open-weight",
+        "benchmark-analysis",
+        "frontier-gap"
+      ]
+    },
+    {
+      "id": "arxiv:2611.38800",
+      "title": "AAAWorld: How Far Are We From Generating AAA Games With a Single Prompt?",
+      "url": "https://arxiv.org/abs/2611.38800",
+      "category": "LLM",
+      "published": "2026-12-01",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 124,
+        "github_stars": 83
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2611.38800",
+        "hf": "https://huggingface.co/papers/2611.38800",
+        "code": "https://github.com/InfRec-Cardinal/AAAWorld"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/648157807a741c7f33f5ebf5/5wk6B9U_Av8VRxrktACkk.mp4"
+      },
+      "headline": "AAAWorld는 실제로 게임을 플레이한 인간 평가로 LLM 게임 생성 품질을 측정하며, GPT-6 Astra가 RA 최고점을 기록했다.",
+      "tldr": "생성된 게임은 실행 여부 이상으로 평가하기 어렵고, 기존 벤치마크는 programmatic check나 LLM-as-judge에 의존해 플레이어 경험을 놓친다. 연구진은 1,001개 게임으로 된 벤치마크에 '먼저 플레이하고 평가하는' 프로토콜을 적용해, 레퍼런스 게임 대비 품질 달성률인 Reference Attainment(RA)를 측정했다. GPT-6 Astra가 OpenCode 세 난이도 tier 모두에서 RA 1위를 했고, 학습한 Game Reviewer Agent는 frozen baseline보다 인간 판단에 더 가까운 점수를 냈다.",
+      "key_points": [
+        "게임플레이 녹화와 입력을 인간 평가와 짝지어 RA를 측정했고, 평가 비용을 줄이기 위해 Efficient Elimination Evaluation(EEE)을 제안했다.",
+        "8개 모델과 5개 harness에서 11,794건의 평가를 모았으며, GRA-35B는 DEV/TEST MAE 6.92/7.45를, 직접 플레이하며 채점한 GRA-GRPO-9B는 7.58/7.85를 기록했다.",
+        "여러 라운드에 걸친 개선에서는 Auto report 기반 RSI보다 플레이어 피드백이 더 효과적이었고, Auto checklist 점수는 인간 평가와 엇갈릴 수 있었다."
+      ],
+      "efficiency": "효율 연구는 아니지만, EEE와 소형 GRA-GRPO-9B reviewer가 비싼 인간 평가를 부분적으로 대체할 가능성을 보여준다(비용 절감 수치는 제시되지 않음).",
+      "tags": [
+        "benchmark",
+        "code-generation",
+        "game-generation",
+        "llm-evaluation"
+      ]
+    }
+  ]
+}
