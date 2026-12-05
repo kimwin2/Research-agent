@@ -1,0 +1,199 @@
+{
+  "date": "2026-12-06",
+  "generated_at": "2026-12-05T12:13:02+00:00",
+  "candidates": {
+    "hackernews": 30,
+    "hf_daily": 60,
+    "arxiv": 20
+  },
+  "usage": {
+    "input_tokens": 19245,
+    "output_tokens": 3361,
+    "calls": 2,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "items": [
+    {
+      "id": "arxiv:2612.00725",
+      "title": "PuzzleMixEscape: Let Multimodal Large Language Models Explore, Think, and Act",
+      "url": "https://arxiv.org/abs/2612.00725",
+      "category": "VLM",
+      "published": "2026-12-04",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 234,
+        "github_stars": 5
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.00725",
+        "hf": "https://huggingface.co/papers/2612.00725",
+        "code": "https://github.com/r1234chen/PuzzleMixEscape"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/6b078097b2e2a3223637ec6a/fWKzvECIAmERnrP3vEZkl.mp4"
+      },
+      "headline": "MLLM agent는 단독 퍼즐은 풀지만, 넓은 탐색과 복잡한 퍼즐이 겹치면 escape rate가 9.1%까지 무너진다.",
+      "tldr": "embodied agent의 실패가 증거 탐색, 추론, 다단계 실행 중 어디에서 오는지 분리해 보는 3D escape-room benchmark PuzzleMixEscape(94 levels)를 제안한다. frontier MLLM 6개를 평가해 보니 '알지만 실행하지 못하는(knowing–doing)' 큰 간극이 드러났고, 이를 완화하기 위해 memory architecture CoordMem을 제안한다.",
+      "key_points": [
+        "6개 핵심 능력과 4개 난이도 tier로 구성되며, 탐색 범위와 퍼즐 복잡도를 교차시켜 실패 원인을 분리한다.",
+        "단서가 한곳에 모여 있으면 escape rate가 최대 81.8%지만, 복잡한 퍼즐에 넓은 탐색까지 필요하면 9.1%로 떨어지고 사람은 모든 level을 통과한다.",
+        "CoordMem은 memory curation과 action selection을 분리해 관련 context만 골라 보여 주며 escape rate를 +4.2% 높이고, 전체 memory를 통째로 넣으면 향상이 없다."
+      ],
+      "efficiency": "효율 연구는 아니지만, long-horizon agent에서는 memory를 전부 context에 넣는 것보다 선별해서 넣는 편이 성능에 낫다는 근거가 된다(full dump는 gain 0).",
+      "tags": [
+        "embodied-agent",
+        "benchmark",
+        "agent-memory",
+        "mllm"
+      ]
+    },
+    {
+      "id": "hn:50699217",
+      "title": "I built an LLM where Gemini 4 wrote the initial weights as code",
+      "url": "https://weights-as-code.pages.dev/",
+      "category": "LLM",
+      "published": "2026-11-30",
+      "sources": [
+        "hackernews"
+      ],
+      "signals": {
+        "hn_points": 534,
+        "hn_comments": 189
+      },
+      "links": {
+        "hn": "https://news.ycombinator.com/item?id=50699217"
+      },
+      "media": {
+        "type": "image",
+        "url": "https://weights-as-code.pages.dev/og.png"
+      },
+      "headline": "LLM이 작성한 compiler가 gradient 없이 weight의 97%를 채워, 103M 모델의 perplexity를 11% 낮췄다.",
+      "tldr": "Gemini 4가 설계한 compiler가 31.8B token의 corpus 통계를 7.96 GiB 분량의 frozen sparse table로 바꾸고, 그 위에서 103M network만 학습한다. single GPU에서 10B token으로 학습했으며, 학습 없이 사실을 추가하는 외부 edit layer도 함께 제공한다.",
+      "key_points": [
+        "n-gram, skip-gram, synonym, concept, rule, in-context로 이루어진 18개 channel이 next-token 후보를 내고, Transformer는 4번째 layer 뒤의 Engram block과 logit gated fusion을 통해 이 table을 읽는다.",
+        "word-level perplexity가 46.4로 parameter를 맞춘 baseline(52.1)보다 11% 낮고(Kaplan scaling law 기준 network를 약 1.5배 키운 것과 비슷), zero-shot 10개 task 평균은 +1.2pt 올랐다.",
+        "WikiBigEdit 10,000건 연속 편집에서 99.9%를 회상하고 무관한 답의 98.2%를 유지한 반면 fine-tuning/LoRA는 최대 36.3%에 그쳤으며, preprint 단일 저자의 소규모(103M) 실험이라는 한계가 있다."
+      ],
+      "efficiency": "gradient 학습 대상을 103M으로 줄이면서 약 1.5배 큰 network에 해당하는 효과를 얻고, 사실 하나를 추가하는 데 T4에서 12 ms면 되며 gradient step이 필요 없다.",
+      "tags": [
+        "weight-space-programming",
+        "knowledge-editing",
+        "sparse-tables",
+        "small-lm"
+      ]
+    },
+    {
+      "id": "arxiv:2611.27963",
+      "title": "Non-penetrating World Models",
+      "url": "https://arxiv.org/abs/2611.27963",
+      "category": "VLM",
+      "published": "2026-11-23",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 65,
+        "github_stars": 131
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2611.27963",
+        "hf": "https://huggingface.co/papers/2611.27963",
+        "code": "https://github.com/yuhangdai427/NoPeWorld"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/634cfebc350bcee9bed20a4d/MRMp1CqBiXxYZ6UGI4IQm.mp4"
+      },
+      "headline": "frozen DiT의 hidden state에 붙인 작은 head로 video world model의 물체 관통을 74%에서 16%로 줄였다.",
+      "tldr": "interactive video world model이 장애물을 뚫고 지나가는 문제를 다루기 위해 NoPeBench를 만들었는데, 평가한 open-source 모델 중 이를 안정적으로 막는 모델은 없었다. 다만 DiT hidden state에는 관통 여부를 예측할 정보가 이미 들어 있어서, NoPeWorld는 이를 읽어 위험한 action을 의도에 가장 가까운 안전한 action으로 바꾼다.",
+      "key_points": [
+        "frozen DiT hidden state 위에 작은 prediction head를 학습해 후보 action이 관통을 일으킬지 판별한다.",
+        "video world model 6개 평균 physical violation rate가 74%에서 16%로 줄었다.",
+        "open-domain 이미지, 3인칭 시점, 움직이는 장애물에도 zero-shot으로 일반화되며, 추가 비용(latency)에 대한 수치는 제시되지 않았다."
+      ],
+      "efficiency": "backbone을 재학습하지 않고 frozen DiT에 작은 head만 붙여 물리 제약을 지키게 만드는 가벼운 방식이지만, 연산 비용 수치는 없다.",
+      "tags": [
+        "world-model",
+        "diffusion-transformer",
+        "probing",
+        "physical-consistency"
+      ]
+    },
+    {
+      "id": "arxiv:2611.41901",
+      "title": "EnvOpt: Closed-Loop Environment Optimization for Agent Post-Training",
+      "url": "https://arxiv.org/abs/2611.41901",
+      "category": "LLM",
+      "published": "2026-12-02",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 97,
+        "github_stars": 17
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2611.41901",
+        "hf": "https://huggingface.co/papers/2611.41901",
+        "code": "https://github.com/microsoft/EnvOpt"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/662b6a8f0b7f23f3c000559e/vWZIX_L6znaiIhK07brub.mp4"
+      },
+      "headline": "추적 가능한 training target을 중심으로 환경을 진화시키는 closed-loop 방식으로 tool-using agent post-training을 개선한다.",
+      "tldr": "tool-using agent의 data-centric self-improvement에서는 데이터가 실행 가능한 환경이어서, 관찰된 행동 → 학습 의도 → 구현 → 학습 결과로 이어지는 연결이 쉽게 끊긴다. EnvOpt는 behavioral map, 반복적 환경 구축, target-conditioned context refinement로 이 연결을 유지한다.",
+      "key_points": [
+        "traceable behavioral map으로 반복되는 행동 패턴을 드러내고, 이를 training target으로 삼아 실행 가능한 환경으로 충실하게 구현한다.",
+        "τ²-Bench, BFCL-v4, AppWorld에서 target model 성능이 크게 올랐다고 하지만 abstract에는 구체적 수치가 없다.",
+        "vanilla agent baseline은 일관된 향상 추세를 보이지 않아, 연결을 유지하는 구조가 핵심임을 시사한다."
+      ],
+      "efficiency": "효율 연구는 아니며, 반복 라운드에서 의미 없는 환경 생성을 줄여 agent post-training 데이터의 효용을 높이는 방향이지만 비용 수치는 없다.",
+      "tags": [
+        "agent-post-training",
+        "environment-synthesis",
+        "self-improvement",
+        "tool-use"
+      ]
+    },
+    {
+      "id": "arxiv:2611.38132",
+      "title": "Skill-Venus: Towards Agent-Oriented Skill Search",
+      "url": "https://arxiv.org/abs/2611.38132",
+      "category": "LLM",
+      "published": "2026-12-01",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 93,
+        "github_stars": 19
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2611.38132",
+        "hf": "https://huggingface.co/papers/2611.38132",
+        "code": "https://github.com/inclusionAI/Skill-Venus"
+      },
+      "media": null,
+      "headline": "실행 중에 필요해지는 능력에 맞춰 skill을 검색하게 해 task score를 6.3% 높이고 검색 호출을 26.4% 줄였다.",
+      "tldr": "기존 skill search는 처음 받은 사용자 요청에만 의존해, agent가 실행 중에 새로 필요로 하는 능력을 놓친다. Skill-Venus는 skill-search meta-skill로 agent가 단계마다 query를 만들어 skill을 검색하고 불러오게 하며, 약 100K개 합성 task의 trajectory로 searcher를 학습한다.",
+      "key_points": [
+        "trajectory에서 query를 추출하고, skill의 relevance·adoption·utility를 기반으로 supervision을 만들어 masked contrastive objective로 searcher를 학습한다.",
+        "agent model 3개에서 end-to-end task score가 평균 6.3% 올랐고, skill search 호출은 26.4% 줄었다.",
+        "offline 검색 성능은 해당 base model 대비 향상으로만 보고되었고, 별도로 구축한 benchmark에서 평가되었다."
+      ],
+      "efficiency": "필요한 시점에만 skill을 검색해 search 호출을 26.4% 줄이면서 성능도 함께 높였다.",
+      "tags": [
+        "agent-skills",
+        "retrieval",
+        "contrastive-learning",
+        "llm-agents"
+      ]
+    }
+  ]
+}
