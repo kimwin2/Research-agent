@@ -1,0 +1,192 @@
+{
+  "date": "2026-12-07",
+  "generated_at": "2026-12-06T12:09:40+00:00",
+  "candidates": {
+    "hackernews": 30,
+    "hf_daily": 60,
+    "arxiv": 20
+  },
+  "usage": {
+    "input_tokens": 18084,
+    "output_tokens": 3654,
+    "calls": 2,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "items": [
+    {
+      "id": "arxiv:2611.34575",
+      "title": "Sage-Med: Scaling Medical Multimodal Intelligence",
+      "url": "https://arxiv.org/abs/2611.34575",
+      "category": "VLM",
+      "published": "2026-11-26",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 92,
+        "github_stars": 41
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2611.34575",
+        "hf": "https://huggingface.co/papers/2611.34575",
+        "code": "https://github.com/Sage-Med/Sage-Med-Preview"
+      },
+      "media": null,
+      "headline": "3B만 활성화되는 35B MoE 의료 MLLM Sage-Med-Preview가 Hulu-Med-235B-A22B를 앞섰습니다.",
+      "tldr": "기존 의료 MLLM은 범용 frontier 모델보다 성능이 낮고, 모델을 키워도 시각 인지는 거의 늘지 않고 텍스트 능력만 좋아지는 문제가 있습니다. 저자들은 3억 2,270만 개의 후보 레코드를 단계별로 큐레이션하고 pretraining→staged SFT→adaptive RL 커리큘럼으로 35B-A3B 모델을 학습했습니다. 그 결과 31개 공개 멀티모달 벤치마크에서 평균 58.26%를 기록했습니다.",
+      "key_points": [
+        "의료 pretraining, 단계별 SFT, adaptive RL을 차례로 거치는 커리큘럼으로 학습했으며, 단계마다 시각 이해와 의료 언어 능력이 꾸준히 올랐습니다.",
+        "공개 멀티모달 벤치마크 31개에서 평균 58.26%로 Hulu-Med-235B-A22B(50.99%)와 Intern-S2-Preview(52.24%)를 앞섰고, 일부 task에서는 GPT-6.2-Sol에 근접했습니다.",
+        "복잡한 의료 추론과 다단계 임상 workflow에서는 아직 한계가 크다고 저자들이 직접 밝혔습니다."
+      ],
+      "efficiency": "활성 파라미터 3B로 활성 파라미터 22B인 Hulu-Med-235B-A22B보다 높은 점수를 냈으므로, 활성 파라미터 기준 약 7배 적은 연산으로 더 나은 성능을 낸 셈입니다.",
+      "tags": [
+        "medical-mllm",
+        "moe",
+        "scaling",
+        "reinforcement-learning"
+      ]
+    },
+    {
+      "id": "arxiv:2612.02084",
+      "title": "Sage-Interaction, an Omni Interaction Model with Agentic Task Delegation",
+      "url": "https://arxiv.org/abs/2612.02084",
+      "category": "VLM",
+      "published": "2026-12-02",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 59,
+        "github_stars": 113
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.02084",
+        "hf": "https://huggingface.co/papers/2612.02084",
+        "code": "https://github.com/InternLM/Sage-Interaction"
+      },
+      "media": null,
+      "headline": "Full-duplex omni 모델이 대화를 이어가면서 긴 작업은 백엔드에 비동기로 맡깁니다.",
+      "tldr": "실시간 어시스턴트는 사용자와 대화를 이어가면서 응답보다 훨씬 오래 걸리는 작업도 처리해야 합니다. Sage-Interaction은 실시간 frontend가 긴 작업을 backend에 넘기고 결과가 오면 대화에 반영하는 구조이며, role-playing multi-agent로 생성한 데이터로 학습했습니다. FD-Bench V1.5에서 SOTA를 기록했습니다.",
+      "key_points": [
+        "밀도가 높은 audio 신호와 희소한 video 신호를 다르게 다루는 asymmetric audio-video supervision objective를 쓰고, 비동기 task delegation 구조를 결합했습니다.",
+        "FD-Bench V1.5에서 종합 80.73점과 turn-taking latency 1.29초를 기록했고, Daily Delegation에서 delegation F1 SOTA와 time-to-speech 1.02초를 달성했습니다.",
+        "streaming video understanding에서는 open-source 모델 중 1위라고만 밝혔으며 구체적인 수치는 원문에 없습니다."
+      ],
+      "efficiency": "긴 작업을 비동기로 넘겨 대화 응답이 막히지 않게 했으며, 응답 latency는 약 1초 수준(turn-taking 1.29초, time-to-speech 1.02초)입니다.",
+      "tags": [
+        "full-duplex",
+        "omni-model",
+        "agentic-delegation",
+        "streaming"
+      ]
+    },
+    {
+      "id": "arxiv:2612.05524",
+      "title": "AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional Trajectory Regression",
+      "url": "https://arxiv.org/abs/2612.05524",
+      "category": "VLM",
+      "published": "2026-12-04",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 49
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.05524",
+        "hf": "https://huggingface.co/papers/2612.05524"
+      },
+      "media": {
+        "type": "image",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/63021630a35b21bd8a53305a/JhrUs_aP35T7oA0SyUXJb.jpeg"
+      },
+      "headline": "DTR로 trajectory와 distribution supervision을 같은 student 상태에 걸어 few-step distillation SOTA를 달성했습니다.",
+      "tldr": "AnyFlow 같은 기존 joint distillation은 diversity가 줄어드는 문제가 있었고, 저자들은 큰 transition 안에서 guidance가 부족하고 두 supervision이 서로 다른 상태에 적용되는 것을 원인으로 봅니다. AnyFlow 2.0은 큰 transition 안의 student trajectory를 연속적으로 parameterize하고, 같은 on-policy 중간 상태에 trajectory와 distribution supervision을 함께 겁니다. 5.6B~33B 규모의 T2I, T2V, omnimodal 모델에서 data-free distillation SOTA를 기록했습니다.",
+      "key_points": [
+        "Distributional trajectory regression(DTR)으로 student와 teacher의 상태 분포 차이를 줄여 teacher velocity feedback을 더 정확하게 만들고, parameterized fake score로 distribution mixing을 완화했습니다.",
+        "순수 trajectory 방식, 순수 distribution 방식, 기존 joint distillation baseline을 모두 앞섰지만 원문에 구체적인 지표 수치는 없습니다.",
+        "Autoregressive video diffusion post-training, video world model, streaming generative rendering의 trajectory 초기화에도 적용할 수 있습니다."
+      ],
+      "efficiency": "Single-stage, data-free 방식으로 33B급 video diffusion을 few-step으로 증류하지만, step 수나 속도 향상 배율은 원문에 나오지 않습니다.",
+      "tags": [
+        "diffusion-distillation",
+        "few-step",
+        "video-generation"
+      ]
+    },
+    {
+      "id": "arxiv:2612.03900",
+      "title": "DiffusionPOND: Scalable and Online Reinforcement Learning for Few-step Diffusion Models",
+      "url": "https://arxiv.org/abs/2612.03900",
+      "category": "VLM",
+      "published": "2026-12-03",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 64,
+        "github_stars": 36
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.03900",
+        "hf": "https://huggingface.co/papers/2612.03900",
+        "code": "https://github.com/Tencent-TEXCH/DiffusionPOND"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/65028e8389707f182386588c/qKxfow4cLE7yrVL95frNq.mp4"
+      },
+      "headline": "Teacher나 reward gradient 없이 distribution matching만으로 few-step diffusion을 온라인 RL로 학습합니다.",
+      "tldr": "기존 few-step RL은 pretrained teacher, 복합 objective, reward gradient, policy likelihood 가운데 하나 이상에 의존합니다. DiffusionPOND는 black-box reward로 rollout을 positive와 negative로 나누고, online 분포와 negative 분포를 섞은 mixture를 positive 분포에 맞추는 방식으로 학습합니다. NFE 4에서 multi-step RL baseline과 비슷하거나 더 나은 성능을 냈습니다.",
+      "key_points": [
+        "진화하는 policy의 rollout에 대해 distribution matching만 하므로 reward 미분, proxy model, likelihood 계산이 필요 없습니다.",
+        "Wan2.1 1.3B(NFE 4)에서 VBench 84.25로 multi-step과 few-step baseline을 모두 앞섰고, 14B에서는 Gemini 판정 영상 품질이 4-step 초기화 대비 20.1%, 50-step base 대비 10.9% 올랐습니다.",
+        "33B MiniMax-H3 audio-video RL(NFE 6)에서는 open-source few-step H3 모델들과 비슷한 수준이었고, autoregressive video 모델에도 적용됩니다."
+      ],
+      "efficiency": "4~6 NFE로 rollout을 돌리므로 40~50-step RL에 비해 rollout 비용이 크게 줄고, multi-step RL 후 distillation할 때 생기는 reward 저하도 피할 수 있습니다.",
+      "tags": [
+        "diffusion-rl",
+        "few-step",
+        "distribution-matching",
+        "video-generation"
+      ]
+    },
+    {
+      "id": "arxiv:2611.30662",
+      "title": "WeMM-Ecom: Advancing Multimodal Content Understanding for WeChat E-Commerce",
+      "url": "https://arxiv.org/abs/2611.30662",
+      "category": "VLM",
+      "published": "2026-11-24",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 58,
+        "github_stars": 96
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2611.30662",
+        "hf": "https://huggingface.co/papers/2611.30662",
+        "code": "https://github.com/Tencent/WeMM-Ecom"
+      },
+      "media": null,
+      "headline": "WeMM-Ecom-35B-A3B가 e-commerce에서 훨씬 큰 open-source flagship 모델들을 앞섰습니다.",
+      "tldr": "WeChat 커머스용 멀티모달 LLM 패밀리로, 0.8B dense부터 35B-A3B MoE까지 다섯 가지 크기를 제공합니다. e-commerce 데이터 비중을 점차 높이는 2단계 continued pre-training을 거친 뒤, on-policy distillation과 RL을 결합한 hybrid-thinking post-training을 했습니다. 하루 수십억 건 규모의 실서비스에 적용되어 있으며 weight를 공개했습니다.",
+      "key_points": [
+        "2단계 continued pre-training으로 e-commerce 데이터 비율을 단계적으로 높였고, thinking과 non-thinking 모드를 모두 지원하도록 post-training했습니다.",
+        "e-commerce 벤치마크 28개에서 35B-A3B가 Qwen3.8-Flash-Next, HY4, DeepSeek-V4.1-Flash를 앞섰고, 범용 벤치마크 64개에서는 모든 크기가 같은 크기의 Qwen3.5보다 높았습니다.",
+        "e-commerce 벤치마크 28개 중 23개가 in-house이고, 원문에 구체적인 점수는 없습니다."
+      ],
+      "efficiency": "활성 파라미터 3B인 MoE와 2B 경량 모델로 대형 모델을 넘는 도메인 성능을 내며 하루 수십억 건 요청을 처리하고 있지만, 비용 절감 수치는 원문에 없습니다.",
+      "tags": [
+        "domain-mllm",
+        "moe",
+        "small-models",
+        "on-policy-distillation"
+      ]
+    }
+  ]
+}
