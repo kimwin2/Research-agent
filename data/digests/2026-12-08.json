@@ -1,0 +1,197 @@
+{
+  "date": "2026-12-08",
+  "generated_at": "2026-12-07T13:45:52+00:00",
+  "candidates": {
+    "hackernews": 30,
+    "hf_daily": 60,
+    "arxiv": 20
+  },
+  "usage": {
+    "input_tokens": 18966,
+    "output_tokens": 3432,
+    "calls": 2,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "items": [
+    {
+      "id": "hn:50772169",
+      "title": "Your Attention Costs $100k",
+      "url": "https://tornikeo.com/your-attention-costs-100k/",
+      "category": "LLM",
+      "published": "2026-12-05",
+      "sources": [
+        "hackernews"
+      ],
+      "signals": {
+        "hn_points": 1259,
+        "hn_comments": 496
+      },
+      "links": {
+        "hn": "https://news.ycombinator.com/item?id=50772169"
+      },
+      "media": {
+        "type": "image",
+        "url": "https://tornikeo.com/assets/media/your-attention-costs-100k/share-card.png"
+      },
+      "headline": "X에서 '자연스럽게' 바이럴된 AI 런칭 상당수는 Doomers AI에 $100K~$200K를 내고 조직한 유료 캠페인이다.",
+      "tldr": "X 피드 상단에 오르는 AI 제품 런칭 게시물(TypeSafe AI, Tavus, Tacit, Truffle)이 사실은 에이전시 Doomers AI가 조직한 유료 런칭이라는 폭로 글이다. 시작 가격은 $100K였고 지금은 $200K로 올랐다. 런칭 첫 1시간 안에 유료 creator 80~100명의 참여를 몰아넣어 X ranker를 공략한다.",
+      "key_points": [
+        "핵심 메커니즘: X ranker가 첫 30~60분의 engagement 속도로 확산 범위를 정하므로, 창업자 게시 15분 뒤 1차 wave, 6시간 뒤 2차 wave로 유료 creator 게시물을 집중 투입한다.",
+        "비용: creator 단가는 1천 view당 $40~50이고 팔로워 규모에 따라 게시물당 $250~$10,000+이며, 에이전시 런칭 가격은 $100K에서 $200K로 두 배가 됐다.",
+        "한계: 개인 블로그의 관찰·폭로 글이고 유료 게시물에는 X의 Paid Partnership 라벨이 붙는다고 하며, ML 기술 내용은 없다."
+      ],
+      "efficiency": "효율화 기법과는 무관하지만, X에서 화제가 되는 'N배 빠름' 같은 benchmark 주장은 유료 증폭 결과일 수 있다는 점을 염두에 두라는 신호다.",
+      "tags": [
+        "ai-marketing",
+        "social-media",
+        "hype"
+      ]
+    },
+    {
+      "id": "hn:50779419",
+      "title": "The bitter lesson for agent memory",
+      "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+      "category": "LLM",
+      "published": "2026-12-06",
+      "sources": [
+        "hackernews"
+      ],
+      "signals": {
+        "hn_points": 664,
+        "hn_comments": 194
+      },
+      "links": {
+        "hn": "https://news.ycombinator.com/item?id=50779419"
+      },
+      "media": {
+        "type": "image",
+        "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory/opengraph-image"
+      },
+      "headline": "agent가 자기 event log를 SQL·search로 직접 뒤지는 방식이 전문 memory 시스템과 비슷하거나 더 낫다.",
+      "tldr": "Mem0, Supermemory 같은 memory 시스템은 저장 시점에 정보를 압축하면서 task에 필요한 정보를 잃는다고 저자들은 주장한다. 대신 불변 event log 위에서 agent가 SQL 질의와 검색을 하게 해 압축을 질의 시점으로 미뤘고, 주요 memory benchmark에서 전문 시스템과 비슷하거나 더 나은 성능을 냈다고 한다. 이를 바탕으로 event log 위에 파생 view를 계층적으로 쌓는 설계를 제안한다.",
+      "key_points": [
+        "핵심 아이디어: memory를 encoding·consolidation·retrieval로 나누고 각각을 open-loop와 closed-loop로 분류한 뒤, 압축 대신 불변 log를 agentic search로 다루는 'Bitter Lesson'식 접근을 내세운다.",
+        "결과: 모든 주요 memory benchmark에서 전문 memory 시스템과 같거나 더 좋고 모델 지능에 따라 성능이 커진다고 주장하지만, 제공된 본문에는 구체적인 수치가 없다.",
+        "한계: 질의 시점의 agentic search는 turn 안에서 추론 compute를 더 쓰므로 비용과 latency가 들쭉날쭉하고, 본문이 retrieval 부분에서 잘려 있다."
+      ],
+      "efficiency": "ingest 시점의 extraction·embedding 파이프라인을 없애는 대신 질의 시점 추론 비용이 늘어나는 trade-off이며, 정량 비교는 제공되지 않았다.",
+      "tags": [
+        "agent-memory",
+        "agentic-search",
+        "llm-agents"
+      ]
+    },
+    {
+      "id": "arxiv:2612.02428",
+      "title": "Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond",
+      "url": "https://arxiv.org/abs/2612.02428",
+      "category": "VLM",
+      "published": "2026-12-02",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 124,
+        "github_stars": 149
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.02428",
+        "hf": "https://huggingface.co/papers/2612.02428",
+        "code": "https://github.com/GenRender-Hub/Awesome-Generative-Renderers"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/65df4f5af3efe60b06ea1409/FLbwTVPxgDkTN_yM9PDRX.mp4"
+      },
+      "headline": "video model은 콘텐츠를 지어내는 생성기에서 주어진 조건을 충실히 그리는 'generative renderer'로 바뀌고 있다.",
+      "tldr": "초기 text-to-video 모델은 장면 구성과 렌더링을 한 생성기에서 처리했지만, 최근 시스템은 둘을 다시 분리하는 추세라는 survey다. 340편 이상의 연구를 종합하고 대표 시스템 72개를 입력 조건 수준인 'specification ladder'(tier 0~3b)로 나눠 비교했다.",
+      "key_points": [
+        "핵심 프레임: 조건을 text(tier 0), subject reference(tier 1), 멀티모달 조합(tier 2), 외부 구조(tier 3a 고정 clip, 3b streaming 상태)로 위계화한다.",
+        "규모: 340편 이상을 종합하고 72개 시스템을 비교하며, 2023년과 2026년 시스템의 차이로 persistent programmatic state, 상용 모델의 native clay reference, real-time streaming을 꼽는다.",
+        "한계: 실험 논문이 아닌 survey라 새로운 정량 결과는 없고, 다시 end-to-end 생성으로 돌아갈 수 있는 조건도 함께 논의한다."
+      ],
+      "efficiency": "완성된 3D asset 없이 대략적인 proxy만으로 렌더링할 수 있고 iteration 비용이 낮다는 점을 장점으로 들지만, 구체적인 절감 수치는 없다.",
+      "tags": [
+        "video-generation",
+        "survey",
+        "conditional-rendering",
+        "world-models"
+      ]
+    },
+    {
+      "id": "arxiv:2612.05086",
+      "title": "Seoul World Model 2: Agentic Simulation of a Real City from Ground to Sky",
+      "url": "https://arxiv.org/abs/2612.05086",
+      "category": "VLM",
+      "published": "2026-12-04",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 109,
+        "github_stars": 88
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.05086",
+        "hf": "https://huggingface.co/papers/2612.05086",
+        "code": "https://github.com/naver-ai/seoul-world-model-2"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/64cfff0abf39f9c8bebd2a6f/tierp66Qa9PpK6ti1CFJ6.mp4"
+      },
+      "headline": "SWM2는 자연어 질의만으로 서울의 가상 시나리오를 지상부터 항공 시점까지 시뮬레이션하고, FVD를 27.3% 낮췄다.",
+      "tldr": "SWM1은 사용자가 prompt와 camera path를 직접 지정해야 했고, 서울을 street level에서만 볼 수 있었다. SWM2는 agentic workflow로 지리공간 데이터에서 시나리오 제약을 뽑고, 시나리오에 맞는 고도의 camera 경로를 계획하며, 항공과 지상 영상을 함께 학습한다.",
+      "key_points": [
+        "핵심 메커니즘: 검색한 reference를 편집해 simulation draft를 만들면 world model이 상태 사이의 dynamics를 합성하고, camera motion을 공통 scale로 정규화해 두 고도에서 같은 camera control을 쓴다.",
+        "결과: SWM1 대비 street-level FVD는 27.3%, aerial camera error는 65.9% 줄었고, 평가한 video world model과 video editing model 가운데 시뮬레이션 성능이 가장 좋다.",
+        "조건: 항공 영상은 sparse한 aerial panorama에서 합성한 flight video에 의존하며, 서울 데이터로만 평가됐다."
+      ],
+      "efficiency": "효율화 연구는 아니며, 연산 비용이나 속도 수치는 제공되지 않았다.",
+      "tags": [
+        "world-models",
+        "video-generation",
+        "agentic-simulation"
+      ]
+    },
+    {
+      "id": "arxiv:2611.36464",
+      "title": "EmbodiedExploreGym: Completing Embodied Tasks through Exploration, Interaction, and Memory",
+      "url": "https://arxiv.org/abs/2611.36464",
+      "category": "VLA",
+      "published": "2026-12-01",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 88,
+        "github_stars": 15
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2611.36464",
+        "hf": "https://huggingface.co/papers/2611.36464",
+        "code": "https://github.com/NJU-LINK/EmbodiedExploreGym"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/65377c30e48353201e6fdda0/-rDYKg-Ssy13PuvE9L7KY.mp4"
+      },
+      "headline": "embodied MLLM benchmark에서 최고 모델 Gemini-4-Argon도 과제 완료율 67.43%에 그쳤다.",
+      "tldr": "MLLM을 embodied agent의 두뇌로 쓸 때 탐색·정보 획득·의사결정을 하나로 잇는 평가 환경이 부족하다는 문제의식에서 출발한다. UnrealZoo 기반 3D 환경인 EmbodiedExploreGym과 307개 과제로 된 EmbodiedExploreBench를 만들어 MLLM 12개를 평가했다.",
+      "key_points": [
+        "핵심 설계: 통합 tool interface가 공간 계산과 경로 실행을 대신 처리해, 평가가 task planning 능력에 집중되도록 했다.",
+        "결과: 12개 task type, 11개 실내외 scene, 307개 과제에서 최고 모델 Gemini-4-Argon의 완료율은 67.43%였고, 모델 간 성능 차이는 long-term memory에서 갈렸다.",
+        "한계: 저수준 제어를 tool이 대신하므로 실제 로봇의 low-level 실행 능력은 평가하지 않는다."
+      ],
+      "efficiency": "효율화 연구는 아니지만, 효율적인 embodied agent를 만들 때 long-term memory와 단계 간 실행 조율이 성능을 가르는 병목이라는 점을 보여준다.",
+      "tags": [
+        "embodied-ai",
+        "benchmark",
+        "mllm",
+        "agent-memory"
+      ]
+    }
+  ]
+}
