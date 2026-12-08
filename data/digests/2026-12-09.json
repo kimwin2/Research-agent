@@ -1,0 +1,194 @@
+{
+  "date": "2026-12-09",
+  "generated_at": "2026-12-08T15:40:02+00:00",
+  "candidates": {
+    "hackernews": 30,
+    "hf_daily": 60,
+    "arxiv": 20
+  },
+  "usage": {
+    "input_tokens": 18702,
+    "output_tokens": 3425,
+    "calls": 2,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "items": [
+    {
+      "id": "arxiv:2612.07395",
+      "title": "MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale",
+      "url": "https://arxiv.org/abs/2612.07395",
+      "category": "LLM",
+      "published": "2026-12-07",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 55
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.07395",
+        "hf": "https://huggingface.co/papers/2612.07395"
+      },
+      "media": null,
+      "headline": "하드웨어를 고려해 설계한 MSA2가 MiniMax-M4의 KV cache를 4배 줄이고 sparse attention 처리량을 최대 8배 높였다.",
+      "tldr": "Sparse attention은 이론상 FLOPs를 줄여도 GPU에서 실제 end-to-end 속도 향상으로 바로 이어지지는 않는다. MSA2는 arithmetic intensity, softmax 비용, 연산·통신·메모리 접근 orchestration을 함께 고려해 attention 구조, kernel, context-parallel 학습 시스템을 공동 설계했다. MiniMax-M4의 모든 attention layer에 적용됐다.",
+      "key_points": [
+        "Main Branch는 query head를 늘리고 head dim을 키운 shared-KV MQA를 써서 arithmetic intensity를 높이고, Index Branch는 저정밀 matmul과 multi-head logit의 max만으로 block을 점수화하며, 2-layer lookahead로 index scoring과 KV loading을 critical path 밖으로 빼낸다.",
+        "MiniMax-M3 대비 token당·layer당 KV cache가 4배 줄었고, FP8 기준 sparse attention TFLOP/s가 기존 MSA보다 prefill에서 4.48배, decoding에서 8.00배 높다.",
+        "수치는 attention kernel 처리량과 KV cache 크기에 관한 것이며, abstract에는 end-to-end 지연 시간이나 모델 품질 비교가 없다."
+      ],
+      "efficiency": "KV cache는 4배 작아지고 sparse attention 처리량은 FP8 prefill에서 4.48배, decoding에서 8.00배 늘며, decoding 중에는 KV cache 전체를 offload할 수 있다.",
+      "tags": [
+        "sparse-attention",
+        "long-context",
+        "kv-cache",
+        "kernels"
+      ]
+    },
+    {
+      "id": "arxiv:2612.11533",
+      "title": "LoopMax: Aggressive Speculative Decoding for Looped Transformers",
+      "url": "https://arxiv.org/abs/2612.11533",
+      "category": "LLM",
+      "published": "2026-12-08",
+      "sources": [
+        "hf_daily",
+        "arxiv"
+      ],
+      "signals": {
+        "hf_upvotes": 54,
+        "github_stars": 5
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.11533",
+        "hf": "https://huggingface.co/papers/2612.11533",
+        "code": "https://github.com/haiquanlu/LoopMax"
+      },
+      "media": {
+        "type": "image",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/689cb792f522165a63e55e4f/aMi2_xcPpFTZzJ3ULHnwP.gif"
+      },
+      "headline": "Looped Transformer 전용 speculative decoding인 LoopMax가 decoding을 평균 9.9배 빠르게 했다.",
+      "tldr": "Looped Transformer는 같은 블록을 여러 recurrent depth에 걸쳐 반복 적용하기 때문에, 파라미터 수가 비슷한 일반 Transformer보다 decoding이 느리다. LoopMax는 target 모델의 가중치와 마지막 loop의 prefix KV cache를 재사용해 얕은 depth에서 여러 token을 병렬로 draft한다. 여기에 recurrent depth를 가로지르는 speculative verification을 더해 acceptance length를 크게 늘렸다.",
+      "key_points": [
+        "별도 drafter를 두지 않고 target 모델 자신을 shallow depth로 돌려 draft하며, 여러 block을 full-depth verification 한 번으로 검증한다.",
+        "Looped Transformer 3개와 벤치마크 7개에서 평균 9.9배 빨라졌고(DFlash 대비 1.9배, LoopSpec 대비 2.8배), 평균 acceptance length는 16 token을 넘었다.",
+        "Looped Transformer 구조에서만 쓸 수 있는 방법이며, abstract에는 batch size나 하드웨어 조건이 나와 있지 않다."
+      ],
+      "efficiency": "추가 draft 모델 없이 looped 모델의 autoregressive decoding 지연을 평균 9.9배 줄인다.",
+      "tags": [
+        "speculative-decoding",
+        "looped-transformer",
+        "inference-acceleration"
+      ]
+    },
+    {
+      "id": "hn:50783316",
+      "title": "Local models are good enough now",
+      "url": "https://www.potluria.com/blog/local-models-are-good-enough-now",
+      "category": "LLM",
+      "published": "2026-12-06",
+      "sources": [
+        "hackernews"
+      ],
+      "signals": {
+        "hn_points": 637,
+        "hn_comments": 501
+      },
+      "links": {
+        "hn": "https://news.ycombinator.com/item?id=50783316"
+      },
+      "media": null,
+      "headline": "양자화한 Qwen3.8-27B급 로컬 모델이 24GB GPU 한 장에서 대부분의 작업에 충분하다는 실사용 후기다.",
+      "tldr": "글쓴이는 Qwen3.8-27B를 쓰기 시작하면서 Claude 구독을 끊었다고 하며, Inkling 2 Mini도 자신의 private benchmark 기준으로 'good enough' 수준이라고 평가한다. 두 모델 모두 양자화하면 24GB GPU에 올라가고, vision 입력을 지원하며, 8-bit KV cache로 200K token 이상을 처리할 수 있다.",
+      "key_points": [
+        "글쓴이는 4-bit 미만으로 내려가야 성능이 떨어지기 시작한다고 보며, Inkling 2 Mini model card는 3-bit에서도 손실이 작다고 주장한다.",
+        "약 $1000짜리 AMD RX 7900 XTX(24GB)로 >200K context를 운용하지만, 근거는 정량 벤치마크가 아닌 개인 경험이다.",
+        "단일 GPU로는 병렬 세션을 돌리기 어렵고 hosted 서비스보다 느리기 때문에, agent가 GPU를 차례로 쓰도록 하는 scheduler가 필요하다고 말한다."
+      ],
+      "efficiency": "약 $1000짜리 24GB 소비자 GPU와 4-bit 수준 가중치, 8-bit KV cache로 200K+ context의 로컬 agent를 돌릴 수 있다고 하지만, 처리 속도와 병렬성은 포기해야 한다.",
+      "tags": [
+        "local-llm",
+        "quantization",
+        "kv-cache",
+        "consumer-gpu"
+      ]
+    },
+    {
+      "id": "arxiv:2612.05429",
+      "title": "Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming",
+      "url": "https://arxiv.org/abs/2612.05429",
+      "category": "VLM",
+      "published": "2026-12-08",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 150,
+        "github_stars": 724
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.05429",
+        "hf": "https://huggingface.co/papers/2612.05429",
+        "code": "https://github.com/shengshu-ai/Vidu-S3"
+      },
+      "media": {
+        "type": "image",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/66c0a08bac74db25de8427ec/6wRxRUBmnAdyxAcCdRIYP.png"
+      },
+      "headline": "Vidu S3는 MoE 기반으로 소비자 GPU에서 1080p 비디오를 실시간 생성·편집한다.",
+      "tldr": "Vidu S3는 캐릭터 상호작용(Avatar), 스트리밍 비디오 편집(Editing), 코드 기반 게임 생성(Game)을 위한 모델 패밀리다. 세 모델 모두 대형 mixture-of-experts backbone을 쓰고, 소비자 GPU에서 1080p 비디오를 실시간으로 출력한다고 밝힌다.",
+      "key_points": [
+        "Vidu S3-Game에서는 agent가 게임 코드를 작성하고 갱신하며, streaming video model이 저품질 RGB 게임플레이 화면을 원하는 스타일로 렌더링한다.",
+        "Abstract에는 지연 시간, 품질 지표, 사용한 GPU 사양 같은 정량 결과가 없다.",
+        "세 모델 모두 좌·우안 동기화 출력을 지원하며, 가중치와 코드는 2026년 12월 7일부터 Hugging Face와 GitHub에 공개된다."
+      ],
+      "efficiency": "대형 MoE 비디오 모델을 소비자 GPU에서 1080p 실시간으로 돌린다고 주장하지만, 구체적인 속도나 비용 수치는 제시되지 않았다.",
+      "tags": [
+        "video-generation",
+        "mixture-of-experts",
+        "real-time",
+        "video-editing"
+      ]
+    },
+    {
+      "id": "arxiv:2612.05701",
+      "title": "Levels of Embodied Intelligence: A Vision and Roadmap toward Self-Evolving Robots",
+      "url": "https://arxiv.org/abs/2612.05701",
+      "category": "VLA",
+      "published": "2026-12-08",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 110,
+        "github_stars": 8
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.05701",
+        "hf": "https://huggingface.co/papers/2612.05701",
+        "code": "https://github.com/Roban-AI/levels-of-embodied-intelligence"
+      },
+      "media": {
+        "type": "image",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/6406db5cd684369027166986/cYap07MMrYxWsFUFJJXpR.png"
+      },
+      "headline": "6단계 LoEI 프레임워크로 24개 로봇 시스템을 감사한 결과, 지속적 자율 개선을 입증한 시스템은 하나도 없었다.",
+      "tldr": "배포된 embodied 시스템이 능력을 얻고 유지하는 방식을 programmed control부터 학습 과정 자체의 개선까지 6단계로 분류하는 Levels of Embodied Intelligence(LoEI)를 제안한다. 학습 과정에서 제외한 held-out task와 matched control을 쓰는 평가 프로토콜, 그리고 인간 개입량을 기록하는 보고 템플릿도 함께 제시한다.",
+      "key_points": [
+        "업데이트 대상은 policy, 실행 가능한 skill, persistent memory로 나뉘며, 모델 가중치가 고정돼 있어도 보존된 skill만으로 이후 행동이 개선될 수 있다.",
+        "공개 자료로 24개 시스템을 감사한 결과, 실제 물리 실행이 짧거나 matched control이 없어서 지속적 자율 개선 기준을 충족한 시스템이 없었다.",
+        "효율 기법이 아닌 평가 프레임워크·로드맵 논문이며, 비교할 때 computation, robot time, human assistance를 함께 고려하도록 제안한다."
+      ],
+      "efficiency": "효율화 연구는 아니지만, VLA를 만드는 사람에게는 compute, 로봇 시간, 인간 개입 비용을 함께 보고하는 평가 기준을 제공한다.",
+      "tags": [
+        "embodied-ai",
+        "robotics",
+        "evaluation",
+        "continual-learning"
+      ]
+    }
+  ]
+}
