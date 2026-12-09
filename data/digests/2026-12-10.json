@@ -1,0 +1,203 @@
+{
+  "date": "2026-12-10",
+  "generated_at": "2026-12-09T15:02:44+00:00",
+  "candidates": {
+    "hackernews": 30,
+    "hf_daily": 60,
+    "arxiv": 20
+  },
+  "usage": {
+    "input_tokens": 17584,
+    "output_tokens": 3899,
+    "calls": 2,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "items": [
+    {
+      "id": "arxiv:2612.09708",
+      "title": "ZGCM-1.5-27B: A Fully Open Study of the Gains and Limits of Benchmaxxing in Post-Training",
+      "url": "https://arxiv.org/abs/2612.09708",
+      "category": "LLM",
+      "published": "2026-12-09",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 71,
+        "github_stars": 8
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.09708",
+        "hf": "https://huggingface.co/papers/2612.09708",
+        "code": "https://github.com/zgcagi/ZGCM-1.5"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/649aa367c6cf3cc95bc1b7f6/T_rTpd8_ZPsKrLoDDbKQL.mp4"
+      },
+      "headline": "27B 오픈 모델 ZGCM-1.5가 benchmaxxing식 post-training으로 122B·397B 모델을 in-distribution에서 앞섰습니다.",
+      "tldr": "public benchmark로 능력 격차를 진단한 뒤 contamination을 걸러 낸 새 task로 post-training하는 'benchmaxxing'의 효과와 한계를 살펴본 연구입니다. Qwen3.8-27B 기반에 Environment-Task RSI를 적용해 실패 사례를 실행 가능한 task·environment로 바꾸고, 검증된 trajectory로 학습했습니다. in-distribution에서는 Ornith-1.5-122B와 Nex-N2.5-397B를 앞섰고, OOD에서는 GLM-5.2와 비슷한 수준이었지만 사용자 경험 측면의 대가가 드러났습니다.",
+      "key_points": [
+        "모델의 실패를 새 executable task·environment로 바꾸는 Environment-Task RSI를 반복하며 SWE, terminal, 과학·전문 workflow 영역의 검증된 성공 trajectory를 모았습니다.",
+        "ALE, OfficeQA-Pro V2 같은 held-out OOD benchmark에서 GLM-5.2와 비슷한 성능을 냈고, rollout-time skill은 inference 때 쓰지 않아도 teacher distillation과 self-distillation을 모두 개선했습니다.",
+        "benchmark 점수가 오르는 대신 reasoning이 길어지고, 중복 tool call이 생기며, context window가 바닥나기 전에 결과를 내지 못하는 등 사용자 경험이 나빠질 수 있습니다."
+      ],
+      "efficiency": "AI4AI 인프라 최적화와 quantization-aware post-training으로 학습은 3.23배, MXFP4 inference는 3.16배 빨라졌습니다.",
+      "tags": [
+        "post-training",
+        "agentic-rl",
+        "quantization",
+        "open-model"
+      ]
+    },
+    {
+      "id": "arxiv:2612.09310",
+      "title": "ECOS: Exploration-Calibrated On-Policy Self-Distillation",
+      "url": "https://arxiv.org/abs/2612.09310",
+      "category": "LLM",
+      "published": "2026-12-09",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 76,
+        "github_stars": 25
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.09310",
+        "hf": "https://huggingface.co/papers/2612.09310",
+        "code": "https://github.com/AMAP-ML/ECOS"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/66f3800367e707182cfabc92/hc5wtkseOJ39Pr87K85EH.mp4"
+      },
+      "headline": "ECOS는 extrapolated target의 entropy 영향을 보정해 on-policy self-distillation의 붕괴를 막습니다.",
+      "tldr": "OPSD에서 reward extrapolation을 쓰면 seed에 따라 학습이 크게 불안정해지고, 일부 run은 몇 step 만에 붕괴합니다. 붕괴할 때는 student의 generation entropy가 급락하고 짧은 degenerate 출력이 나오는 공통 패턴이 보였습니다. ECOS는 entropy를 지나치게 낮추는 target만 재보정해 성능과 cross-seed 안정성을 함께 높였습니다.",
+      "key_points": [
+        "각 extrapolated target이 generation entropy에 미치는 영향을 추정한 뒤, teacher와 일관된 수준의 entropy 감소는 그대로 두고 과도한 감소만 recalibrate합니다.",
+        "15개 task–scale 설정에서 더 높은 task 성능과 더 나은 seed 간 안정성을 보였다고 하지만, 초록에는 구체적인 수치가 없습니다.",
+        "teacher–student log-prob gap을 증폭하는 reward extrapolation 기반 OPSD에만 해당하는 문제와 해법입니다."
+      ],
+      "efficiency": "직접적인 효율화 연구는 아니지만, 붕괴하는 run을 줄여 distillation 학습에서 seed 재시도에 드는 비용을 아낄 수 있습니다(수치는 제시되지 않음).",
+      "tags": [
+        "self-distillation",
+        "on-policy",
+        "training-stability"
+      ]
+    },
+    {
+      "id": "arxiv:2612.11567",
+      "title": "Armil: Verifiable Recursive Self-Improvement of AI Infrastructure",
+      "url": "https://arxiv.org/abs/2612.11567",
+      "category": "Systems",
+      "published": "2026-12-09",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 67,
+        "github_stars": 2
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.11567",
+        "hf": "https://huggingface.co/papers/2612.11567",
+        "code": "https://github.com/INTOSYN/aritheia"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/6af3283055dd8acc32af8243/KAnfqLy8m7HWXS1DSpsNa.mp4"
+      },
+      "headline": "Armil은 독립 검증을 거친 recursive self-improvement로 LLM 자체 serving throughput을 10.17배 높였습니다.",
+      "tldr": "LLM이 자신을 실행하는 kernel·runtime을 최적화하는 경우, aggregate metric만 보고 승격하면 조용한 수치 오류가 baseline을 오염시킵니다. Armil은 operator 단위 독립 검증기 Aritheia와 자동 promotion controller를 결합해, 검증을 통과한 버전에서만 다음 최적화를 이어 가는 VRSI 시스템입니다. DeepSeek V4.1 Flash가 자신의 8-GPU stack을 11개 버전에 걸쳐 스스로 개선했습니다.",
+      "key_points": [
+        "self-hosted optimizer가 자기 실행 스택을 고치고, Aritheia가 operator 단위로 독립 검증한 뒤 controller가 승격한 버전에서만 다음 라운드를 진행합니다.",
+        "1M-token context를 유지한 채 throughput이 분당 정답 수 기준 75.40에서 766.51로 10.17배 늘었고, 자체 task 128개의 replay 시간은 88.5% 줄었습니다. TPU 학습에서는 workload 4개 중 2개가 1.61–1.64배 빨라졌습니다.",
+        "replay 검사만 쓰면 결함 있는 backward kernel이 승격되고 올바른 수정본은 거부되어 validation loss가 9.1–9.5% 올랐지만, Aritheia는 1세대에서 이 결함을 걸러 냈습니다."
+      ],
+      "efficiency": "serving throughput 10.17배, replay 시간 8.70배 단축, TPU 학습 최대 1.64배 가속을 수치 정확성을 지키면서 달성했습니다.",
+      "tags": [
+        "kernel-optimization",
+        "self-improvement",
+        "llm-serving",
+        "verification"
+      ]
+    },
+    {
+      "id": "arxiv:2612.12517",
+      "title": "Speak Early, Commit Late: An Anchor-Producer Architecture for Thinking While Speaking in a Full-Duplex Voice Model",
+      "url": "https://arxiv.org/abs/2612.12517",
+      "category": "LLM",
+      "published": "2026-12-09",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 50,
+        "github_stars": 757
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.12517",
+        "hf": "https://huggingface.co/papers/2612.12517",
+        "code": "https://github.com/adventists-ai/sophon-realtime"
+      },
+      "media": {
+        "type": "image",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/63137086c093ff968e0aaf1a/LkHZHguj7F3m8mR4I5HRq.gif"
+      },
+      "headline": "anchor–producer 구조의 full-duplex 음성 모델이 말하면서 추론해 Big Bench Audio 97.6%를 기록했습니다.",
+      "tldr": "음성 비서는 1초 안에 응답을 시작해야 하지만, 어려운 질문에는 몇 초 동안의 추론이 필요합니다. Sophon-Realtime v2는 단일 27B 모델이 내부적으로 추론하는 EP와 절 단위로 말하는 anchor 역할을 동시에 맡고, EP가 뒷받침하기 전에는 결론이나 숫자를 말하지 않는 commitment policy를 적용합니다. 이 구조로 바로 답하는 방식 대비 정확도를 크게 높이면서, 먼저 생각하고 말하는 방식보다 4.4초 일찍 발화를 시작합니다.",
+      "key_points": [
+        "anchor는 자유롭게 말하되 verdict나 숫자는 EP의 추론이 뒷받침한 뒤에만 말하고, pacing을 통해 큐에 쌓인 음성이 거의 소진될 때만 다음 절을 생성해 compute를 EP에 몰아줍니다.",
+        "commitment policy만으로 Big Bench Audio 정확도가 83.1%에서 97.6%로 올랐고, 정정 발화는 11.6%에서 2.2%로 줄었으며, 첫 소리까지의 추가 지연은 0.34초입니다. 바로 답하는 방식 대비로는 52.7%에서 97.6%로 올랐습니다.",
+        "공개된 29B 시스템은 실제 발화 음성 기준 97.1%로 공개 leaderboard의 OpenAI realtime 모델을 모두 앞섰지만, 저자들도 이 구조가 효과 없는 경우가 있다고 밝힙니다."
+      ],
+      "efficiency": "GPU 1장에서 단일 27B 모델로 추론과 발화를 병행해, 먼저 생각하는 방식보다 4.4초 일찍 말하기 시작하고 commitment policy의 추가 지연은 0.34초에 그칩니다.",
+      "tags": [
+        "full-duplex",
+        "speech-llm",
+        "thinking-while-speaking",
+        "latency"
+      ]
+    },
+    {
+      "id": "arxiv:2611.37452",
+      "title": "When Does Temporal Grounding Help Video Reasoning?",
+      "url": "https://arxiv.org/abs/2611.37452",
+      "category": "VLM",
+      "published": "2026-12-01",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 75,
+        "github_stars": 53
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2611.37452",
+        "hf": "https://huggingface.co/papers/2611.37452",
+        "code": "https://github.com/shuyansy/TGR-Reliance"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/65c4f99b27736b5b86c2cbda/z7qY3EhtOFwbeuhlrrBFo.mp4"
+      },
+      "headline": "대부분의 temporal grounding 모델은 자신이 예측한 span에 backbone보다도 덜 의존합니다.",
+      "tldr": "TGR 모델의 답이 실제로 예측한 video span에 의존하는지(grounding reliance)를 측정하기 위해 ReliaNeedle benchmark와 ReGAP 지표를 제안했습니다. 표준 지표에서는 성적이 좋지만, 대부분의 TGR 모델은 pretrained backbone보다 span에 덜 의존했고 원인은 학습 데이터와 recipe에 있었습니다. RelyGen으로 만든 20k 샘플로 학습하자 ReGAP이 두 배 이상 올랐습니다.",
+      "key_points": [
+        "ReGAP은 예측 span을 삭제했을 때의 confidence 변화를 같은 길이의 random 구간을 삭제했을 때와 비교해, span annotation 없이도 reliance를 측정합니다.",
+        "필요한 evidence span을 정확히 표시한 RelyGen 데이터 20k개만으로 ReGAP이 두 배 이상 올랐고, SFT 초기화 뒤 grounding-only reward로 RL을 하면 reliance와 정확도가 함께 좋아졌습니다.",
+        "answer reward로 RL하면 reliance가 무너지고, grounding 개선은 reliance가 높은 모델에서만 정확도 향상으로 이어집니다."
+      ],
+      "efficiency": "효율화 연구는 아니지만, 20k개 소규모 데이터만으로 grounding reliance를 두 배 이상 높일 수 있어 span 기반으로 video token을 선택·압축하는 시스템을 설계할 때 참고할 만합니다.",
+      "tags": [
+        "video-reasoning",
+        "temporal-grounding",
+        "benchmark",
+        "vlm"
+      ]
+    }
+  ]
+}
