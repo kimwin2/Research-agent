@@ -1,0 +1,182 @@
+{
+  "date": "2026-12-11",
+  "generated_at": "2026-12-10T23:02:46+00:00",
+  "candidates": {
+    "hackernews": 30,
+    "hf_daily": 60,
+    "arxiv": 20
+  },
+  "usage": {
+    "input_tokens": 24652,
+    "output_tokens": 3359,
+    "calls": 2,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "items": [
+    {
+      "id": "arxiv:2612.11463",
+      "title": "CausalViT: A Native Causal Vision Encoder at Million-Token Scale",
+      "url": "https://arxiv.org/abs/2612.11463",
+      "category": "VLM",
+      "published": "2026-12-10",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 153
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.11463",
+        "hf": "https://huggingface.co/papers/2612.11463"
+      },
+      "media": null,
+      "headline": "CausalViT는 고정 크기 history memory로 수백만 visual token까지 확장되는 native causal vision encoder다.",
+      "tldr": "기존 vision encoder로는 긴 video와 live stream을 고정된 메모리 안에서 인코딩하기 어렵다. CausalViT는 frame 안에서는 bidirectional attention을, frame 사이에서는 엄격한 causal 구조를 쓰는 3:1 hybrid backbone(KDA + MoTA)을 사용하고, query와 무관하게 동작하는 PatchSelector를 붙여 LLM prefill 비용을 줄였다. 그 결과 기존 주류 encoder보다 성능이 높았고 visual token을 60~75% 제거해도 정확도 손실이 거의 없었다.",
+      "key_points": [
+        "Kimi Delta Attention이 고정 크기 recurrent state로 장기 temporal context를 전달하고, Mixture-of-Time Attention은 최근 구간에 직접 접근하며, 전용 hardware-efficient kernel을 함께 쓴다.",
+        "저자들이 공정 비교라고 밝힌 조건에서 image understanding 평균이 +3.40 올랐고, PatchSelector는 visual token을 60~75% 줄여 256K context에서 LLM prefill을 2.23배 빠르게 했다.",
+        "20B image-text 쌍과 1M시간 분량 video-text로 2단계 대규모 pretraining이 필요하며, long-video 결과는 encoder를 고정한(frozen-encoder) 설정 기준이다."
+      ],
+      "efficiency": "history memory가 일정하게 유지되고, visual token을 60~75% 줄여 256K context 기준 LLM prefill이 2.23배 빨라진다.",
+      "tags": [
+        "vision-encoder",
+        "visual-token-pruning",
+        "linear-attention",
+        "long-video"
+      ]
+    },
+    {
+      "id": "hn:50806994",
+      "title": "Local LLM development is here?",
+      "url": "https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/",
+      "category": "Systems",
+      "published": "2026-12-08",
+      "sources": [
+        "hackernews"
+      ],
+      "signals": {
+        "hn_points": 509,
+        "hn_comments": 425
+      },
+      "links": {
+        "hn": "https://news.ycombinator.com/item?id=50806994"
+      },
+      "media": {
+        "type": "image",
+        "url": "https://blog.klabbet.com/wp-content/uploads/2021/11/logo-grue.png?w=200"
+      },
+      "headline": "로컬 Qwen4 35B A3B는 코딩 작업에서 쓸 만하지만 요구사항의 빈칸을 채우는 능력은 GPT보다 떨어졌다.",
+      "tldr": "한 개발자가 실제 업무 과제 하나로 Copilot auto(GPT Terra 6.1)와 로컬 Qwen4 35B A3B를 비교했다. planning은 Qwen4가 조금 더 빨랐지만, 구현에서는 수정 요청이 10회 대 4회, 소요 시간이 89분 대 58분으로 더 많이 걸렸다. 글쓴이는 planning은 GPT, 구현은 로컬 Qwen4로 나누자고 제안한다.",
+      "key_points": [
+        "35B 파라미터 중 3B만 활성화되는 MoE 모델이 로컬 노트북에서 GPT와 비슷한 생성 속도를 냈고, 품질 차이는 모호한 요구사항을 추론하는 능력에서 나왔다.",
+        "planning은 4분 30초 대 5분, 구현은 89분 대 58분이었고, Copilot Review에서 Qwen4 결과에만 보안 이슈 2건이 나왔다.",
+        "과제 하나로 한 일화성 비교이며, 리뷰 도구가 GPT 기반이라 편향이 있을 수 있다고 글쓴이 스스로 인정했다."
+      ],
+      "efficiency": "GPT 경로의 비용은 약 $2(202 credits)였고, 글쓴이는 planning/구현 분리로 token 지출을 80% 줄일 수 있다고 주장하지만 실제로 측정한 값은 아니다.",
+      "tags": [
+        "local-llm",
+        "moe",
+        "coding-agents"
+      ]
+    },
+    {
+      "id": "hn:50823377",
+      "title": "Theta – A foundation model trained on neural network weights directly",
+      "url": "https://weightspacelabs.ai/theta/",
+      "category": "LLM",
+      "published": "2026-12-09",
+      "sources": [
+        "hackernews"
+      ],
+      "signals": {
+        "hn_points": 596,
+        "hn_comments": 195
+      },
+      "links": {
+        "hn": "https://news.ycombinator.com/item?id=50823377"
+      },
+      "media": null,
+      "headline": "Theta는 Hugging Face 모델 50,000개의 weight로 학습한 3B weight-space foundation model이다.",
+      "tldr": "LLM이 weight를 텍스트로 읽고 편집하는 방식은 모델 하나에 수백만 token이 든다. Theta는 신경망을 압축된 latent embedding으로 인코딩하고 다시 동작하는 weight로 디코딩하는 VAE이며, unsupervised로 pretraining했다. 이 latent space에서 모델 임베딩, 재구성, 최적화가 가능하다.",
+      "key_points": [
+        "permutation 같은 weight 대칭성을 고려해 모델을 256차원 token으로 표현하고, 매끄럽고 미분 가능한 latent에서 GPU 1장으로 몇 초 만에 gradient 기반 이동을 할 수 있다.",
+        "ResNet-50을 2배 압축해 재구성하면 ImageNet top-1이 60.4%, latent refinement 10 step 후 67.4%(원본 76.3%)이고, 작은 CIFAR-10 CNN은 Adam보다 2.8배 적은 step으로 66%에 도달했다.",
+        "재구성 정확도가 원본보다 여전히 크게 낮고, latent optimization 결과는 작은 CNN 실험에 한정된다."
+      ],
+      "efficiency": "LLM 기반 weight 편집(약 38k token에 31.8%에서 포화)과 달리 latent에서 gradient로 최적화하며, 모델을 2배 압축하고 CNN 학습 step을 2.8배 줄인다.",
+      "tags": [
+        "weight-space-learning",
+        "model-compression",
+        "foundation-model"
+      ]
+    },
+    {
+      "id": "hn:50837516",
+      "title": "Qwen-SVG",
+      "url": "https://github.com/QwenLM/Qwen-SVG",
+      "category": "VLM",
+      "published": "2026-12-10",
+      "sources": [
+        "hackernews"
+      ],
+      "signals": {
+        "hn_points": 598,
+        "hn_comments": 82
+      },
+      "links": {
+        "hn": "https://news.ycombinator.com/item?id=50837516"
+      },
+      "media": null,
+      "headline": "Qwen-SVG는 이미지, 영상, 텍스트, 오디오를 하나의 SVG 코드 표현으로 생성한다.",
+      "tldr": "모달리티 간 의미를 맞추기 위해 Qwen-SVG는 해석 가능하고 통일된 코드 표현을 쓴다. vision은 path·gradient·animateTransform으로, 텍스트는 text·path로, 오디오는 양자화된 cosine 계수와 noise band로 표현하며 JavaScript decoder가 오디오를 복원한다.",
+      "key_points": [
+        "하나의 SVG 파일에 CodeImage, CodeVideo, CodeLanguage, CodeAudio가 함께 들어가고 브라우저가 이를 렌더링·재생한다.",
+        "제공된 원문에는 정량 벤치마크 수치가 없다.",
+        "코드 표현이라 객체 단위로 찾고 편집하기 쉽지만, 사진 수준 재현의 품질과 효율은 원문에서 확인되지 않는다."
+      ],
+      "efficiency": "효율 수치는 없으며, latent 대신 압축적이고 편집 가능한 코드로 멀티모달 출력을 표현하는 대안으로 볼 수 있다.",
+      "tags": [
+        "multimodal-generation",
+        "svg",
+        "unified-representation"
+      ]
+    },
+    {
+      "id": "hn:50810899",
+      "title": "State of AI, 2026",
+      "url": "https://openrouter.ai/state-of-ai/2026",
+      "category": "LLM",
+      "published": "2026-12-08",
+      "sources": [
+        "hackernews"
+      ],
+      "signals": {
+        "hn_points": 627,
+        "hn_comments": 199
+      },
+      "links": {
+        "hn": "https://news.ycombinator.com/item?id=50810899"
+      },
+      "media": {
+        "type": "image",
+        "url": "https://openrouter.ai/images/data/state-of-ai-2026/card-launch.png?v=2"
+      },
+      "headline": "OpenRouter 1년치 token은 25배 늘었고 11월에는 agent가 token의 79%를 썼다.",
+      "tldr": "OpenRouter는 2025년 12월부터 2026년 11월까지 3.13 quadrillion token과 209B request를 분석했다. agent 트래픽이 폭증하면서 open-weight 모델의 token 점유율이 78%에 이르렀지만, 지출의 약 3/4은 여전히 closed-weight 모델이 차지한다.",
+      "key_points": [
+        "agentic request는 평균 86,200 token으로 human 요청(약 3,500)보다 약 24배 길며, 같은 context를 반복해서 읽기 때문에 cache 활용이 핵심이 됐다.",
+        "uncached input은 cached input보다 약 8배, output은 약 28배 비싸며, 1월부터 11월까지 유료 token은 52배, 지출은 8.4배 늘었고 token당 평균 가격은 84% 떨어졌다.",
+        "OpenRouter 플랫폼만의 데이터이고, agent 판별은 7개 신호를 쓰는 자체 classifier에 의존한다."
+      ],
+      "efficiency": "효율 연구는 아니지만, agent 워크로드에서는 prefix caching과 input 비용 최적화가 비용을 좌우한다(uncached input은 cached 대비 약 8배)는 점을 데이터로 보여준다.",
+      "tags": [
+        "inference-cost",
+        "agents",
+        "kv-cache",
+        "open-weight"
+      ]
+    }
+  ]
+}
