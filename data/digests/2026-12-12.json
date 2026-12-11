@@ -1,0 +1,189 @@
+{
+  "date": "2026-12-12",
+  "generated_at": "2026-12-11T12:08:28+00:00",
+  "candidates": {
+    "hackernews": 30,
+    "hf_daily": 60,
+    "arxiv": 20
+  },
+  "usage": {
+    "input_tokens": 17623,
+    "output_tokens": 3714,
+    "calls": 2,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "items": [
+    {
+      "id": "arxiv:2612.11844",
+      "title": "Coding2Anything",
+      "url": "https://arxiv.org/abs/2612.11844",
+      "category": "LLM",
+      "published": "2026-12-10",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 190,
+        "github_stars": 15
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.11844",
+        "hf": "https://huggingface.co/papers/2612.11844",
+        "code": "https://github.com/OpenDCAI/Coding2Anything"
+      },
+      "media": null,
+      "headline": "code를 생성·제어 interface로 보는 'Coding2Anything' 패러다임으로 7개 도메인의 coding agent를 정리한 survey입니다.",
+      "tldr": "coding agent가 소프트웨어 개발을 넘어 미디어 제작, interactive world building, physical control로 확장되고 있지만, 이를 아우르는 공통 틀은 아직 없습니다. 이 논문은 7개 도메인의 대표 시스템·방법·benchmark를 리뷰하며 생성된 code가 무엇을 제어하고, 어떻게 실행되며, 어떻게 평가되는지를 분석합니다.",
+      "key_points": [
+        "code는 domain tool이 어떤 연산을 어떤 순서와 조건으로 수행할지 지정하는 생성·제어 interface 역할을 합니다.",
+        "survey 논문이라 정량적 결과는 없고, '실행 성공'과 '실제 task 완료'를 구분하고 수정을 거치며 요구사항이 유지되는지를 분석의 축으로 삼습니다.",
+        "사용 중에 변하는 interactive world와 새로운 관측에 적응하는 physical workflow로의 확장은 전망으로만 짧게 다룹니다."
+      ],
+      "efficiency": "효율성 연구는 아니지만, 실행 성공과 task 완료를 구분하는 관점은 code 기반 agent 시스템의 평가 비용과 신뢰성을 설계할 때 참고가 됩니다.",
+      "tags": [
+        "coding-agents",
+        "survey",
+        "code-as-interface"
+      ]
+    },
+    {
+      "id": "arxiv:2612.15097",
+      "title": "WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales",
+      "url": "https://arxiv.org/abs/2612.15097",
+      "category": "VLM",
+      "published": "2026-12-10",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 59,
+        "github_stars": 1924
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.15097",
+        "hf": "https://huggingface.co/papers/2612.15097",
+        "code": "https://github.com/Tencent/WeMM-Embedding"
+      },
+      "media": null,
+      "headline": "0.9B~35B-A3B omnimodal embedding 모델군으로, 35B-A3B가 MMEB-v3 65.4로 SOTA를 달성했습니다.",
+      "tldr": "text, image, visual document, audio, audio-visual video와 interleaved 입력까지 하나로 처리하는 범용 embedding 모델군 WeMM-Embedding-Omni를 공개했습니다. omnimodal alignment, multi-teacher distillation, closed-set decision task를 포함한 joint training으로 구성된 3단계 pipeline으로 학습했으며, 0.9B 모델조차 대부분의 더 큰 baseline을 앞섭니다.",
+      "key_points": [
+        "학습은 3단계 pipeline(대규모 omnimodal alignment → curated multi-teacher distillation → closed-set decision task를 같은 bi-encoder에 넣는 joint training)으로 이루어지며, output dimension을 유연하게 고를 수 있습니다.",
+        "35B-A3B는 MMEB-v3 65.4를 기록했고, MAEB(audio)와 MVEB(audio-visual video)에서는 기존 baseline보다 약 10점 높으며 MIEB-lite와 MTEB retrieval에서도 omnimodal 모델 중 1위입니다.",
+        "closed-set decision-making은 초기 탐색 수준이고, WeChat 사내 task에서의 개선 폭은 구체적인 수치 없이 보고되었습니다."
+      ],
+      "efficiency": "0.9B 모델이 대부분의 더 큰 baseline을 넘고, MoE 35B-A3B는 active parameter가 3B여서 작은 compute로 omnimodal retrieval을 할 수 있습니다(weights와 code 공개).",
+      "tags": [
+        "multimodal-embedding",
+        "distillation",
+        "omnimodal",
+        "retrieval"
+      ]
+    },
+    {
+      "id": "arxiv:2612.13820",
+      "title": "PsyPhys-Bench: Can Vision-Language Models Perceive Psychological and Physiological States from Faces?",
+      "url": "https://arxiv.org/abs/2612.13820",
+      "category": "VLM",
+      "published": "2026-12-10",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 116,
+        "github_stars": 32
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.13820",
+        "hf": "https://huggingface.co/papers/2612.13820",
+        "code": "https://github.com/FacePhys/PsyPhys-Bench"
+      },
+      "media": null,
+      "headline": "VLM은 얼굴 영상에서 맥박·호흡을 인식하지 못하며(r≤0.17), 원인은 visual encoder 단계의 perception 손실입니다.",
+      "tldr": "21개 데이터셋에서 모은 10,110개 항목으로 31개 VLM을 평가한 결과, 감정·눈 상태는 잘 인식했지만 생리 신호 추정은 contact sensor 측정값과 거의 상관이 없었습니다. encoder의 초기 layer가 미세한 피부색 변화를 억제하고, language model 앞단에 인접 frame을 비교하는 component가 없는 것이 원인으로 밝혀졌습니다. 이를 보완한 2B 규모의 PsyPhys-VLM은 심박 평균 오차 4.9 bpm을 달성했습니다.",
+      "key_points": [
+        "PsyPhys-VLM은 2B VLM의 encoder 옆에 skin-color averaging과 frame comparison 경로를 추가합니다.",
+        "held-out 데이터에서 심박 오차 4.9 bpm으로 평가된 모든 VLM보다 정확했고, 최근 운동 여부 인식의 balanced accuracy는 60.9%로 기존 VLM의 최대치 52.7%를 앞섰습니다.",
+        "생리 신호 추정 실패는 model size나 thinking mode와 무관했으며, 측정된 심박을 text로 주면 대형 VLM 3개가 최근 운동 여부를 인식하므로 실패 원인은 reasoning이 아니라 perception입니다."
+      ],
+      "efficiency": "모델을 키우거나 thinking mode를 켜도 해결되지 않는 문제를 2B VLM에 가벼운 신호처리 경로를 더하는 것만으로 풀었습니다.",
+      "tags": [
+        "vlm",
+        "benchmark",
+        "physiological-sensing",
+        "visual-encoder"
+      ]
+    },
+    {
+      "id": "arxiv:2612.05657",
+      "title": "HarnessTax: How Much Does the Harness Matter for Coding Agents?",
+      "url": "https://arxiv.org/abs/2612.05657",
+      "category": "LLM",
+      "published": "2026-12-09",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 65,
+        "github_stars": 23
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.05657",
+        "hf": "https://huggingface.co/papers/2612.05657",
+        "code": "https://github.com/HarnessTax/harnesstax"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/66253597f5c285535c91cfaf/PGSYvzez8AA1H61hkoLT_.mp4"
+      },
+      "headline": "coding agent harness는 성공률은 거의 바꾸지 않으면서 비용은 최대 2.1배까지 늘립니다.",
+      "tldr": "Claude Code, Codex, Pi 등 3개 production harness에서 8개 모델을 4개 benchmark로 평가해, harness와 그 구성 요소가 비용과 성공률에 미치는 영향을 분석했습니다. 모델을 고정하면 harness에 따른 성공률 차이는 작고 비용 차이는 커서, 저자들은 이를 'harness tax'라고 부릅니다.",
+      "key_points": [
+        "추가 비용의 상당 부분은 매 호출마다 다시 보내는 system prompt, tool definition(모델이 한 번도 쓰지 않는 tool 포함), 누적 context에서 나옵니다.",
+        "Claude Fable 5로 Terminal-Bench 4.0을 돌렸을 때 Claude Code는 Pi 대비 비용이 2.1배였지만 성공률 차이는 통계적으로 검출되지 않았고, Codex에서 subagent를 켜면 Terminal-Bench 2.0 비용이 3.0배로 늘었지만 성공률은 오르지 않았습니다.",
+        "tool이 4개뿐인 Pi가 모든 benchmark에서 cost-success Pareto frontier에 있었고, 성공률 차이가 날 때는 대용량 image 입력 처리 같은 system-level 기능이 일부 원인이었습니다."
+      ],
+      "efficiency": "성공률을 유지하면서 최소 구성 harness를 쓰고 불필요한 tool definition과 subagent를 빼면 agent 비용을 2~3배 줄일 수 있습니다.",
+      "tags": [
+        "coding-agents",
+        "agent-harness",
+        "inference-cost"
+      ]
+    },
+    {
+      "id": "arxiv:2612.12838",
+      "title": "RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research",
+      "url": "https://arxiv.org/abs/2612.12838",
+      "category": "LLM",
+      "published": "2026-12-09",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 80,
+        "github_stars": 262
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.12838",
+        "hf": "https://huggingface.co/papers/2612.12838",
+        "code": "https://github.com/aiming-lab/RSI-Exam"
+      },
+      "media": null,
+      "headline": "recursive self-improvement benchmark에서 최강 시스템도 100점 만점에 48.7점에 그쳤습니다.",
+      "tldr": "이 benchmark는 agent가 이미 동작하는 method를 개선했을 때 그 향상이 보지 못한 입력에서도 유지되는지를 측정합니다. RSI-Exam 1.0은 6개 도메인의 80개 research task로 구성되며, agent는 최대 12시간 동안 visible 입력으로 self-check를 하며 method를 개선하고 이후 별도 verifier가 hidden 입력에서 한 번 실행해 채점합니다. 19개 model-harness 시스템을 평가했습니다.",
+      "key_points": [
+        "점수는 starter 0점, reference solution 60점, 근거 있는 상한 100점으로 정규화되며, task는 50개 기관의 130명 이상 전문가가 기여하고 4단계 리뷰를 거쳤습니다.",
+        "GPT-6.2 Astra + Codex가 평균 48.7점으로 가장 높았고, 모든 시스템이 visible 입력보다 hidden 입력에서 점수가 낮았으며 그 하락폭은 Claude 모델이 가장 작았습니다.",
+        "강한 시스템은 가장 강한 기존 제출물에서 출발해도 많은 task를 개선했지만, 약한 시스템은 거의 개선하지 못했습니다."
+      ],
+      "efficiency": "효율성 연구는 아니지만, efficient-method 연구를 agent로 자동화할 때 visible metric에 대한 overfitting이 일반화되는 향상과 다르다는 점을 수치로 경고합니다.",
+      "tags": [
+        "benchmark",
+        "research-agents",
+        "self-improvement"
+      ]
+    }
+  ]
+}
