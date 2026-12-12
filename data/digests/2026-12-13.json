@@ -1,0 +1,196 @@
+{
+  "date": "2026-12-13",
+  "generated_at": "2026-12-12T22:26:05+00:00",
+  "candidates": {
+    "hackernews": 30,
+    "hf_daily": 60,
+    "arxiv": 20
+  },
+  "usage": {
+    "input_tokens": 20415,
+    "output_tokens": 3563,
+    "calls": 2,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "items": [
+    {
+      "id": "hn:50857431",
+      "title": "GPT-6.3 Astra",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "category": "LLM",
+      "published": "2026-12-11",
+      "sources": [
+        "hackernews"
+      ],
+      "signals": {
+        "hn_points": 1711,
+        "hn_comments": 961
+      },
+      "links": {
+        "hn": "https://news.ycombinator.com/item?id=50857431"
+      },
+      "media": {
+        "type": "image",
+        "url": "https://cdn.openai.com/mdx-assets/53ee3208-92f2-4220-bf6a-045fcc4ed950/d04bac52-f7d9-4cdb-8046-d4de651ee1ea.318c52cd.jpg"
+      },
+      "headline": "OpenAI의 GPT-6.3 Astra가 Terminal-Bench 4.1에서 67.3%를 기록해 Claude Fable 5.2와 Gemini 4 Neon을 앞섰다고 밝혔습니다.",
+      "tldr": "OpenAI가 coding, 시각 디자인, 전문 업무용 flagship model인 GPT-6.3 Astra를 공개했습니다. Terminal-Bench 4.1에서는 Claude Fable 5.2보다 높은 점수를 내면서 task당 비용은 그 1/10 수준이라고 주장합니다. 이번 버전부터 audio를 token으로 직접 처리하고, video frame을 묶어 encoding해 token 사용을 줄입니다.",
+      "key_points": [
+        "audio를 text·image처럼 token으로 직접 처리하고, video frame은 개별 처리 대신 함께 encoding해 압축합니다. 필요하면 긴 영상의 특정 구간을 더 높은 frame rate로 다시 봅니다.",
+        "Terminal-Bench 4.1에서 67.3%를 기록했고 task당 비용은 $4.40로, Claude Fable 5.2의 65.8%·$49.98보다 높고 쌉니다. Vals Code Migration에서는 89.6%를 기록했습니다.",
+        "모든 수치는 OpenAI의 자체 발표와 Artificial Analysis 결과이고, 일부 benchmark는 내부 평가입니다. API 속도 25% 향상과 'token 사용 거의 절반'은 각각 회사 발표와 고객 인용일 뿐 독립 검증된 수치가 아닙니다."
+      ],
+      "efficiency": "API의 standard·fast 모드 serving 속도가 25% 빨라졌고, video frame을 함께 encoding해 영상 분석에 드는 token과 비용을 줄였다고 하지만 video 쪽 절감 폭은 수치로 제시되지 않았습니다.",
+      "tags": [
+        "frontier-model",
+        "agentic-coding",
+        "audio-video",
+        "cost-efficiency"
+      ]
+    },
+    {
+      "id": "arxiv:2612.15631",
+      "title": "Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation",
+      "url": "https://arxiv.org/abs/2612.15631",
+      "category": "VLM",
+      "published": "2026-12-11",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 56,
+        "github_stars": 2851
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.15631",
+        "hf": "https://huggingface.co/papers/2612.15631",
+        "code": "https://github.com/QwenLM/Qwen-SVG"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/661cfae9a853782abad2a495/o_4NtY-m1MvAH_ugvdffl.mp4"
+      },
+      "headline": "Qwen-SVG는 실행 가능한 code를 공통 표현으로 써서 text·image·video·audio 생성을 하나로 통합합니다.",
+      "tldr": "text를 제외한 modality는 latent 표현에 단어 수준의 명시적 semantics가 없다는 semantic gap 문제를 다룹니다. Qwen-SVG는 text, image, video, audio를 모두 code document로 생성하며, audio는 MDCT 기반의 CodeAudio로 표현해 JavaScript renderer로 waveform을 합성합니다. 9개 task에서 통합 생성이 가능함을 보였지만, 제공된 abstract에는 정량 수치가 없습니다.",
+      "key_points": [
+        "CodeLanguage(문자·서예 윤곽), CodeImage(path·gradient), CodeVideo(움직임), CodeAudio(양자화된 MDCT 계수·gain·band energy)로 모든 modality를 code로 표현합니다.",
+        "9개 task에서 통합 생성을 시연했지만 abstract에는 benchmark 수치가 없습니다.",
+        "렌더링 가능한 vector·parametric 표현에 한정되므로, 사실적인 pixel 품질 수준은 abstract만으로는 알 수 없습니다."
+      ],
+      "efficiency": "효율성 논문은 아니지만, MDCT 기반 audio 표현을 compact하다고 소개한 만큼 code 표현이 latent tokenizer를 대체할 가능성이 있습니다. 다만 압축률 수치는 제시되지 않았습니다.",
+      "tags": [
+        "unified-generation",
+        "code-representation",
+        "multimodal",
+        "svg"
+      ]
+    },
+    {
+      "id": "hn:50841026",
+      "title": "Gemini Transcribe 1",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+      "category": "LLM",
+      "published": "2026-12-10",
+      "sources": [
+        "hackernews"
+      ],
+      "signals": {
+        "hn_points": 587,
+        "hn_comments": 295
+      },
+      "links": {
+        "hn": "https://news.ycombinator.com/item?id=50841026"
+      },
+      "media": {
+        "type": "image",
+        "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini_transcribe_bundle__blog-header.width-1300.jpg"
+      },
+      "headline": "Google이 Gemini Transcribe Live 1과 Transcribe 1을 공개했고, 비스트리밍 WER을 2.6%에서 2.2%로 낮췄습니다.",
+      "tldr": "Google이 실시간 streaming용 Gemini Transcribe Live 1과 최대 8시간 길이 batch 음성용 Gemini Transcribe 1을 출시했습니다. 두 모델 모두 사용자 지정 용어를 최대 1,000개까지 추가할 수 있고, 시끄러운 8kHz 전화 음성에서도 정확도를 유지하는 것을 목표로 합니다.",
+      "key_points": [
+        "Live 1은 88개 언어의 streaming과 8kHz telephony를 지원합니다. Transcribe 1은 93개 언어, word-level timestamp, 15분 미만 녹음에서 최대 8명 화자 구분을 지원합니다.",
+        "Artificial Analysis 기준 streaming WER은 2.6%(전체 3위), non-streaming WER은 2.2%(이전 모델 2.6%)이며, Voice Arena streaming 부문에서 1위를 기록했습니다.",
+        "FLEURS 25개 주요 언어 중 19개만 WER/CER 5% 미만이고, 화자 구분은 15분 미만 녹음에만 적용됩니다."
+      ],
+      "efficiency": "Transcribe 1은 녹음된 음성을 이전 모델인 Gemini 3.5 Transcribe보다 약 30% 빠르게 처리하고, 8시간 분량을 한 번의 request로 처리합니다.",
+      "tags": [
+        "speech-to-text",
+        "asr",
+        "streaming",
+        "long-audio"
+      ]
+    },
+    {
+      "id": "arxiv:2612.17172",
+      "title": "PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent",
+      "url": "https://arxiv.org/abs/2612.17172",
+      "category": "VLA",
+      "published": "2026-12-11",
+      "sources": [
+        "hf_daily",
+        "arxiv"
+      ],
+      "signals": {
+        "hf_upvotes": 52
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.17172",
+        "hf": "https://huggingface.co/papers/2612.17172"
+      },
+      "media": null,
+      "headline": "PyRUA-Coder는 code 기반 action으로 reasoning agent 대비 token을 18-45배 줄이고 turn당 약 1초로 동작합니다.",
+      "tldr": "robot-use agent는 실시간 실행과 open-world 일반화가 서로 충돌하는 문제를 안고 있습니다. 이 연구는 code action 자체가 공간·시간·조합 구조를 담고 있다는 점에 착안해, 별도의 chain-of-thought 대신 code 줄 단위 annotation을 붙이는 Residual Contextual Reasoning(RCR)을 제안했습니다. 이를 바탕으로 simulation에서만 학습한 27B 모델을 만들었고, 이 모델은 한 번도 본 적 없는 실물 dual-arm robot에서도 zero-shot으로 실시간 동작합니다.",
+      "key_points": [
+        "직접적인 EEF control, high-level function call, residual semantic annotation을 하나의 code로 통합해 action, reasoning, memory를 모두 code로 표현하고, Residual Context Distillation과 RL로 학습합니다.",
+        "RoboTwin 2.0(처음 보는 robot·physics engine)에서 57.1% 성공률을 기록해 가장 강한 VLA·world action model의 3.8배이며, 처음 보는 benchmark에서 RCR은 code-only 대비 6.6%p와 12.1%p를 개선했습니다.",
+        "27B 모델을 simulation에서만 학습했고, 실물 robot 결과는 dual-arm 한 종류에서의 zero-shot 시연입니다."
+      ],
+      "efficiency": "같은 크기의 reasoning agent보다 token 소모가 18-45배 적고, inference turn당 약 1초로 실시간 제어가 가능합니다.",
+      "tags": [
+        "vla",
+        "code-as-action",
+        "robot-agent",
+        "reasoning-efficiency"
+      ]
+    },
+    {
+      "id": "arxiv:2612.01618",
+      "title": "WeGen2: Native Pixel-Space Modeling for Unified Multimodal Creation",
+      "url": "https://arxiv.org/abs/2612.01618",
+      "category": "VLM",
+      "published": "2026-12-03",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 61,
+        "github_stars": 527
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.01618",
+        "hf": "https://huggingface.co/papers/2612.01618",
+        "code": "https://github.com/WeChatCV/WeGen2"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/65a61f11d81b6fa6c8b98637/G7lNWBAZ0Zqyhj4pAbSxp.mp4"
+      },
+      "headline": "WeGen2는 61B total·7B activated pixel-space MoT로 11개 생성·편집 benchmark에서 최상위권 성능을 냈습니다.",
+      "tldr": "이해와 생성을 하나의 모델로 합치면 두 task가 서로 충돌하는 문제가 있습니다. WeGen2는 이 문제를 줄이기 위해 native pixel-space 구조의 Asymmetrical Mixture-of-Transformer(A-MoT)를 설계하고, task 유형과 해상도를 단계적으로 바꾸는 Progressive Heterogeneous Training으로 학습했습니다.",
+      "key_points": [
+        "A-MoT는 attention residual transformer를 MoT에 결합하고, 이해와 생성 branch에 서로 다른 attention과 expert를 둬 task 충돌을 줄입니다.",
+        "61B total / 7B activated parameter로 11개 생성·편집 benchmark에서 top-tier 성능을 주장하지만, abstract에는 구체적인 점수가 없습니다.",
+        "상업용 응용 사례는 정성적으로만 제시되었습니다."
+      ],
+      "efficiency": "MoT 구조 덕분에 61B 중 7B만 활성화되어 추론 시 실제로 계산에 쓰이는 parameter가 약 1/9로 줄어듭니다.",
+      "tags": [
+        "unified-multimodal",
+        "mixture-of-transformers",
+        "image-generation",
+        "sparse-activation"
+      ]
+    }
+  ]
+}
