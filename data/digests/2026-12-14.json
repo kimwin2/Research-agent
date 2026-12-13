@@ -1,0 +1,189 @@
+{
+  "date": "2026-12-14",
+  "generated_at": "2026-12-13T10:04:06+00:00",
+  "candidates": {
+    "hackernews": 30,
+    "hf_daily": 60,
+    "arxiv": 20
+  },
+  "usage": {
+    "input_tokens": 17205,
+    "output_tokens": 3151,
+    "calls": 2,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "items": [
+    {
+      "id": "hn:50843521",
+      "title": "Attention really is all you need",
+      "url": "https://nickalexander.org/attention-really-is-all-you-need.html",
+      "category": "LLM",
+      "published": "2026-12-10",
+      "sources": [
+        "hackernews"
+      ],
+      "signals": {
+        "hn_points": 834,
+        "hn_comments": 296
+      },
+      "links": {
+        "hn": "https://news.ycombinator.com/item?id=50843521"
+      },
+      "media": {
+        "type": "image",
+        "url": "https://nickalexander.org/assets/images/og/attention.jpg"
+      },
+      "headline": "ML 논문이 아니라, 스마트폰 시대에 사라져 가는 인간의 집중력을 다룬 에세이다.",
+      "tldr": "제목은 Transformer 논문을 패러디했지만 내용은 인간의 attention을 다룬다. 저자는 Orwell과 Huxley를 끌어와 스마트폰을 감시 장치이자 쾌락 장치로 규정하고, 집중이 위대한 결과물의 원천이라고 주장한다.",
+      "key_points": [
+        "스마트폰은 1984의 telescreen과 Brave New World의 soma를 하나로 합친 물건이며, 그 안의 propaganda는 광고를 산 쪽의 것이라는 주장이다.",
+        "미국인의 휴대폰은 하루 평균 80회 울리고, 지식 노동자가 8시간 중 집중해서 일하는 시간은 약 2시간 48분이라는 분석을 인용한다.",
+        "실험이나 기술적 기여가 없는 오피니언 글이라 efficient ML 연구와는 직접 관련이 없다."
+      ],
+      "efficiency": "기술적 효율화 내용은 없고, 엔지니어에게는 깊은 집중 시간을 지키라는 메시지 정도만 남는다.",
+      "tags": [
+        "essay",
+        "off-topic"
+      ]
+    },
+    {
+      "id": "arxiv:2612.04349",
+      "title": "Seeing Motion from the Right Perspective: Improving MLLMs with Question-Aligned Relative Trajectories for 4D Understanding",
+      "url": "https://arxiv.org/abs/2612.04349",
+      "category": "VLM",
+      "published": "2026-12-03",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 73,
+        "github_stars": 17
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.04349",
+        "hf": "https://huggingface.co/papers/2612.04349",
+        "code": "https://github.com/cvlab-kaist/Quartet4D"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/66d1480e1dbd780574bde476/AErOWtnJLMxrtg2J9ubox.mp4"
+      },
+      "headline": "궤적을 질문에 맞춘 관점의 상대 궤적으로 바꿔 주면 MLLM의 4D QA 성능이 크게 오른다.",
+      "tldr": "MLLM에 3D 궤적을 world coordinate로 주면 4D QA 성능이 조금밖에 오르지 않지만, 같은 움직임을 질문 관점에서 표현하면 크게 오른다. 저자들은 이 관찰을 바탕으로 Quartet4D를 만들었고, DSI-Bench와 VLM4D에서 geometry-enhanced 모델보다 일관되게 나은 성능을 보였다.",
+      "key_points": [
+        "grounding module이 대상과 필요한 관점을 찾아 상대 궤적을 만들고, Trajectory-QA MLLM이 이 궤적을 근거로 답한다.",
+        "DSI-Bench와 VLM4D에서 일관된 개선을 보고하지만, 초록에는 구체적인 수치가 없다.",
+        "궤적 생성과 grounding 단계가 추가로 필요하며, 효과는 4D motion QA에 한해 검증됐다."
+      ],
+      "efficiency": "효율화 연구는 아니며, 같은 정보도 어떤 관점으로 표현해 주느냐에 따라 모델이 쓰는 효과가 달라진다는 점이 입력 설계에 시사점을 준다.",
+      "tags": [
+        "mllm",
+        "4d-understanding",
+        "trajectory",
+        "spatial-reasoning"
+      ]
+    },
+    {
+      "id": "arxiv:2612.17246",
+      "title": "Understanding and Harnessing Latent Knowledge in Large Foundation Models",
+      "url": "https://arxiv.org/abs/2612.17246",
+      "category": "LLM",
+      "published": "2026-12-11",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 87,
+        "github_stars": 22
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.17246",
+        "hf": "https://huggingface.co/papers/2612.17246",
+        "code": "https://github.com/muzishen/Awesome-Latent-Knowledge"
+      },
+      "media": null,
+      "headline": "대형 foundation model이 알지만 제대로 쓰지 못하는 latent knowledge를 정의하고 분석 방법론을 정리한 survey다.",
+      "tldr": "질문을 바꿔 말하면 사실 회상이 무너지고, 이미지를 보지 않고도 VQA에 답하는 등 모델 지식과 실제 사용 사이에는 간극이 있다. 이 논문은 이를 latent knowledge로 정의하고, 그 형성 과정과 probe·intervention·distillation 연구를 비교 정리한다.",
+      "key_points": [
+        "행동 비교, probe, 구성요소 및 계산 경로에 대한 intervention을 구분해, 정보가 존재한다는 것과 모델이 실제로 사용한다는 것을 따로 검증하라고 제안한다.",
+        "survey라서 새로운 실험 수치는 없다.",
+        "말로 표현하기 어려운 perception·action 지식의 검증, elicitation과 새로운 학습의 구분은 열린 문제로 남긴다."
+      ],
+      "efficiency": "직접적인 효율화 기여는 없지만, latent knowledge를 끌어내는 기법의 성능 향상을 계산 비용과 함께 따져 보는 관점을 제공한다.",
+      "tags": [
+        "survey",
+        "interpretability",
+        "latent-knowledge",
+        "distillation"
+      ]
+    },
+    {
+      "id": "arxiv:2612.17132",
+      "title": "Real-Time VLAs with World Model Foresight",
+      "url": "https://arxiv.org/abs/2612.17132",
+      "category": "VLA",
+      "published": "2026-12-10",
+      "sources": [
+        "arxiv"
+      ],
+      "signals": {},
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.17132"
+      },
+      "media": null,
+      "headline": "WM4VLA는 world model로 실행 시점의 관측을 예측해 비동기 VLA의 stale observation 문제를 완화한다.",
+      "tldr": "asynchronous action chunking에서는 다음 chunk가 낡은 관측을 바탕으로 계획되어 관측과 실행이 어긋난다. WM4VLA는 world model이 실행 시점의 관측을 먼저 예측하고 VLA가 그 예측으로 계획하게 했으며, world model 지연을 4.18 s에서 31.3 ms로 줄였다.",
+      "key_points": [
+        "horizon-conditioned world model이 중간 프레임을 생성하지 않고 예정된 horizon의 관측을 바로 예측해, forecasting 정확도와 속도 사이의 결합 문제를 푼다.",
+        "end-to-end 가속으로 단일 RTX 4090에서 지연을 4.18 s에서 31.3 ms로 줄였고, Kinetix·Meta-World·실제 컨베이어 picking 과제에서 real-time asynchronous VLA baseline보다 나았다.",
+        "world model 지연이 곧 필요한 forecast horizon을 늘리므로 성능이 world model 속도에 강하게 의존하며, 초록에는 성공률 수치가 없다."
+      ],
+      "efficiency": "world model 추론을 4.18 s에서 31.3 ms로 약 130배 가속해 consumer GPU 한 장으로 실시간 VLA 제어에 foresight를 넣을 수 있게 했다.",
+      "tags": [
+        "vla",
+        "world-model",
+        "real-time-inference",
+        "action-chunking"
+      ]
+    },
+    {
+      "id": "arxiv:2612.04169",
+      "title": "DriveBlox: Driving Video Generation from Code-Defined Blocks World with Instance-Level Memory",
+      "url": "https://arxiv.org/abs/2612.04169",
+      "category": "VLM",
+      "published": "2026-12-03",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 46,
+        "github_stars": 35
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.04169",
+        "hf": "https://huggingface.co/papers/2612.04169",
+        "code": "https://github.com/minseop-kwak/DriveBlox"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/642673f185f26ab94af4b422/-y7vK059NbWOBWDZhV6od.mp4"
+      },
+      "headline": "DriveBlox는 code로 정의한 blocks world와 instance-level KV cache로 제어가 정확하고 일관된 주행 영상을 생성한다.",
+      "tldr": "기존 주행 영상 생성기는 정적 환경과 ego motion을 충분히 지정하지 못하고, frame-level memory는 빠르게 커지는 데다 어떤 token이 어떤 instance에 속하는지 구분하지 못한다. DriveBlox는 coding agent가 만든 code 기반 blocks world를 조건으로 쓰고 instance 단위로 KV를 캐싱해, instance 배치와 ego-motion 제어에서 가장 정확한 결과를 냈다.",
+      "key_points": [
+        "각 instance의 token을 가장 완전하게 관측된 시점에서 캐싱해 두었다가 다시 나타날 때 block이 투영된 위치에 재삽입하므로, frame-level caching보다 훨씬 적은 token에 attention한다.",
+        "instance 배치와 ego-motion 제어 정확도가 비교한 주행 생성기 중 최고이고, spin-out 같은 학습에 없던 기동도 충실히 배치하며 재등장 차량의 identity consistency를 크게 높였다고 보고하지만, 구체적인 수치는 초록에 없다.",
+        "blocks world를 만들려면 closed-loop coding agent가 필요하고, 시각 품질은 최고가 아니라 competitive 수준이라고 밝힌다."
+      ],
+      "efficiency": "instance-level KV cache는 긴 rollout에서 frame-level cache보다 attention 대상 token 수를 크게 줄이지만, 정량적인 절감 폭은 제시되지 않았다.",
+      "tags": [
+        "video-generation",
+        "kv-cache",
+        "driving-simulation",
+        "diffusion"
+      ]
+    }
+  ]
+}
