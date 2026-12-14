@@ -1,0 +1,197 @@
+{
+  "date": "2026-12-15",
+  "generated_at": "2026-12-14T17:39:40+00:00",
+  "candidates": {
+    "hackernews": 30,
+    "hf_daily": 60,
+    "arxiv": 20
+  },
+  "usage": {
+    "input_tokens": 22858,
+    "output_tokens": 3649,
+    "calls": 2,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "items": [
+    {
+      "id": "hn:50889013",
+      "title": "DeepSeek-v4.1-Flash-1214",
+      "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+      "category": "LLM",
+      "published": "2026-12-14",
+      "sources": [
+        "hackernews"
+      ],
+      "signals": {
+        "hn_points": 1229,
+        "hn_comments": 566
+      },
+      "links": {
+        "hn": "https://news.ycombinator.com/item?id=50889013"
+      },
+      "media": {
+        "type": "image",
+        "url": "https://api-docs.deepseek.com/zh-cn/img/deepseek-social-card.jpeg"
+      },
+      "headline": "DeepSeek-V4.1-Flash-1214는 병렬 tool call로 end-to-end agent 작업 시간을 줄이고 Computer Use를 강화했습니다.",
+      "tldr": "DeepSeek이 V4.1-Flash를 NVIDIA GPU와 Ascend 950DT에서 함께 학습한 1214 버전으로 업데이트했습니다. API 사용법과 가격은 그대로입니다. 직전 버전(1017)보다 벤치마크 점수가 올랐고(OSWorld V2.1 83.3*, Terminal Bench 4.1 61.1), 총 출력 길이는 비슷하게 유지하면서 병렬 tool call로 tool 응답 대기를 줄였습니다.",
+      "key_points": [
+        "여러 tool을 병렬로 호출해 tool 결과를 기다리는 횟수와 시간을 줄였고, 장시간 Computer Use(CUA) 능력을 집중적으로 강화했습니다.",
+        "Terminal Bench 4.1 61.1, OSWorld V2.1 83.3(오프라인 82문항 subset), THU-ResearchMath 65.7(65문항 private set)이며, coding agent 점수는 Claude Code 프레임워크에서 측정했습니다.",
+        "공식 changelog의 자체 보고 수치이고, 일부 벤치마크는 private이거나 subset 기준이며, 소요 시간이 얼마나 줄었는지는 구체적인 수치가 없습니다."
+      ],
+      "efficiency": "가격은 동일하고 출력 길이도 비슷하지만 병렬 tool call로 end-to-end 작업 시간이 '크게' 줄었다고만 밝히며 구체적인 비율은 공개하지 않았습니다. NVIDIA와 Ascend를 함께 쓴 학습이라는 점도 눈여겨볼 만합니다.",
+      "tags": [
+        "llm-release",
+        "agents",
+        "parallel-tool-calling",
+        "computer-use"
+      ]
+    },
+    {
+      "id": "arxiv:2612.16318",
+      "title": "LingSante-3.1-flash: Pushing the Frontier of Medical Intelligence",
+      "url": "https://arxiv.org/abs/2612.16318",
+      "category": "LLM",
+      "published": "2026-12-14",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 126
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.16318",
+        "hf": "https://huggingface.co/papers/2612.16318"
+      },
+      "media": {
+        "type": "image",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/68db9e4c1e61717a96ed84dc/R-9dtneSWdRmwNn-mKfeC.png"
+      },
+      "headline": "LingSante-3.1-flash는 활성 파라미터 25B인 560B MoE 의료 특화 open-weight 모델입니다.",
+      "tldr": "근거를 해석하고 직접 행동해야 하는 의료 agent 워크플로를 겨냥해, 2.4T token 의료 corpus pretraining, midtraining, post-training으로 이어지는 다단계 파이프라인을 설계했습니다. 분야별 RL 전문가 모델들은 multi-teacher on-policy distillation(MOPD)과 그 탐색형 변형인 E-MOPD로 하나의 모델에 통합했습니다.",
+      "key_points": [
+        "MOPD는 task 간 불균형과 teacher들 사이의 지도 신호 충돌을 해결하고, E-MOPD는 teacher가 선호하는 형식과 다르더라도 유효한 student 해답을 보존합니다.",
+        "의료와 일반 도메인 모두의 추론·agentic task에서 성능이 강하다고 주장하지만, abstract에 구체적인 벤치마크 수치는 없습니다.",
+        "전체 파라미터는 560B로 크지만, token당 25B만 활성화됩니다."
+      ],
+      "efficiency": "MoE 구조로 token당 25B만 활성화해(전체의 약 4.5%) 추론 비용을 낮췄고, 여러 RL 전문가 모델을 distillation으로 하나에 합쳐 배포 모델 수를 줄였습니다.",
+      "tags": [
+        "moe",
+        "medical-llm",
+        "on-policy-distillation",
+        "agents"
+      ]
+    },
+    {
+      "id": "hn:50859326",
+      "title": "GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task",
+      "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+      "category": "LLM",
+      "published": "2026-12-11",
+      "sources": [
+        "hackernews"
+      ],
+      "signals": {
+        "hn_points": 525,
+        "hn_comments": 243
+      },
+      "links": {
+        "hn": "https://news.ycombinator.com/item?id=50859326"
+      },
+      "media": {
+        "type": "image",
+        "url": "https://cdn.sanity.io/images/6vfeftx9/articles/8ec1e50ce3c3d25aa8989ebe5f5ea73a0672a584-1254x1254.png?w=1200&auto=format"
+      },
+      "headline": "GPT-6.3 Astra는 Claude Fable 5.2보다 1점 낮지만 task당 비용은 약 4배 저렴합니다.",
+      "tldr": "Artificial Analysis 평가에서 GPT-6.3 Astra(max)는 Intelligence Index 64점으로 2위에 올랐고, 1위인 Claude Fable 5.2(65)와 1점 차이입니다. task당 비용은 $6.13로 Fable의 $26.54보다 훨씬 낮고, output token도 약 6배 적게 씁니다.",
+      "key_points": [
+        "effort level 4개가 Cost per Task Pareto frontier에 올라 있고, GPT-6.2 Astra 대비 2점 상승에 필요한 추가 output은 task당 약 4k token뿐입니다.",
+        "Terminal-Bench-Science 0.1에서 83%로 1위이고, FrontierCode-AA 2.0은 48%로 Fable보다 1점 낮습니다.",
+        "AA-Omniscience hallucination rate가 64%로 5점 올라 약점으로 꼽히며, 최대 24시간 동안 작업하는 persistent reasoning 모드는 max 대비 비용이 3배인데도 점수는 63으로 오히려 낮습니다."
+      ],
+      "efficiency": "비슷한 지능 수준을 약 4배 낮은 비용과 약 6배 적은 output token으로 달성했습니다. 비용 $6.13 중 $4.28이 cache read/write로, agentic task에서는 input context 관리가 비용을 좌우한다는 점을 보여줍니다.",
+      "tags": [
+        "benchmark",
+        "cost-efficiency",
+        "reasoning-tokens",
+        "llm-evaluation"
+      ]
+    },
+    {
+      "id": "arxiv:2612.18627",
+      "title": "Lento 1.0: Unlocking Real-time Generalist Robot-Use Agents via Minimal-Complete Interfaces",
+      "url": "https://arxiv.org/abs/2612.18627",
+      "category": "VLA",
+      "published": "2026-12-14",
+      "sources": [
+        "hf_daily",
+        "arxiv"
+      ],
+      "signals": {
+        "hf_upvotes": 51
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.18627",
+        "hf": "https://huggingface.co/papers/2612.18627"
+      },
+      "media": {
+        "type": "image",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/68e60bbbf7b5b87f952460b6/KIv6_nnsqt9H-rFNv0KHa.jpeg"
+      },
+      "headline": "Lento 1.0은 27B open-weight 로봇 agent로 GPT-6 Astra에 근접하면서 10배 이상 빠릅니다.",
+      "tldr": "VLM 기반 robot-use agent는 원격 API, 장황한 CoT 코드, 계속 늘어나는 시각 history 때문에 실시간 제어에 쓰기에는 너무 느립니다. 저자들은 Agent-Robot Interface(VLM과 로봇 하드웨어 사이의 action·feedback 계층) 설계에 bias-variance trade-off가 있음을 보이고, Minimal-Complete ARI 위에서 Qwen3.8-27B를 시뮬레이션 trajectory 6.6k개로 SFT했습니다. 그 결과 open-weight RUA들을 앞서고 GPT-6 Astra에 근접했습니다.",
+      "key_points": [
+        "primitive가 부족하면 bias가, API가 중복되거나 코딩이 자유로우면 variance가 커지므로, 표현력이 포화되는 지점 근처의 최소·완전 primitive 집합(Min ARI)을 쓰고 명시적 CoT 없이 구조화된 compact I/O로 동작합니다.",
+        "네트워크 시간을 제외한 실환경 end-to-end latency가 0.89s로 GPT-6 Astra보다 10배 이상 빠르며, 8개 시뮬레이션 벤치마크와 실제 로봇 3대에서 평가했습니다.",
+        "RL이나 실제 로봇 데이터 없이 순수 시뮬레이션 closed-loop SFT만으로 학습했고, 런타임 가속은 cloud와 cloud-edge를 결합한 RUAInfer에 의존합니다."
+      ],
+      "efficiency": "CoT를 없애고 입출력 interface를 compact하게 줄여 27B 모델로 0.89s latency를 달성했으며, 이는 proprietary VLM agent보다 10배 이상 빠릅니다.",
+      "tags": [
+        "vla",
+        "robotics",
+        "latency",
+        "agent-interface"
+      ]
+    },
+    {
+      "id": "arxiv:2611.40972",
+      "title": "DriveStreamBench: Evaluating User-Conditioned Watch-and-Notify in Streaming Driving Video",
+      "url": "https://arxiv.org/abs/2611.40972",
+      "category": "VLM",
+      "published": "2026-12-01",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 55,
+        "github_stars": 82
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2611.40972",
+        "hf": "https://huggingface.co/papers/2611.40972",
+        "code": "https://github.com/AMAP-ML/DriveStreamBench"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/6773bcaa675a971ddf1e81dd/CMrUxLAgjpa4W2RKiEd81.mp4"
+      },
+      "headline": "DriveStreamBench에서 평가한 모든 VLM이 사용자 조건 기반 실시간 주행 알림에 실패했습니다.",
+      "tldr": "기존 주행 벤치마크는 녹화된 영상을 오프라인으로 이해하는 능력에 집중하고, streaming 벤치마크는 대부분 주행이 아닌 도메인에서 만들어졌습니다. 이 논문은 causal 주행 영상 stream을 계속 지켜보다가 사용자가 지정한 조건이 충족되면 알림을 보내는 능력을 인지 수준 4단계로 평가하는 벤치마크를 제안합니다.",
+      "key_points": [
+        "같은 주행 이벤트 pool로 4개 인지 수준을 구성해 수준별 능력 profiling과 gated evaluation을 할 수 있으며, 평가는 통일된 streaming protocol을 따릅니다.",
+        "SFT baseline인 DriveStream-SFT를 포함해 평가한 모든 모델이 기준에 미달했지만, abstract에 구체적인 수치는 없습니다.",
+        "효율 기법이 아니라 평가 벤치마크이며, 데이터는 GitHub에 공개되어 있습니다."
+      ],
+      "efficiency": "효율 연구는 아니지만, 차량 내 streaming VLM을 만드는 쪽에서는 지속 모니터링과 알림 보정(calibration)이 아직 풀리지 않은 과제임을 보여 주는 평가 도구입니다.",
+      "tags": [
+        "benchmark",
+        "streaming-video",
+        "autonomous-driving",
+        "vlm"
+      ]
+    }
+  ]
+}
