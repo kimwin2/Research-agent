@@ -1,0 +1,190 @@
+{
+  "date": "2026-12-16",
+  "generated_at": "2026-12-15T14:08:07+00:00",
+  "candidates": {
+    "hackernews": 30,
+    "hf_daily": 60,
+    "arxiv": "failed: HTTPError"
+  },
+  "usage": {
+    "input_tokens": 13385,
+    "output_tokens": 3728,
+    "calls": 2,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "items": [
+    {
+      "id": "arxiv:2612.15016",
+      "title": "Multi-LoRA Training: Synchronization Is All Devices Don't Need",
+      "url": "https://arxiv.org/abs/2612.15016",
+      "category": "Systems",
+      "published": "2026-12-10",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 42
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.15016",
+        "hf": "https://huggingface.co/papers/2612.15016"
+      },
+      "media": null,
+      "headline": "MintZero는 GPU 간 동기화를 없앤 비동기 multi-LoRA 학습으로 FSDP2보다 최대 5.58x 높은 처리량을 냅니다.",
+      "tldr": "여러 tenant의 LoRA를 동시에 fine-tuning할 때 기존 시스템은 pipeline bubble과 layer barrier 때문에 온라인 워크로드에서 멈춥니다. MintZero는 backbone이 frozen이고 adapter끼리 독립이라는 점을 이용해 collective communication을 아예 없앴습니다. 그 결과 동시 학습에서 FSDP2 대비 최대 1.90x~5.58x 높은 처리량을 얻었습니다.",
+      "key_points": [
+        "각 GPU는 peer의 참여 없이 base shard를 읽어 오고, adapter gradient는 host shared memory로 offload하며, optimizer update는 CPU에서 비동기로 돌립니다. 유휴 GPU는 준비된 세션의 다음 microbatch를 가져가거나 tail batch를 steal합니다.",
+        "Qwen3.5-9B/Qwen3.8-27B에서 단일 세션은 FSDP2 대비 1.00x-1.06x, 동시 학습은 최대 1.90x(GPU당 1 sample)~5.58x(sample 수 < GPU 수)이며, LoRAFusion 대비 1.19x-1.29x입니다.",
+        "base model이 frozen이고 adapter가 서로 독립인 multi-tenant LoRA 환경을 전제로 하며, 세션별 step 순서는 그대로 지킵니다."
+      ],
+      "efficiency": "GPU 간 동기화 대기를 없애 bursty 도착 상황에서도 active GPU utilization 98.2%를 유지하고, static GPU binding보다 1.63x-1.67x 높은 처리량을 냅니다.",
+      "tags": [
+        "lora",
+        "distributed-training",
+        "multi-tenant",
+        "systems"
+      ]
+    },
+    {
+      "id": "arxiv:2612.19038",
+      "title": "ArcheOne-3D: Grounding Any 3D Object in the Wild",
+      "url": "https://arxiv.org/abs/2612.19038",
+      "category": "VLM",
+      "published": "2026-12-15",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 63,
+        "github_stars": 41
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.19038",
+        "hf": "https://huggingface.co/papers/2612.19038",
+        "code": "https://github.com/ArcheOne-AI/ArcheOne-3D"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/67467b5979406f42a14517e9/wlfZvxTanjRNxVb_qPRJU.mp4"
+      },
+      "headline": "ArcheOne-3D는 이미지와 자연어 지시만으로 3D bounding box를 바로 출력하는 3D-native MLLM입니다.",
+      "tldr": "기존 MLLM은 2D 중심이라 물리 세계에서 쓰이는 3D 지시 기반 grounding에는 한계가 있습니다. 이 논문은 이미지(선택적으로 depth 포함)와 지시를 받아 구조화된 3D box를 출력하는 모델을 만들고, 858K 이미지·8.50M instruction 쌍 규모의 데이터셋도 함께 구축했습니다. 그 결과 specialist monocular 3D grounding 모델과 spatial understanding 모델을 모두 앞섰습니다.",
+      "key_points": [
+        "label·2D prompt를 쓰는 기존 task에 더해 자연어 지시 기반 3D grounding task 4종을 새로 정의했고, depth 입력을 해석해 공간 인식을 보강할 수 있습니다.",
+        "데이터셋은 4.69M개의 3D box(이미지당 평균 5.47개)를 담고 있고, 이 모델을 기반으로 만든 VLA는 RoboTwin2.0 성공률을 4.2% 높였습니다.",
+        "benchmark별 구체적인 점수 차이는 원문에 나와 있지 않으며, 7개 instruction 유형과 4개 benchmark에서 우세했다고만 밝히고 있습니다."
+      ],
+      "efficiency": "효율화 연구는 아니지만, VLA backbone에 3D grounding 능력을 미리 넣어 두면 downstream 로봇 task 성능을 끌어올릴 수 있다는 점을 보여 줍니다.",
+      "tags": [
+        "3d-grounding",
+        "mllm",
+        "vla",
+        "spatial-reasoning"
+      ]
+    },
+    {
+      "id": "arxiv:2612.17072",
+      "title": "From My Robot to Yours: Turning Local Experience into Transferable Robot Skills",
+      "url": "https://arxiv.org/abs/2612.17072",
+      "category": "VLA",
+      "published": "2026-12-14",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 74
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.17072",
+        "hf": "https://huggingface.co/papers/2612.17072"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/6337e04b171879571956212f/H1-oJ-HEX6wTKxfY9NbVF.mp4"
+      },
+      "headline": "OpenSauce는 로봇 경험을 명시적 skill로 증류해 재학습 없이 다른 embodiment로 옮기며 평균 성공률을 최대 94.4%까지 올립니다.",
+      "tldr": "로봇 경험을 새 embodiment·카메라·장면으로 옮기려면 보통 새 데이터를 모으고 weight를 다시 학습해야 합니다. OpenSauce는 coding agent로 플랫폼 독립적인 task skill과 플랫폼 종속적인 environment MCP를 분리해, 다른 agent가 데이터나 학습 없이 skill을 적응시킬 수 있게 했습니다. 그 결과 VLA·world action model보다 transfer와 일반화가 모두 뛰어났습니다.",
+      "key_points": [
+        "weight 대신 명시적 skill을 공유하는 방식이며, 각 플랫폼을 다루는 방법은 MCP 인터페이스로 분리합니다.",
+        "from scratch 대비 test success가 sim-to-real 30.0%→89.4%, real-to-real 30.0%→94.4%로 올랐고, cross-platform 평균 성공률은 100%로 VLA 계열의 최대 61.3%를 앞섰습니다.",
+        "8개 시뮬레이션 플랫폼과 2개 실제 로봇 embodiment에서 평가했으며, 언제 멈출지·task 간 joint learning·예시 순서가 증류 비용과 transfer에 영향을 줍니다."
+      ],
+      "efficiency": "데모나 GPU 학습 없이 적응 비용을 100x 이상(0.88 vs 192) 줄였고, adaptation time은 33.5-46.5%, token 사용은 29.8-47.7% 줄였으며, 저비용 open-weight 모델을 쓰면 비용이 추가로 73.9% 낮아집니다.",
+      "tags": [
+        "robot-skills",
+        "coding-agents",
+        "cross-embodiment",
+        "vla"
+      ]
+    },
+    {
+      "id": "arxiv:2612.21728",
+      "title": "AuxGeoWAM: Auxiliary Geometry Denoising for World Action Models",
+      "url": "https://arxiv.org/abs/2612.21728",
+      "category": "VLA",
+      "published": "2026-12-15",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 42
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.21728",
+        "hf": "https://huggingface.co/papers/2612.21728"
+      },
+      "media": null,
+      "headline": "AuxGeoWAM은 학습 때만 쓰는 geometry denoising branch로 WAM 성능을 높이면서 추론 비용은 그대로 둡니다.",
+      "tldr": "World action model은 외관 재구성만으로는 gripper·물체·목표 사이의 3D 위치 관계를 제대로 학습하지 못합니다. AuxGeoWAM은 현재와 미래의 XYZ point map을 denoise하는 보조 diffusion transformer를 붙이되, 비대칭 attention으로 policy가 geometry token을 읽지 못하게 막습니다. 그 결과 LIBERO 99.25%, RoboTwin 2.0 93.17%, 실제 로봇 75.0%를 달성했습니다.",
+      "key_points": [
+        "geometry branch는 visual feature를 읽을 수 있지만 policy는 geometry token을 읽지 못하므로, gradient로 backbone만 감독하고 추론 시에는 branch를 제거할 수 있습니다.",
+        "LIBERO-Plus에서 Fast-WAM-Joint보다 6.35%p 높았고, 실제 pick-and-place 4개 task에서는 가장 강한 baseline보다 22.5%p 높았습니다.",
+        "시뮬레이션에서는 ground-truth depth로 감독 신호를 만들기 때문에, 학습 단계에서 고품질 geometry를 얻을 수 있어야 합니다."
+      ],
+      "efficiency": "보조 branch는 학습 때만 쓰이므로 추론 아키텍처, 입력, 비용이 원래 모델과 같고 배포 시 depth 센서도 필요 없습니다.",
+      "tags": [
+        "world-action-model",
+        "auxiliary-supervision",
+        "robot-manipulation",
+        "3d-geometry"
+      ]
+    },
+    {
+      "id": "arxiv:2612.06322",
+      "title": "Agentic Geometric Perception",
+      "url": "https://arxiv.org/abs/2612.06322",
+      "category": "VLM",
+      "published": "2026-12-04",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 99
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.06322",
+        "hf": "https://huggingface.co/papers/2612.06322"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/64ae22dd1aee69ece065cdcd/fwLEjwq2Hop8LvKxTjxnz.mp4"
+      },
+      "headline": "기성 coding agent가 샘플마다 추론 프로그램을 짜는 방식으로 16개 기하 인식 설정 중 15개에서 SOTA를 넘었습니다.",
+      "tldr": "기존 geometric perception 방법은 추론 절차가 미리 고정돼 있어 예상 밖의 입력을 처리하거나 오류를 고치기 어렵습니다. 이 논문은 agent가 기존 방법들을 tool로 삼아 샘플마다 맞춤 프로그램을 작성·실행하도록 하여, test-time compute로 추론 절차 자체를 탐색하게 했습니다. 그 결과 12개 task에서 정확도를 최대 5.8x까지 높였습니다.",
+      "key_points": [
+        "task별 학습 없이 off-the-shelf coding agent에 이미지·비디오, 자연어 task 설명, 기존 방법을 tool로 넘겨 줍니다.",
+        "camera·object pose 추정, point tracking, view synthesis에 걸친 16개 benchmark 설정 중 15개에서 가장 강한 기존 방법을 앞섰습니다.",
+        "test-time compute를 많이 쓰는 방식이지만, 지연 시간이나 비용 수치는 원문에 나와 있지 않습니다."
+      ],
+      "efficiency": "학습 비용 대신 test-time compute를 늘려 정확도를 얻는 방식이며, 추론 비용이 얼마나 늘어나는지는 정량화되지 않았습니다.",
+      "tags": [
+        "agents",
+        "test-time-compute",
+        "3d-vision",
+        "pose-estimation"
+      ]
+    }
+  ]
+}
