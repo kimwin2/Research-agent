@@ -1,0 +1,195 @@
+{
+  "date": "2026-12-17",
+  "generated_at": "2026-12-16T07:03:32+00:00",
+  "candidates": {
+    "hackernews": 30,
+    "hf_daily": 60,
+    "arxiv": 20
+  },
+  "usage": {
+    "input_tokens": 17486,
+    "output_tokens": 3733,
+    "calls": 2,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "items": [
+    {
+      "id": "arxiv:2612.20313",
+      "title": "NexTron: Next-Generation Training Engine for Frontier Models",
+      "url": "https://arxiv.org/abs/2612.20313",
+      "category": "Systems",
+      "published": "2026-12-15",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 91
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.20313",
+        "hf": "https://huggingface.co/papers/2612.20313"
+      },
+      "media": {
+        "type": "image",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/64574d8e182c64e989846ba2/SHE72FYLJWPp3DEoFH6hq.gif"
+      },
+      "headline": "NexTron은 model state를 host RAM에 두는 방식으로 H100에서 최대 54.9% MFU를 달성하고, 2.8T 모델을 1M context로 full-parameter 학습한다.",
+      "tldr": "모델 규모와 학습 효율이 GPU 메모리 용량에 묶여 있는 문제를 풀기 위해, persistent model state는 host RAM에 두고 HBM에는 연산 working set만 올리는 RAM-centric 학습 엔진을 제안했다. 데이터 이동과 state update를 GPU 연산과 overlap시켜, Megatron 계열과 DeepSpeed보다 GPU당 throughput이 크게 높다.",
+      "key_points": [
+        "persistent model state는 host RAM에, working set은 HBM에 두고 데이터 이동·state update를 GPU execution과 overlap해 batch를 키우고 recomputation을 줄이며 context를 늘린다.",
+        "4B~2.8T 규모 dense/MoE 14개 모델에서 BF16 최대 54.9% MFU를 기록했고, GPU당 throughput은 Megatron Bridge 대비 1.13~6.6배, Megatron Core·DeepSpeed ZeRO-3 대비 3.35~21.4배이며, MoE pre-training은 224 GPU에서 linear 대비 97.5%로 scaling된다.",
+        "GPU-agnostic 설계로 AMD MI325X 8장에서 45.6% MFU(ROCm+Megatron 대비 최대 4.44배)를 냈고, GRPO RL에서도 veRL·Miles 대비 1.3~3.3배지만, host RAM 용량·대역폭 요구사항은 본문에 명시되어 있지 않다."
+      ],
+      "efficiency": "같은 하드웨어로 GPU당 학습 throughput을 Megatron Bridge 대비 1.13~6.6배 높이고, GPU 메모리 한계를 넘어 2.8T 모델을 1M-token context로 학습할 수 있게 한다.",
+      "tags": [
+        "training-systems",
+        "memory-offloading",
+        "moe",
+        "distributed-training"
+      ]
+    },
+    {
+      "id": "arxiv:2612.21487",
+      "title": "Thanks for Failing: Better Test-Time Search from Wrong Attempts",
+      "url": "https://arxiv.org/abs/2612.21487",
+      "category": "LLM",
+      "published": "2026-12-15",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 48,
+        "github_stars": 7
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.21487",
+        "hf": "https://huggingface.co/papers/2612.21487",
+        "code": "https://github.com/facebookresearch/flex"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/641a38fdfb5ffff5ac78ceb0/koFm5cw2lRUOt3Izya8vp.mp4"
+      },
+      "headline": "실패한 시도를 활용하는 contrastive decoding FLEx가 independent sampling 대비 solve@8을 평균 3.3pp 높인다.",
+      "tldr": "Test-time scaling에서 independent sampling은 다양성은 높지만 이전 실패를 활용하지 못하고, sequential revision은 실패한 추론에 갇히기 쉽다. FLEx는 independent와 sequential 조건의 token logit 차이를 extrapolate하는 training-free 디코딩으로 두 방식의 장점을 결합한다.",
+      "key_points": [
+        "실패 이력 없이 생성한 logit과 실패 이력을 조건으로 생성한 logit의 차이를 extrapolate하는 contrastive decoding이다.",
+        "4B~235B 모델 8개, 벤치마크 6개에서 solve@8이 independent 대비 평균 +3.3pp, sequential 대비 +11.5pp이고, 수학 벤치마크에서 unique answer 비율이 5.9pp 증가했다.",
+        "context에 남겨 두는 실패 시도와 sampling budget이 늘수록 이득이 커지며, rejection sampling 데이터 수집에도 효과가 있지만 두 조건의 logit을 함께 계산하는 추가 비용은 수치로 제시되지 않았다."
+      ],
+      "efficiency": "학습 없이 같은 sampling budget(solve@8)에서 정답률을 높여 TTS와 RL rollout의 sample efficiency를 개선하지만, 연산 오버헤드는 보고되지 않았다.",
+      "tags": [
+        "test-time-scaling",
+        "contrastive-decoding",
+        "rejection-sampling"
+      ]
+    },
+    {
+      "id": "arxiv:2612.04357",
+      "title": "Grounded Policy Learning for Computer Use Agents",
+      "url": "https://arxiv.org/abs/2612.04357",
+      "category": "VLM",
+      "published": "2026-12-04",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 44,
+        "github_stars": 4
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.04357",
+        "hf": "https://huggingface.co/papers/2612.04357",
+        "code": "https://github.com/yanghyeonseo/GPL"
+      },
+      "media": null,
+      "headline": "GPL은 1K demonstration만으로 Qwen3.5-9B의 OSWorld-Verified 성공률을 37.6%에서 48.0%로 끌어올린다.",
+      "tldr": "Computer use agent는 imitation learning 탓에 화면을 읽지 않고 instruction과 이전 action만으로 그럴듯한 action을 예측하는 경향이 있다. GPL은 counterfactual state pair를 만들어, 현재 화면에 맞는 action에만 보상을 주는 RL로 이 문제를 해결한다.",
+      "key_points": [
+        "instruction과 이전 action은 그대로 두고, 화면 설명의 한 문장을 이전·다음 화면 문장으로 바꾸거나 UI 요소 하나를 다른 스크린샷의 비슷한 요소로 바꾼 counterfactual pair로 학습한다.",
+        "AgentNet demonstration 1K개만으로 OSWorld-Verified 성공률이 Qwen3.5-9B에서 37.6%→48.0%, UI-Venus-2-9B에서 63.6%→68.3%로 올랐고, 화면 민감도 지수는 54.7→63.0으로 상승했다.",
+        "새 벤치마크 CUASense의 screen sensitivity index는 스크린샷만 편집했을 때 action이 얼마나 바뀌는지를 측정하며, 결과는 9B급 모델에서만 보고되었다."
+      ],
+      "efficiency": "효율 자체를 다룬 연구는 아니지만, 1K demonstration이라는 적은 데이터로 9B급 소형 CUA의 성공률을 최대 10.4pp 끌어올린다.",
+      "tags": [
+        "computer-use-agent",
+        "reinforcement-learning",
+        "grounding",
+        "vlm"
+      ]
+    },
+    {
+      "id": "arxiv:2612.05163",
+      "title": "From Visual Questions to Execution: Learning Embodied Agents via Evidence-Grounded Agentic Post-Training",
+      "url": "https://arxiv.org/abs/2612.05163",
+      "category": "VLA",
+      "published": "2026-12-04",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 42
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.05163",
+        "hf": "https://huggingface.co/papers/2612.05163"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/63999a6fe657365725d0d0a4/dVZ_O8xli0SIeA7Rneat-.mp4"
+      },
+      "headline": "EviPilot은 visual-question만으로 학습해도 simulator rollout 없이 embodied 실행 성능을 개선한다.",
+      "tldr": "Embodied agent는 perception·spatial tool을 언제 호출하고 그 결과를 어떻게 조합할지 배워야 한다. EviPilot은 persistent Python workspace 기반 code harness에서 cold-start SFT와 verifiable reward를 쓰는 agentic RL로 VLM을 학습하고, 그 결과를 VIGIL과 EmbodiedBench로 transfer한다.",
+      "key_points": [
+        "시각 입력은 고정한 채 모델이 code를 실행하고, feedback을 확인한 뒤 계산을 수정하는 interactive reasoning으로 도구 조합과 중간 결과 재사용을 학습한다.",
+        "visual 벤치마크 12개와 closed-loop embodied 평가에서 같은 harness를 쓴 base VLM보다 성능이 높지만, 본문에 구체적인 수치는 없다.",
+        "VIGIL 학습 task로 RL을 추가하면 성능이 더 오르며, 이 방식은 tool 기반 harness가 있어야 적용할 수 있다."
+      ],
+      "efficiency": "post-training에 simulator rollout이 필요 없어 embodied agent 학습 비용을 줄일 수 있지만, 절감 규모는 수치로 제시되지 않았다.",
+      "tags": [
+        "embodied-agent",
+        "agentic-rl",
+        "tool-use",
+        "vlm"
+      ]
+    },
+    {
+      "id": "arxiv:2612.18501",
+      "title": "OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics",
+      "url": "https://arxiv.org/abs/2612.18501",
+      "category": "LLM",
+      "published": "2026-12-15",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 148,
+        "github_stars": 8
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.18501",
+        "hf": "https://huggingface.co/papers/2612.18501",
+        "code": "https://github.com/OpenRSI-Foundation/openphysics-bench"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/6453de7fa647b92069ac6b98/0p0e5xyPpWkelb80uFX4-.mp4"
+      },
+      "headline": "AI agent가 41개 미해결 물리 문제 중 30개에서 기존 연구 수준을 넘어섰다.",
+      "tldr": "최적해를 모르는 문제에서 과학적 진전을 측정하려고, programmatic verifier를 갖춘 물리 연구 task 50개(미해결 문제 41개)로 이루어진 벤치마크를 만들었다. model-harness 구성 20개로 task당 6시간씩 총 1,200회 자율 연구를 수행했고, 독립 검증을 거친 새로운 과학적 결과 35개를 얻었다.",
+      "key_points": [
+        "각 task는 문헌이나 검증된 결과로 reference를 정하고 verifier로 그 이상의 진전을 측정하며, 벤치마크는 전문가 리뷰, adversarial verifier 테스트, trajectory 감사로 검증했다.",
+        "미해결 문제 41개 중 30개에서 reference를 넘어섰고, quantum error-correcting code 표 7개 항목의 최적 거리 확정, 주기적 3체 궤도 존재 증명 등 결과 35개를 냈다.",
+        "agent는 엄밀한 증명이나 certified computation에는 강하고 새로운 construction이나 optimization에는 상대적으로 약하며, 결과는 task당 6시간 예산 조건에서 얻었다."
+      ],
+      "efficiency": "효율 연구는 아니며, 장시간 agentic 연구 workload를 평가하는 기준으로 쓸 수 있지만 추론 비용 수치는 제시되지 않았다.",
+      "tags": [
+        "benchmark",
+        "ai-for-science",
+        "autonomous-agents"
+      ]
+    }
+  ]
+}
