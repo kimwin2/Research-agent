@@ -1,0 +1,192 @@
+{
+  "date": "2026-12-18",
+  "generated_at": "2026-12-17T06:04:41+00:00",
+  "candidates": {
+    "hackernews": 30,
+    "hf_daily": 60,
+    "arxiv": 20
+  },
+  "usage": {
+    "input_tokens": 19916,
+    "output_tokens": 3322,
+    "calls": 2,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "items": [
+    {
+      "id": "arxiv:2612.22573",
+      "title": "360°-JEPA: Latent Prediction Is All You Need",
+      "url": "https://arxiv.org/abs/2612.22573",
+      "category": "VLM",
+      "published": "2026-12-16",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 242
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.22573",
+        "hf": "https://huggingface.co/papers/2612.22573"
+      },
+      "media": null,
+      "headline": "ray 정렬 latent prediction만으로 기존 visual encoder를 360° panorama에 적응시켜 orientation gap을 사실상 없앴다.",
+      "tldr": "구면에서 3D 회전은 가림이나 깊이 의존성 없이 ray의 물리적 대응을 보존하지만, equirectangular grid에서는 비선형 변형이 생겨 feature drift가 일어난다. 360°-JEPA는 정렬된 physical ray를 따라 momentum-teacher representation을 예측하는 단순한 objective로, 구조를 바꾸지 않은 encoder를 unlabeled panorama에 적응시킨다. DINOv3-L에서 polar semantic retention이 2배 이상 늘고 depth accuracy가 10 point 넘게 올랐다.",
+      "key_points": [
+        "회전된 frame들 사이에서 이미 보이는 ray를 예측하게 하는 것이 projection으로 생기는 feature drift를 직접 억제하며, 성능 향상의 대부분이 여기서 나온다.",
+        "rotated segmentation이 pretrained backbone 16개 중 15개에서 개선됐고, DINOv3를 21M에서 6.7B까지 키우면 성능이 단조 증가해 upright 54.98, rotated 54.49 mIoU에 이른다.",
+        "panorama 기하에 특화된 방법이며, task prior 없이 쓸 수 있다는 점과 frozen representation 평가용 360RepBench(14개 track)를 함께 제시한 점이 특징이다."
+      ],
+      "efficiency": "panorama 85k장을 한 번 학습하는 데 1.5 GPU-hours면 되고, 배포 시 inference 비용은 그대로다.",
+      "tags": [
+        "self-supervised",
+        "panorama",
+        "jepa",
+        "visual-encoder"
+      ]
+    },
+    {
+      "id": "hn:50899404",
+      "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
+      "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+      "category": "VLM",
+      "published": "2026-12-15",
+      "sources": [
+        "hackernews"
+      ],
+      "signals": {
+        "hn_points": 944,
+        "hn_comments": 454
+      },
+      "links": {
+        "hn": "https://news.ycombinator.com/item?id=50899404"
+      },
+      "media": {
+        "type": "image",
+        "url": "https://static.simonwillison.net/static/2026/triptych.jpg"
+      },
+      "headline": "GPT-6.3 Astra는 video 모델 없이 image 생성과 C++ 코드로 애니메이션 영상을 만든다.",
+      "tldr": "Simon Willison이 OpenAI GPT-6.3 Astra Ultra로 'AI-slop' 영상을 만들어 보고 그 생성 방식을 분석한 글이다. Sora가 은퇴한 상황에서 Astra는 image_gen tool로 triptych reference 이미지 6장을 만들고, 직접 작성한 C++ 애니메이션 엔진으로 이를 30초 영상으로 합성했다.",
+      "key_points": [
+        "C++ 1,635줄, Python 660줄, JavaScript 158줄로 fluid simulation(눈물), 코인·지폐 애니메이션, 펠리컨 다리 변형 같은 효과를 구현했다.",
+        "내레이션은 CMU Flite, 음악은 FluidSynth로 만들고, 자막은 Node script로 렌더링하는 등 기존 오픈소스 도구를 tool chain으로 엮었다.",
+        "정량 benchmark 없이 개인 실험만 다룬 글이며, ChatGPT memory가 개인 맥락을 몰래 주입해 결과에 영향을 준 점도 지적한다."
+      ],
+      "efficiency": "효율 관련 수치는 없지만, 전용 video 생성 모델 대신 image 모델과 code generation을 조합해 영상을 만드는 agentic 방식을 보여준다.",
+      "tags": [
+        "agentic-coding",
+        "video-generation",
+        "frontier-model"
+      ]
+    },
+    {
+      "id": "arxiv:2612.00568",
+      "title": "Quantization Everywhere with Rotated Fourier Surrogate",
+      "url": "https://arxiv.org/abs/2612.00568",
+      "category": "LLM",
+      "published": "2026-12-09",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 40
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.00568",
+        "hf": "https://huggingface.co/papers/2612.00568"
+      },
+      "media": {
+        "type": "image",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/64ad94f05a4a60156925ec96/cbIFcc126wMMDDW9M-n5L.png"
+      },
+      "headline": "STE를 대체하는 plug-and-play gradient estimator RFS가 다양한 quantization 설정에서 SOTA baseline을 일관되게 넘었다.",
+      "tldr": "STE는 quantization operator의 derivative를 identity로 대체하기 때문에 forward와 backward가 어긋나고, 이것이 quantized model의 품질을 제한한다. Rotated Fourier Surrogate(RFS)는 quantization 구조를 해석적으로 반영하는 gradient estimator로 STE를 확장하며, gradient가 well-conditioned하다는 이론적 보장도 함께 제시한다.",
+      "key_points": [
+        "RFS는 quantization operator의 구조를 gradient에 반영하면서도 안정성과 계산 효율을 유지하고, 최적화된 kernel 덕분에 추가 overhead가 무시할 만하다.",
+        "INT·FP, weight·activation, QAT·QAD·PTQ에 걸쳐 LLM, diffusion LM, ViT, CNN 모두에서 SOTA baseline보다 일관되게 나았지만, abstract에 구체적 수치는 없다.",
+        "generative recommendation, pre-training, reasoning post-training 등 적용 범위는 넓지만, 개선 폭이 얼마인지는 본문을 확인해야 한다."
+      ],
+      "efficiency": "overhead가 거의 없는 상태로 같은 bit-width에서 quantized model 품질을 높이지만, 향상 폭은 수치로 제시되지 않았다.",
+      "tags": [
+        "quantization",
+        "qat",
+        "gradient-estimator",
+        "ptq"
+      ]
+    },
+    {
+      "id": "arxiv:2612.06310",
+      "title": "Divide and Accelerate: Exploiting Source-Target Asymmetry for Efficient Video Editing",
+      "url": "https://arxiv.org/abs/2612.06310",
+      "category": "VLM",
+      "published": "2026-12-04",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 39
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.06310",
+        "hf": "https://huggingface.co/papers/2612.06310"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/63048220ce6b12280b189006/9Y_Ruy4Vf1aYvEVJ3p0vF.mp4"
+      },
+      "headline": "source token의 중복성을 활용한 training-free DnA로 video editing을 FLOPs 기준 최대 10배 가속하면서 품질을 유지했다.",
+      "tldr": "video editing 모델은 generation 모델의 비용을 그대로 물려받은 데다 source video 처리 비용까지 더 든다. DnA는 source feature가 denoising step과 인접 frame 양쪽에서 target보다 더 중복된다는 비대칭성을 관찰하고, 두 token의 feature caching과 temporal token reduction을 compute budget 안에서 각각 따로 최적화한다.",
+      "key_points": [
+        "source와 target token의 역할에 맞춰 caching과 token reduction 비율을 서로 다르게 배분하는 role-aware 가속 방식이다.",
+        "여러 video editor, editing task, 가속 방법에서 quality-compute trade-off가 개선됐고, 최대 10x FLOPs 감소에서도 visual fidelity를 유지했다.",
+        "training 없이 적용할 수 있지만, 실제 wall-clock 속도 향상 수치는 abstract에 없다."
+      ],
+      "efficiency": "추가 학습 없이 video editing FLOPs를 최대 10배 줄인다.",
+      "tags": [
+        "video-editing",
+        "feature-caching",
+        "token-reduction",
+        "training-free"
+      ]
+    },
+    {
+      "id": "arxiv:2612.19433",
+      "title": "OpenOCRv2 Technical Report: Towards the 2.0 Era of Open-Source General OCR Systems",
+      "url": "https://arxiv.org/abs/2612.19433",
+      "category": "VLM",
+      "published": "2026-12-15",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 41,
+        "github_stars": 20
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.19433",
+        "hf": "https://huggingface.co/papers/2612.19433",
+        "code": "https://github.com/YesianRohn/OpenOCRv2"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/674d092c6421c58761fc83eb/FnLKpznAcVJV7-4O3LtVi.mp4"
+      },
+      "headline": "파이프라인당 50M 미만 파라미터의 OpenOCRv2가 VLM과 전용 OCR을 상대로 SOTA 범용 OCR 성능을 냈다.",
+      "tldr": "VLM은 text를 hallucinate하거나 위치를 잘 못 잡고 edge 배포가 어려우며, 1세대 OpenOCR는 모델 역량에 한계가 있었다. OpenOCRv2는 이종 annotator 3개의 consensus로 detection 이미지 9M+와 recognition crop 90M+를 만드는 data engine에, 9M detector와 37M AR 또는 22M CTC recognizer를 결합했다.",
+      "key_points": [
+        "data engine은 이종 annotator 3개의 예측을 text instance 단위로 정렬해 consensus transcription을 고르고, 12M+ 이미지에서 recognition crop 60M+를 만든다.",
+        "전용 OCR 8개, VLM 7개와 35개 task에서 비교했고, AR pipeline이 전용 OCR 비교에서 29개 task에서 상위 3위 안에 들었다.",
+        "AR과 CTC 두 recognizer 중 선택할 수 있고, inference 속도는 선두 시스템과 '비슷한' 수준이며 구체적인 latency 수치는 abstract에 없다."
+      ],
+      "efficiency": "파이프라인당 50M 미만 파라미터로 범용 OCR SOTA에 도달해 대형 VLM보다 edge 배포에 적합하다.",
+      "tags": [
+        "ocr",
+        "compact-models",
+        "data-engine",
+        "edge-deployment"
+      ]
+    }
+  ]
+}
