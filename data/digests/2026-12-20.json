@@ -1,0 +1,196 @@
+{
+  "date": "2026-12-20",
+  "generated_at": "2026-12-19T06:26:39+00:00",
+  "candidates": {
+    "hackernews": 30,
+    "hf_daily": 60,
+    "arxiv": 20
+  },
+  "usage": {
+    "input_tokens": 19290,
+    "output_tokens": 3670,
+    "calls": 2,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "items": [
+    {
+      "id": "arxiv:2612.29160",
+      "title": "ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices",
+      "url": "https://arxiv.org/abs/2612.29160",
+      "category": "Systems",
+      "published": "2026-12-18",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 63,
+        "github_stars": 20
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.29160",
+        "hf": "https://huggingface.co/papers/2612.29160",
+        "code": "https://github.com/DAGroup-PKU/ESPA"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/68fce03ed1d0efce7ca87075/_c8ssiaDni3bQG8YAyiYf.mp4"
+      },
+      "headline": "ESPA는 24GB GPU 노트북에서 1.6T 모델을, 12GB 폰에서 748B 모델을 로컬로 구동한다",
+      "tldr": "클라우드 추론의 프라이버시 문제를 피하려면 frontier 모델을 소비자 기기에서 돌려야 하는데, 메모리가 부족하다. ESPA는 입력 token을 chunking하고 weight를 메모리 계층 전체에 분산하며, 데이터 이동과 연산을 겹치고 cache 재사용을 예측한다. 그 결과 기존 로컬 시스템보다 2.1배(노트북), 16배(폰) 큰 모델을 돌리고 oMLX 대비 decoding이 최대 15배 빠르다.",
+      "key_points": [
+        "세 가지 구성요소로 이뤄진다: LUMI(기기 메모리를 넘는 모델도 bit-exact로 추론하는 계층형 expert caching), Log-Structured Context(점진적 cache 재사용으로 중복 context 처리 제거), FusedSearch(여러 라운드 검색을 bounded된 단일 연산으로 통합).",
+        "oMLX 대비 decoding 최대 15배, follow-up TTFT 3s→0.1s 미만, 모델로 돌아가는 검색 텍스트 양 6.3배 감소.",
+        "sandboxed execution으로 민감 데이터 접근은 사용자가 승인한 경우로만 제한하며, 성능 수치는 MoE형 expert caching이 가능한 모델을 전제로 한 것으로 보인다."
+      ],
+      "efficiency": "메모리 계층 전체를 활용해 로컬에서 돌릴 수 있는 모델 크기를 2.1~16배 키우고, decoding은 최대 15배, follow-up TTFT는 30배 이상 빠르게 만든다.",
+      "tags": [
+        "on-device-inference",
+        "moe-offloading",
+        "kv-cache-reuse",
+        "agents"
+      ]
+    },
+    {
+      "id": "arxiv:2612.29072",
+      "title": "PEAR-Go: Learning to Use Robots Efficiently",
+      "url": "https://arxiv.org/abs/2612.29072",
+      "category": "VLA",
+      "published": "2026-12-18",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 40,
+        "github_stars": 53
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.29072",
+        "hf": "https://huggingface.co/papers/2612.29072",
+        "code": "https://github.com/czg1225/PEAR-Go"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/65811eeaa2284a018e51f1ba/HOSSP106ADMW6R71PC3jv.mp4"
+      },
+      "headline": "PEAR-Go는 robot-use agent의 RL 학습 비용을 80% 넘게, 추론 token을 78% 줄이면서 성공률도 올린다",
+      "tldr": "범용 reasoning model로 로봇을 제어하는 RUA를 binary success reward RL로 학습하면 비용이 크다. binary reward는 거의 성공한 실패와 진척 없는 실패를 구분하지 못하고, 짧은 reasoning으로 성공한 경우와 긴 reasoning으로 성공한 경우도 구분하지 못하기 때문이다. PEAR-Go는 이 두 한계를 해결해 LIBERO와 RoboLab에서 비용을 줄이면서 성공률을 높였다.",
+      "key_points": [
+        "Atomic-Task Training은 demonstration을 짧고 검증 가능한 task로 쪼개고, Thinking Allowance Reward는 turn별 허용량을 넘는 thinking에만 reward를 할인하며, 추론 시 Action-aware Context Dropping은 끝난 subtask의 reasoning과 이미지를 context에서 지운다.",
+        "LIBERO에서 학습 비용 80% 이상, 추론 token 78% 감소와 함께 성공률 73.4%→76.5%, zero-shot RoboLab에서 token 80% 감소와 함께 성공률 20.4%→26.8%.",
+        "reasoning model을 로봇 제어에 쓰는 RUA 설정을 대상으로 하며, demonstration을 검증 가능한 atomic task로 나눌 수 있어야 한다."
+      ],
+      "efficiency": "RL post-training 비용을 80% 넘게, 추론 token 비용을 78~80% 줄이면서 성능 저하는 없다.",
+      "tags": [
+        "vla",
+        "reinforcement-learning",
+        "reasoning-efficiency",
+        "context-pruning"
+      ]
+    },
+    {
+      "id": "hn:50938868",
+      "title": "Claude Conjectures",
+      "url": "https://www.anthropic.com/conjectures",
+      "category": "LLM",
+      "published": "2026-12-17",
+      "sources": [
+        "hackernews"
+      ],
+      "signals": {
+        "hn_points": 668,
+        "hn_comments": 403
+      },
+      "links": {
+        "hn": "https://news.ycombinator.com/item?id=50938868"
+      },
+      "media": {
+        "type": "image",
+        "url": "https://assets.claude.com/cf14c0d1a64956bd9e98ebce5e1789946ed4b72b.jpg"
+      },
+      "headline": "Anthropic이 Claude 에이전트가 찾은 생물학 conjecture 수백 개를 공개하고 최대 1억 달러 grant를 내건다",
+      "tldr": "수천 개의 Claude 에이전트가 공개 genomics·단백질 구조 데이터를 분석해 수만 개의 후보 발견을 만들었고, 그중 수백 개를 엄선해 Claude Conjectures라는 공개 카탈로그로 내놓았다. 실험 검증을 위해 최대 1억 달러의 grant 프로그램도 시작했으며, 자체 lab에서 4개 conjecture에 대해 예비 증거를 얻었다.",
+      "key_points": [
+        "raw DNA를 최대 64,000 letter까지 Claude에 넣고 전문 소프트웨어 없이 패턴을 찾게 하는 'genome gazing'과, 수십억 개 단백질을 조회하는 mgdb 데이터베이스가 핵심 방법이다.",
+        "예비 실험 증거가 나온 conjecture는 4개(새로운 RNA-guided DNA 절단 효소군, 산호의 DNA 절단 효소 등)이고, 나머지는 실험으로 확인되지 않았다.",
+        "단백질 구조 비교 알고리즘 VIA-align을 공개했는데, 느린 도구 수준의 정확도를 빠른 도구에 가까운 속도로 낸다고 하지만 구체적 수치는 제시되지 않았다."
+      ],
+      "efficiency": "효율화 연구는 아니지만, 대규모 multi-agent 탐색을 실제로 돌린 사례이고 VIA-align은 정확도와 속도의 trade-off를 줄였다고 주장한다(정량 수치는 없음).",
+      "tags": [
+        "ai-for-science",
+        "multi-agent",
+        "genomics"
+      ]
+    },
+    {
+      "id": "arxiv:2612.18082",
+      "title": "CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications",
+      "url": "https://arxiv.org/abs/2612.18082",
+      "category": "LLM",
+      "published": "2026-12-15",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 41,
+        "github_stars": 18140
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.18082",
+        "hf": "https://huggingface.co/papers/2612.18082",
+        "code": "https://github.com/camel-ai/camel"
+      },
+      "media": {
+        "type": "image",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/666d3871bc840e6748a36afa/lFXLvntBJCdpAL9e3k_t4.png"
+      },
+      "headline": "CAMEL은 agent scaling law 연구를 목표로 한 오픈소스 multi-agent 프레임워크다",
+      "tldr": "agent의 scaling law는 agent 수, 환경, evolution을 키울 때 나타난다는 가설 아래, 이를 연구할 인프라로 CAMEL을 제안한다. evolvability, scalability, statefulness, code-as-prompt라는 네 원칙 위에 plug-and-play 모듈을 제공하고, 30개 이상의 benchmark와 응용에서 평가했다.",
+      "key_points": [
+        "인터페이스는 자율 coding agent와 인간 개발자가 모두 쓸 수 있게 설계됐다.",
+        "30개 이상의 benchmark·응용에서 범용성과 효과를 보였다고 하지만 초록에는 구체적 수치가 없다.",
+        "Apache-2.0 오픈소스로 공개됐고 GitHub star 18,000개, fork 2,200개를 넘었다."
+      ],
+      "efficiency": "효율화 연구는 아니며, 대규모 multi-agent 실험을 위한 공용 인프라로서 의미가 있다.",
+      "tags": [
+        "multi-agent",
+        "framework",
+        "agent-scaling"
+      ]
+    },
+    {
+      "id": "arxiv:2612.11568",
+      "title": "What Matters Right Now? Unpacking Attention Misalignment in Multi-Turn Human-AI Interaction",
+      "url": "https://arxiv.org/abs/2612.11568",
+      "category": "LLM",
+      "published": "2026-12-17",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 103,
+        "github_stars": 57
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.11568",
+        "hf": "https://huggingface.co/papers/2612.11568",
+        "code": "https://github.com/Linxi000/attention-misalignment"
+      },
+      "media": null,
+      "headline": "사용자가 지금 주목하는 부분을 예측하는 과제에서 모든 LLM의 top-1 hit rate가 46%에 못 미친다",
+      "tldr": "AI assistant의 응답은 주제에는 맞지만 사용자가 당장 주목하지 않는 내용으로 채워지기 쉽다. 저자들은 이를 User Attention Prediction 과제로 정의하고 실제 대화 40,375 turn으로 benchmark를 만들었다. 예측한 focus를 응답 앞쪽으로 옮기면 대화 turn이 줄지만, 현재 모델은 focus를 정확히 예측하지 못한다.",
+      "key_points": [
+        "거의 절반의 turn에서 사용자 focus가 응답 끝보다 앞에 있고, focus 이후에 나온 새 내용을 사용자가 먼저 받아들이는 비율은 1% 미만이다.",
+        "응답 중간에 focus가 있는 turn에서 평가한 모든 LLM이 top-1 46% 미만이었고, 정확도는 일반 능력에 비례해 안정적으로 오르지 않았다.",
+        "user profiling, long-term memory, personal agent는 개선 폭이 작았고, SFT는 일부 신호를 잡지만 position shortcut과 catastrophic forgetting을 일으킨다."
+      ],
+      "efficiency": "정확히 예측한 focus를 응답 앞쪽에 배치하면 응답 텍스트를 바꾸지 않고도 대화 turn이 줄어들어, 상호작용 비용을 낮출 여지가 있다(감소폭 수치는 없음).",
+      "tags": [
+        "benchmark",
+        "human-ai-interaction",
+        "multi-turn"
+      ]
+    }
+  ]
+}
