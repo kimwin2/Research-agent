@@ -1,0 +1,195 @@
+{
+  "date": "2026-12-21",
+  "generated_at": "2026-12-20T06:33:57+00:00",
+  "candidates": {
+    "hackernews": 30,
+    "hf_daily": 60,
+    "arxiv": 20
+  },
+  "usage": {
+    "input_tokens": 19271,
+    "output_tokens": 3739,
+    "calls": 2,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "items": [
+    {
+      "id": "hn:50953587",
+      "title": "Gemini Helium",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "category": "LLM",
+      "published": "2026-12-18",
+      "sources": [
+        "hackernews"
+      ],
+      "signals": {
+        "hn_points": 814,
+        "hn_comments": 666
+      },
+      "links": {
+        "hn": "https://news.ycombinator.com/item?id=50953587"
+      },
+      "media": {
+        "type": "image",
+        "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-helium__blog-cover.width-1300.png"
+      },
+      "headline": "Gemini Helium은 Hydrogen과 같은 최고 지능 점수를 내면서 output token은 40% 넘게 덜 쓴다",
+      "tldr": "Google이 고처리량 워크로드와 parallel subagent용 경량 모델 Gemini Helium을 공개했습니다. 기본 thinking 설정에서 Gemini Hydrogen의 최고 지능 점수와 같은 성능을 내면서도 output token을 40% 넘게 덜 씁니다. 가격은 입력 $1.50/M, 출력 $7.50/M이고 context window는 1M token입니다.",
+      "key_points": [
+        "Gemini Neon 같은 큰 모델이 계획을 세우면 Helium이 parallel subagent로 조사·파일 조회·구현을 맡는 구성을 겨냥했고, 요청하지 않은 행동은 절반 넘게, 지어낸 주장은 거의 절반으로 줄였습니다.",
+        "Artificial Analysis Intelligence Index v5.1 점수는 55(Hydrogen 50), AutomationBench v1.5는 52.0%, SWE-sweep는 xhigh에서 9.1%(Hydrogen 5.3%)이며, Antigravity CLI와 parallel subagent 조합에서는 18.9%입니다.",
+        "효율 수치 대부분이 Google 내부 live coding 테스트에서 나온 값이고, 성능은 더 큰 frontier 모델보다 뒤처진다고 Google도 인정합니다."
+      ],
+      "efficiency": "Hydrogen 대비 output token은 40% 넘게 줄고, 내부 live coding 비용은 medium thinking에서 20~30% 낮아지며, xhigh에서는 coding turn을 최대 2배 빨리 끝냅니다.",
+      "tags": [
+        "llm",
+        "agentic-coding",
+        "subagents",
+        "inference-cost"
+      ]
+    },
+    {
+      "id": "arxiv:2612.22396",
+      "title": "HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds",
+      "url": "https://arxiv.org/abs/2612.22396",
+      "category": "VLM",
+      "published": "2026-12-15",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 106,
+        "github_stars": 256
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.22396",
+        "hf": "https://huggingface.co/papers/2612.22396",
+        "code": "https://github.com/HiDream-ai/API-World"
+      },
+      "media": {
+        "type": "image",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/63743880e75ef9e965353987/A3hnr50Ygt-m-LC6oQzgw.png"
+      },
+      "headline": "HiDream-O1-Video가 VBench Total Score 89.74로 1위에 올랐고, HiDream-A1은 coding agent로 프로그래밍 가능한 비디오 세계를 만든다",
+      "tldr": "비디오 생성에서는 화질만큼 물리 동역학과 인과적 일관성이 중요하다는 문제의식에서 출발해 두 모델을 제시합니다. O1-Video는 multi-level causal binding과 text-video-audio 동시 생성, multimodal reward를 쓰는 diffusion RL로 학습했습니다. A1은 coding agent가 실행 가능한 환경을 만들고 수정한 뒤 그 결과를 video diffusion으로 렌더링하는 구조입니다.",
+      "key_points": [
+        "A1은 entity 상태, 물리 파라미터, 행동 규칙에 대한 개입을 persistent world state에 누적하고, entity 기반 World Memory로 화면의 시각적 연속성을 유지합니다.",
+        "O1-Video는 1080p, 5~20초 생성을 지원하며 VBench 89.74로 1위이고, Artificial Analysis I2V arena에서는 오디오 없이 4위(1131 Elo), 오디오 포함 9위(1129 Elo)입니다.",
+        "새로 만든 API World Bench(38개 task family, 1,064 episode)는 공개된 텍스트에 A1의 정량 결과가 없습니다."
+      ],
+      "efficiency": "효율 연구가 아니어서 비용이나 속도 수치는 없습니다. 다만 물리 규칙을 코드로 된 시뮬레이션에 맡기고 diffusion은 렌더링만 하게 나누는 설계는 world model 구축 비용을 줄일 때 참고할 만합니다.",
+      "tags": [
+        "video-generation",
+        "world-model",
+        "diffusion-rl"
+      ]
+    },
+    {
+      "id": "arxiv:2612.11222",
+      "title": "Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds",
+      "url": "https://arxiv.org/abs/2612.11222",
+      "category": "VLM",
+      "published": "2026-12-08",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 122,
+        "github_stars": 64
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.11222",
+        "hf": "https://huggingface.co/papers/2612.11222",
+        "code": "https://github.com/naver-ai/seoul-drive-model"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/66f7a013380c9f89971c078d/Ffn9zb8kQIV-6lldV4vK_.mp4"
+      },
+      "headline": "Seoul Drive Model은 도시 규모 교통 시뮬레이션과 비디오 생성을 결합해 서울의 거리와 교통을 함께 반영한 driving world model이다",
+      "tldr": "street-view에 조건을 거는 기존 도시 world model은 도시의 겉모습만 담을 뿐 신호나 교통 흐름은 반영하지 못합니다. 이 연구는 lane 단위 지도, 신호 데이터, 교통 측정값으로 시뮬레이션을 만들고, LLM agent가 what-if 요청을 실행 가능한 프로그램으로 바꾸게 했습니다. 그런 다음 시뮬레이션 상태에 맞춰 영상을 생성합니다.",
+      "key_points": [
+        "server agent는 시뮬레이션 결과를 보고 프로그램을 고치고, client agent는 자기가 관측한 것에만 반응하며 주변 차량을 운전합니다.",
+        "Consensus Cache가 차량과 장면의 외관을 저장해 두기 때문에 어떤 차량 시점·어떤 시각에서 생성해도 같은 하나의 세계로 보입니다.",
+        "공개된 텍스트에는 정량 결과가 없고, 구급차가 다가올 때 차량들이 길을 비키는 것 같은 활용 예시만 나옵니다."
+      ],
+      "efficiency": "효율 수치는 없습니다. 따로 생성한 여러 시점의 영상을 cache로 일관되게 맞추는 방식은 다중 시점 생성 시스템을 설계할 때 참고할 만합니다.",
+      "tags": [
+        "world-model",
+        "autonomous-driving",
+        "video-generation",
+        "llm-agents"
+      ]
+    },
+    {
+      "id": "arxiv:2612.28817",
+      "title": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
+      "url": "https://arxiv.org/abs/2612.28817",
+      "category": "VLA",
+      "published": "2026-12-18",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 83,
+        "github_stars": 5
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.28817",
+        "hf": "https://huggingface.co/papers/2612.28817",
+        "code": "https://github.com/Tulirous/ARC-AGI-3D"
+      },
+      "media": null,
+      "headline": "ARC-AGI-3D에서 최고 agent는 45.8%, 사람은 88.1%를 풀었고 비상 상황 과제는 거의 못 풀었다",
+      "tldr": "추상적인 목표만 주어진 3D 물리 환경에서 agent가 시각적 상호작용으로 과제를 수행할 수 있는지 보는 벤치마크입니다. 12개 scene, 48개 task로 구성되며, 지시가 얼마나 추상적인지와 로봇 제어 수준(High-Level, Native)이라는 두 축으로 평가합니다.",
+      "key_points": [
+        "같은 시작 조건과 같은 성공 조건 아래 standard prompt와 abstract prompt를 짝지은 96개 변형으로 규칙 발견, 계획, 기억, 비상 대응 능력을 측정합니다.",
+        "High-Level track에서 최고 agent는 44/96(45.8%), 사람 20명은 846/960(88.1%)을 풀었고, 비상 상황 과제는 4/240만 성공했습니다.",
+        "Native track은 privileged-state replay로 48개 과제가 모두 풀 수 있다는 것만 확인했으며, 자율 visuomotor 평가는 아직 열린 과제로 남겨 두었습니다."
+      ],
+      "efficiency": "효율 연구는 아닙니다. 에너지 예산 안에서 의사결정을 평가하므로, 경량 VLA나 agent가 실행 단계에서 얼마나 손실을 보는지 측정하는 데 쓸 수 있습니다.",
+      "tags": [
+        "benchmark",
+        "embodied-agents",
+        "vla",
+        "3d-simulation"
+      ]
+    },
+    {
+      "id": "arxiv:2612.27404",
+      "title": "COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks",
+      "url": "https://arxiv.org/abs/2612.27404",
+      "category": "VLA",
+      "published": "2026-12-18",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 50,
+        "github_stars": 19
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.27404",
+        "hf": "https://huggingface.co/papers/2612.27404",
+        "code": "https://github.com/worv-ai/COOK-E"
+      },
+      "media": null,
+      "headline": "COOK-E에서 frontier agent와 VLA로 꾸린 인간-로봇 팀은 사람 혼자 할 때보다 성능이 낮았다",
+      "tldr": "기존 HRC 벤치마크는 사람 없는 환경이나 대본대로 움직이는 파트너로 평가하고 inference latency도 무시합니다. COOK-E는 장기 주방 과제 5개와 VLM 기반의 적응형 인간 파트너로 실제 협업 능력을 평가합니다. 그 결과 시뮬레이션과 실제 환경 모두에서 평균적으로 로봇과 함께한 팀이 사람 혼자보다 나빴습니다.",
+      "key_points": [
+        "순차·병렬 협업, 정밀 조작, 시간 제약, 공유 자원 제약을 포함하며, 인간 burden이나 지연 시간 같은 협업 지표까지 측정합니다.",
+        "GPT-6 Astra, Gemini 4 Argon, Claude Opus 5.5 등과 VLA 모델을 평가했고, 실패는 한 가지 병목이 아니라 부정확한 조작, 부족한 계획, 높은 latency가 겹쳐서 생겼습니다.",
+        "공개된 텍스트에는 구체적인 성공률이나 latency 수치가 없습니다."
+      ],
+      "efficiency": "inference latency가 협업 실패의 주요 원인으로 확인되었으므로, 실시간 HRC에서는 VLA 추론 속도를 높이는 것이 성능에 직접 영향을 줍니다(구체적 수치는 없음).",
+      "tags": [
+        "human-robot-collaboration",
+        "benchmark",
+        "vla",
+        "inference-latency"
+      ]
+    }
+  ]
+}
