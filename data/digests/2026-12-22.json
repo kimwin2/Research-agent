@@ -1,0 +1,184 @@
+{
+  "date": "2026-12-22",
+  "generated_at": "2026-12-21T09:06:20+00:00",
+  "candidates": {
+    "hackernews": 30,
+    "hf_daily": 60,
+    "arxiv": 20
+  },
+  "usage": {
+    "input_tokens": 20632,
+    "output_tokens": 3797,
+    "calls": 2,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "items": [
+    {
+      "id": "arxiv:2612.21936",
+      "title": "Embodied-SafeWorld: A Comprehensive Benchmark for Human-Centric Safety in Embodied AI",
+      "url": "https://arxiv.org/abs/2612.21936",
+      "category": "VLA",
+      "published": "2026-12-17",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 133
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.21936",
+        "hf": "https://huggingface.co/papers/2612.21936"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/6815d402f1bb407c4c23a6d8/hzPRoRrQZn1m6hhtqWn3R.mp4"
+      },
+      "headline": "Embodied-SafeWorld 벤치마크로 23개 모델을 평가한 결과, human-centric safety 결함이 광범위하게 확인됨",
+      "tldr": "기존 embodied AI 안전성 평가는 로봇 동작이나 물리 제약 같은 machine-centric 관점에 머물러, 실제로 사람에게 해를 끼치는지는 다루지 않았다. 저자들은 위험 시나리오 생성 pipeline과 self-evolving red teaming을 갖춘 benchmark를 만들어 4개 model family, 23개 모델을 평가했고, human-centric safety 결함이 광범위하게 나타났다.",
+      "key_points": [
+        "넓은 안전 개념에서 hazard mechanism을 뽑아 위험 시나리오를 합성하고, behavior generation용 ESW-Vista와 simulated execution용 ESW-Arena를 구성했다.",
+        "9개 risk category와 6개 task dimension에 걸친 21.6K 쌍의 위험/안전 task로 23개 모델을 평가했지만, source에는 모델별 구체적 수치가 없다.",
+        "dynamic self-evolving red teaming 모듈은 target model의 feedback과 누적 경험을 바탕으로 모델별 취약점을 탐색한다."
+      ],
+      "efficiency": "효율화 연구는 아니지만, 경량화한 VLA/VLM을 배포하기 전에 human-centric safety를 점검하는 평가 도구로 쓸 수 있다.",
+      "tags": [
+        "embodied-ai",
+        "safety",
+        "benchmark",
+        "red-teaming"
+      ]
+    },
+    {
+      "id": "hn:50948647",
+      "title": "Lies, damned lies, and AI benchmarks",
+      "url": "https://hamel.dev/blog/posts/benchmarks/",
+      "category": "LLM",
+      "published": "2026-12-18",
+      "sources": [
+        "hackernews"
+      ],
+      "signals": {
+        "hn_points": 550,
+        "hn_comments": 194
+      },
+      "links": {
+        "hn": "https://news.ycombinator.com/item?id=50948647"
+      },
+      "media": {
+        "type": "image",
+        "url": "https://hamel.dev/blog/posts/benchmarks/images/cover-v2.png"
+      },
+      "headline": "공개 AI benchmark는 grader 버그와 harness 문제가 흔해, 그대로 믿으면 잘못된 판단으로 이어진다",
+      "tldr": "모델 선택과 예산 배분이 public benchmark 점수에 크게 좌우되는데, 정작 그 benchmark들에는 grader 오류, 풀 수 없는 task, 환경 버그가 많다. 글쓴이는 여러 감사 사례를 정리한 뒤, trace를 직접 읽어 benchmark가 실제로 무엇을 측정하는지 확인하고 자체 eval을 만들라고 권한다.",
+      "key_points": [
+        "Terminal-Bench 4에서 명시되지 않은 요구사항을 알려주자 같은 모델이 63%에서 89%로 올랐고, LiveMCPBench는 같은 agent와 judge로 23번 돌렸을 때 점수가 58~77% 사이에서 흔들렸다.",
+        "Epoch AI가 검토한 benchmark 19개 중 12개(SWE-bench Verified, OSWorld 2.1, Humanity's Last Exam 등)가 Flawed 판정을 받았다.",
+        "SWE-bench Multimodal v2는 이미지를 빼도 점수가 거의 변하지 않았고, 여러 OCR benchmark는 내용이 아니라 형식을 채점하는 문제가 있었다."
+      ],
+      "efficiency": "직접적인 효율화 내용은 없지만, 압축하거나 경량화한 모델을 public benchmark 점수만으로 비교하면 노이즈 때문에 결론이 왜곡될 수 있다는 경고로 읽을 수 있다.",
+      "tags": [
+        "evaluation",
+        "benchmarks",
+        "agents"
+      ]
+    },
+    {
+      "id": "hn:50917761",
+      "title": "Are radiologists out of a job? I tested 8 AI models to find out",
+      "url": "https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/",
+      "category": "VLM",
+      "published": "2026-12-16",
+      "sources": [
+        "hackernews"
+      ],
+      "signals": {
+        "hn_points": 578,
+        "hn_comments": 354
+      },
+      "links": {
+        "hn": "https://news.ycombinator.com/item?id=50917761"
+      },
+      "media": {
+        "type": "image",
+        "url": "https://radaibench.org/og-card.png"
+      },
+      "headline": "frontier 모델은 좁은 checklist에서는 강하지만, 전체 CT 리포트는 81% 이상에 major error가 있다",
+      "tldr": "한 영상의학과 전문의가 X-ray, CT, MRI 356 scan으로 8개 모델을 비교하는 blinded benchmark인 RadAIBench를 만들었다. 70건의 CT에 대해 전체 판독문을 쓰게 하자, 가장 좋은 GPT-6.3 Astra도 major error 없이 쓴 리포트가 13건(18.6%)에 그쳤다.",
+      "key_points": [
+        "모델은 12장의 contact sheet로 묶은 48개 axial slice를 입력받았고(NV-Reason-CT는 full 3D volume), Claude Opus 5.5 judge가 원본 판독문과 비교해 채점했다.",
+        "checklist AUC는 0.79~0.86으로 높았지만 major error 비율은 81.4~95.7%였고, scan당 checklist 밖 actionable finding을 1.4~1.9개 놓쳤다.",
+        "reasoning effort를 Low에서 High로 올려도 개선은 거의 없었고(GPT-6.3 Astra 11→13건), Chest CT의 emphysema AUC는 0.515~0.665로 chance 수준에 가까웠다."
+      ],
+      "efficiency": "5B native-3D 전문 모델 NV-Reason-CT가 clean 리포트 3/70으로 가장 낮았고, reasoning을 늘려도 거의 개선되지 않았다. 따라서 이 과제에서는 compute나 전문 소형 모델이 병목을 풀지 못한다는 점을 시사한다.",
+      "tags": [
+        "medical-vlm",
+        "evaluation",
+        "radiology"
+      ]
+    },
+    {
+      "id": "arxiv:2612.21257",
+      "title": "InnovatorVL-v2: A Multimodal Large Language Model for Scientific Discovery and Industry",
+      "url": "https://arxiv.org/abs/2612.21257",
+      "category": "VLM",
+      "published": "2026-12-16",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 40,
+        "github_stars": 8
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.21257",
+        "hf": "https://huggingface.co/papers/2612.21257",
+        "code": "https://github.com/turturturturtur/InnovatorVL-v2-eval-harness"
+      },
+      "media": null,
+      "headline": "Qwen3.5-9B 기반 InnovatorVL-v2가 scientific 평균을 17.70점 올려 22개 benchmark 모든 category에서 1위를 차지했다",
+      "tldr": "공개 multimodal corpus를 체계적으로 큐레이션해 9B dense MLLM의 일반·과학 이해를 함께 끌어올렸다. 데이터 선택, failure-guided instruction synthesis, rank-based mixture optimisation, token-level credit assignment를 쓰는 RL을 결합했으며, 비교한 모든 baseline을 category 평균에서 앞섰다.",
+      "key_points": [
+        "RL 단계의 VEC-RL은 Outcome-Conditioned Visual Credit(OVC)으로 sequence-level advantage를 token 단위로 재분배한다.",
+        "general 80.18, scientific 59.71, spatial 61.56 평균을 기록했고, Qwen3.5-9B 대비 general은 +3.32, scientific은 +17.70점이며 22개 중 21개 benchmark에서 앞섰다.",
+        "새 데이터를 만들기보다 공개 데이터를 큐레이션하는 데 의존하며, mixture 비율은 MergeMix의 model-merging proxy를 변형해 고른다."
+      ],
+      "efficiency": "9B 규모에서 데이터 큐레이션과 RL credit assignment만으로 과학 영역 성능을 크게 올려, 작은 모델의 데이터 효율을 높이는 레시피로 참고할 만하다.",
+      "tags": [
+        "mllm",
+        "data-curation",
+        "reinforcement-learning",
+        "scientific-ai"
+      ]
+    },
+    {
+      "id": "arxiv:2612.30841",
+      "title": "EmbedKV: Scalable KV Cache Compression via Embedded Transform Coding",
+      "url": "https://arxiv.org/abs/2612.30841",
+      "category": "Systems",
+      "published": "2026-12-18",
+      "sources": [
+        "arxiv"
+      ],
+      "signals": {},
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.30841"
+      },
+      "media": null,
+      "headline": "EmbedKV는 KV cache를 한 번만 인코딩해 prefix만으로 어떤 rate로든 디코딩하며, 0.25 bpe에서 KVTC의 두 배 rate와 비슷한 성능을 낸다",
+      "tldr": "원격에 저장된 KV cache는 요청마다 대역폭이 다른데, CacheGen이나 KVTC 같은 기존 codec은 인코딩할 때 rate가 고정돼 rate별로 사본을 따로 저장해야 했다. EmbedKV는 JPEG 2000처럼 bit plane을 rate-distortion slope 순으로 배열한 embedded codec이어서, 한 번 인코딩한 stream의 앞부분만 잘라도 더 낮은 rate의 cache로 디코딩된다.",
+      "key_points": [
+        "모든 layer의 channel을 Karhunen-Loeve transform으로 decorrelate하고, 측정한 sensitivity로 distortion에 가중치를 준 뒤, dead-zone bit plane 방식으로 GPU에서 entropy coding한다.",
+        "Qwen2.5-7B와 Llama-3.1-8B의 LongBench 8개 task에서 0.5 bpe(32x)부터 BF16과 통계적으로 구분되지 않았고, 0.13~0.24 bpe(67~123x)에서도 BF16 점수의 95%를 유지했다.",
+        "VLM 2개에서는 0.25 bpe일 때 8개 model-dataset 쌍 중 7개에서 BF16 대비 1점 이내로 떨어졌다."
+      ],
+      "efficiency": "stream 하나로 여러 rate를 처리해 rate별 사본 저장이 필요 없고, 31.5k-token context의 첫 token이 10 Gbit/s에서 0.09초에 나와 recomputation(0.96초)보다 약 10배 빠르다.",
+      "tags": [
+        "kv-cache-compression",
+        "transform-coding",
+        "llm-serving"
+      ]
+    }
+  ]
+}
