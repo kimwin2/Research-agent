@@ -1,0 +1,196 @@
+{
+  "date": "2026-12-23",
+  "generated_at": "2026-12-22T09:07:24+00:00",
+  "candidates": {
+    "hackernews": 30,
+    "hf_daily": 60,
+    "arxiv": 20
+  },
+  "usage": {
+    "input_tokens": 19109,
+    "output_tokens": 3865,
+    "calls": 2,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "items": [
+    {
+      "id": "hn:50952276",
+      "title": "Mistral 5 Architecture Notes",
+      "url": "https://sebastianraschka.com/blog/2026/mistral-5-architecture-notes.html",
+      "category": "LLM",
+      "published": "2026-12-18",
+      "sources": [
+        "hackernews"
+      ],
+      "signals": {
+        "hn_points": 595,
+        "hn_comments": 65
+      },
+      "links": {
+        "hn": "https://news.ycombinator.com/item?id=50952276"
+      },
+      "media": {
+        "type": "image",
+        "url": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/mistral-5-flash-preview-422b-a24b.webp"
+      },
+      "headline": "Mistral 5 Flash(422B-A24B)는 hybrid linear attention과 Shortcut Latent MoE로 DeepSeek V4.1 Flash와 AA Intelligence Index에서 사실상 동률을 기록했습니다.",
+      "tldr": "Sebastian Raschka가 NVIDIA Nemotron 팀과 공동 pretraining한 Mistral 5 Flash(422B-A24B)와 Nano(95B-A7B)의 구조를 분석했습니다. 두 모델은 MQA+DSA식 sparse softmax attention, Gated DeltaProduct linear attention, attention과 병렬로 실행되는 Shortcut Latent MoE를 조합합니다. AA Intelligence Index에서 Flash는 40.38로 DeepSeek V4.1 Flash(40.64)와 거의 같았지만, Coding Agent Index에서는 43.07 대 48.99로 뒤졌습니다.",
+      "key_points": [
+        "Nano는 40개 블록 중 8개만 softmax attention(MQA, indexer가 최대 2,048개 위치 선택)을 쓰고 나머지 32개는 토큰마다 delta rule 업데이트를 3번 하는 Gated DeltaProduct를 씁니다. Router와 routed expert가 attention 이전의 입력을 받기 때문에 활성 expert 11개 중 10개를 attention과 병렬로 돌릴 수 있습니다.",
+        "Flash는 AA Intelligence Index 40.38(DeepSeek V4.1 Flash 40.64), Nano는 35.64를 기록했고, Nano는 DGX Spark에서 llama.cpp MXFP4 GGUF로 약 22 tokens/sec가 나왔습니다.",
+        "모델 공개 직후라 실사용 성능은 아직 확인되지 않았습니다. DeepSeek은 context compaction 없이 평가돼 시도의 약 41%에서 context가 넘쳤고, 두 index는 benchmark 구성이 달라 harness 차이만으로 격차를 설명하기 어렵습니다."
+      ],
+      "efficiency": "1M context에서 query head마다 토큰의 약 0.2%만 attend하고, latent expert는 1,536차원(원래 5,632)에서 동작하며, 활성 파라미터는 24B/422B입니다. 다만 KV cache는 전체를 유지해야 합니다.",
+      "tags": [
+        "moe",
+        "hybrid-attention",
+        "sparse-attention",
+        "linear-attention"
+      ]
+    },
+    {
+      "id": "arxiv:2612.12272",
+      "title": "Demystifying Thinking With Images",
+      "url": "https://arxiv.org/abs/2612.12272",
+      "category": "VLM",
+      "published": "2026-12-21",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 143,
+        "github_stars": 1
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.12272",
+        "hf": "https://huggingface.co/papers/2612.12272",
+        "code": "https://github.com/Irisicy4/DemystifyingTWI"
+      },
+      "media": null,
+      "headline": "Thinking With Images의 이득은 대부분 추론 scaffold가 아니라 해상도 격차를 메우는 데서 나옵니다.",
+      "tldr": "Thyme SFT, DeepEyes, Chain-of-Focus 세 프레임워크를 13개 benchmark에서 test time, SFT, RL 단계별로 ablation해 TWI(grounding, crop, 참조)가 성능을 올리는 원리를 분석했습니다. 일반 benchmark에서는 학습된 모델이 TWI를 쓰지 않아도 평균적으로 정확도가 같거나 높았고, 이득은 입력 해상도와 focus 단계가 제공할 수 있는 최대 픽셀 사이의 격차가 클수록 커졌습니다.",
+      "key_points": [
+        "고해상도 이미지에서는 focus된 crop의 내용에 의존하지 않고 grounding만으로도 이득의 대부분이 유지됩니다.",
+        "현재 모델은 필요 여부와 상관없이 grounding을 하며, grounding 대부분이 이미 맞히는 질문에서 일어납니다.",
+        "입력에 디테일이 부족할 때만 grounding하도록 학습하면 정확도 손실이 거의 없이 grounding 횟수가 줄었지만, 초록에는 구체적인 수치가 없습니다."
+      ],
+      "efficiency": "불필요한 grounding과 crop 호출을 줄여 VLM 추론의 추가 토큰과 연산을 아낄 수 있다는 근거입니다. 다만 절감 폭은 수치로 제시되지 않았습니다.",
+      "tags": [
+        "vlm",
+        "thinking-with-images",
+        "grounding",
+        "analysis"
+      ]
+    },
+    {
+      "id": "arxiv:2612.31363",
+      "title": "Delta3R: Delta Memory for Streaming 3D Reconstruction",
+      "url": "https://arxiv.org/abs/2612.31363",
+      "category": "Systems",
+      "published": "2026-12-21",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 82,
+        "github_stars": 107
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.31363",
+        "hf": "https://huggingface.co/papers/2612.31363",
+        "code": "https://github.com/Wang-pengfei/WorldMirror-3"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/66ef6fd0ea7d19a2399d6b1f/sMeen0n7_bYWrdpH5rOTM.mp4"
+      },
+      "headline": "Delta3R은 frame-wise delta attention으로 고정 크기 메모리만 쓰면서 streaming 3D reconstruction SOTA를 달성했습니다.",
+      "tldr": "Streaming 3D reconstruction에서 메모리와 프레임당 연산을 일정하게 유지하면서 장·단거리 기하 정보를 보존하는 문제를 다룹니다. Delta3R은 들어오는 프레임의 모든 토큰으로 fixed-size recurrent state를 한 번에 갱신하는 Frame-wise Delta Attention(FDA)에 anchored sliding-window attention을 결합했습니다. SpatialBench Dense에서 기존 streaming 및 optimization 기반 방법을 앞섰습니다.",
+      "key_points": [
+        "FDA는 content-adaptive write strength를 쓰는 frame 단위 delta rule로, 프레임 내부는 양방향으로 상호작용하고 프레임 간에는 causality를 유지합니다.",
+        "16개 데이터셋 119개 scene에서 가장 강한 경쟁 결과 대비 AUC@30 +2.6, depth accuracy +9.7, point-cloud F-Score +4.6 percentage point를 기록했습니다.",
+        "결과는 Direct Mode 기준이며, 긴 시퀀스에서 오차가 누적되는 정도는 초록에 수치로 나와 있지 않습니다."
+      ],
+      "efficiency": "전용 chunkwise update 구현으로 token-wise KDA 대비 모듈 단위 peak memory를 약 40% 줄였고, 메모리와 프레임당 연산이 bounded입니다.",
+      "tags": [
+        "3d-reconstruction",
+        "linear-attention",
+        "streaming",
+        "recurrent-memory"
+      ]
+    },
+    {
+      "id": "hn:50996047",
+      "title": "Upload your agent logs to accelerate open-source LLM research",
+      "url": "https://commontraces.org/",
+      "category": "LLM",
+      "published": "2026-12-21",
+      "sources": [
+        "hackernews"
+      ],
+      "signals": {
+        "hn_points": 707,
+        "hn_comments": 247
+      },
+      "links": {
+        "hn": "https://news.ycombinator.com/item?id=50996047"
+      },
+      "media": {
+        "type": "image",
+        "url": "https://commontraces.org/static/card.png?v=2514df2576"
+      },
+      "headline": "commontraces는 실제 coding agent trace를 CC0로 공유받아 오픈소스 LLM 학습 데이터 격차를 줄이려 합니다.",
+      "tldr": "Closed lab은 자사 제품의 실제 세션 로그를 학습에 쓸 수 있지만 오픈소스 진영에는 이런 데이터가 거의 없습니다. commontraces는 crowdsourcing으로 coding agent trace를 모아 public domain으로 공개하는 플랫폼입니다.",
+      "key_points": [
+        "CLI가 사용자 기기에서 key와 개인정보를 redact하고, 이메일 없이 익명으로 기여할 수 있습니다.",
+        "Claude Code, Codex, copilot-cli 등의 세션을 TUI로 직접 고르거나 agent에게 업로드를 맡길 수 있으며, 성능이나 데이터 규모 수치는 제시되지 않았습니다.",
+        "Redaction은 로컬 자동 처리에 의존하므로 공개 전에 사용자가 직접 검토해야 합니다."
+      ],
+      "efficiency": "효율화 연구는 아니지만, 소형 open-weight agent 모델의 SFT와 distillation에 쓸 실제 trace를 무료로 얻을 수 있다는 점이 의미 있습니다.",
+      "tags": [
+        "dataset",
+        "agent-traces",
+        "open-source"
+      ]
+    },
+    {
+      "id": "arxiv:2612.10994",
+      "title": "Recursive Task Evolution: Learner-Guided Task Construction for Terminal Agents",
+      "url": "https://arxiv.org/abs/2612.10994",
+      "category": "LLM",
+      "published": "2026-12-21",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 75,
+        "github_stars": 2
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.10994",
+        "hf": "https://huggingface.co/papers/2612.10994",
+        "code": "https://github.com/Recursive-Task-Evolution/recursive-task-evolution.github.io"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/6479697d12ae749b62ee05f7/Y8w51jNeqDqUhV6LNqQwg.mp4"
+      },
+      "headline": "모델의 실패를 바탕으로 학습 task를 재귀적으로 생성하는 RTE로 Qwen3.5-27B의 Terminal-Bench 2.1 pass@1이 42.70%에서 62.64%로 올랐습니다.",
+      "tldr": "Terminal agent 학습용 환경을 늘릴 때 무엇을 새로 만들지를 모델이 기존 task를 시도한 결과로 정하는 Recursive Task Evolution을 제안합니다. Skill grafting과 state grafting으로 새 task를 만들고, Environment Builder와 별도의 Verifier Author가 각각 환경과 테스트를 작성합니다.",
+      "key_points": [
+        "Skill grafting은 모델이 잘 적용하지 못하는 skill을 요구하도록 기존 task를 변형하고, state grafting은 모델이 도달한 중간 상태에서 새 task를 시작시킵니다.",
+        "두 차례 evolution으로 만든 검수된 trajectory 5.8k개로 SFT한 결과 pass@1이 42.70%에서 62.64%로, pass@4가 61.80%에서 76.40%로 올랐습니다.",
+        "평가는 Terminal-Bench 2.1과 Qwen3.5-27B 하나에서만 이뤄졌고, round를 더 늘렸을 때의 효과는 보고되지 않았습니다."
+      ],
+      "efficiency": "5.8k개라는 적은 SFT 데이터만으로 27B 모델의 agent 성능을 크게 끌어올려, 데이터 효율이 높은 task 구성 방법임을 보여줍니다.",
+      "tags": [
+        "terminal-agents",
+        "data-synthesis",
+        "sft",
+        "curriculum"
+      ]
+    }
+  ]
+}
