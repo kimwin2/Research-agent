@@ -1,0 +1,200 @@
+{
+  "date": "2026-12-24",
+  "generated_at": "2026-12-23T10:22:33+00:00",
+  "candidates": {
+    "hackernews": 30,
+    "hf_daily": 60,
+    "arxiv": 20
+  },
+  "usage": {
+    "input_tokens": 18034,
+    "output_tokens": 3656,
+    "calls": 2,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "items": [
+    {
+      "id": "arxiv:2612.34628",
+      "title": "Self-Managing Agent Teams Achieve Collective Intelligence",
+      "url": "https://arxiv.org/abs/2612.34628",
+      "category": "LLM",
+      "published": "2026-12-22",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 197
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.34628",
+        "hf": "https://huggingface.co/papers/2612.34628"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/6656fd55b7b1310357447d2e/5tb2WoEIUN9BTPRztZegv.mp4"
+      },
+      "headline": "구성원 모두가 팀 구성과 공유 context를 관리하는 SMAT, 32-agent 팀보다 8.9점 높은 성능을 43% 낮은 비용으로 달성",
+      "tldr": "기존 multi-agent 시스템은 역할, 팀 크기, 정보 흐름을 designer나 orchestrator 한 곳이 정하기 때문에 long-horizon task에서 한계가 있습니다. SMAT는 모든 agent에게 동등한 권한을 주어 구성원의 합류·일시정지·재개·이탈과 공유 context 큐레이션을 팀 전체가 결정하게 했습니다. 그 결과 ProgramBench, SWE-sweep, Terminal-Bench 4.1에서 같은 비용 이하로 independent run, orchestrator 방식, 고정 크기 decentralized 팀을 모두 앞섰습니다.",
+      "key_points": [
+        "팀 조직(구성원 관리와 공유 context 관리)을 특정 agent에 맡기지 않고 모든 구성원이 동등한 권한으로 분담합니다.",
+        "ProgramBench에서 32-agent 팀보다 8.9점 높으면서 비용은 43% 낮았고, SMT solver를 처음부터 3시간 만에 만들어 SMT-COMP 2026 track 우승자 5개를 모두 앞섰습니다(최대 147개 active agent).",
+        "agent 수가 최대 147개까지 늘어나는 대규모 설정이라 절대 compute 비용과 wall-clock 외 자원 사용량은 abstract에 나와 있지 않습니다."
+      ],
+      "efficiency": "팀 크기를 작업 진행에 맞춰 동적으로 조절해, 고정 32-agent 팀보다 비용을 43% 줄이면서 성능은 더 높였습니다.",
+      "tags": [
+        "multi-agent",
+        "agent-orchestration",
+        "long-horizon"
+      ]
+    },
+    {
+      "id": "arxiv:2612.36899",
+      "title": "WorkX: A Privacy-first and Cost-efficient AI Assistant",
+      "url": "https://arxiv.org/abs/2612.36899",
+      "category": "Systems",
+      "published": "2026-12-23",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 85,
+        "github_stars": 50
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.36899",
+        "hf": "https://huggingface.co/papers/2612.36899",
+        "code": "https://github.com/AMAP-ML/WorkX"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/64d1dc5273174cecdffc97d3/iA_cg7e_oDxQqIpxfxSfY.mp4"
+      },
+      "headline": "on-device와 cloud 모델을 턴마다 골라 쓰는 WorkX, cloud token 사용량 42.61% 절감",
+      "tldr": "desktop agent가 cloud 추론에 의존하면 privacy와 비용 문제가 생기지만, 복잡한 long-horizon task는 local 모델만으로 처리하기 어렵습니다. WorkX는 턴마다 reasoning 복잡도와 예상 tool 사용을 보고 local과 cloud 중 어느 모델을 쓸지 고릅니다. 모델이 바뀌어도 공유 execution history 위에서 모델별 context를 점진적으로 갱신하며, mixed-precision quantization, speculative decoding, hierarchical state caching, thermal control을 함께 적용했습니다.",
+      "key_points": [
+        "공유 execution history 위에 모델별 working context를 따로 두어, token budget이 서로 다른 모델 사이를 오가도 context를 점진적으로 갱신할 수 있습니다.",
+        "cloud-only와 비교해 hybrid 방식은 cloud token을 42.61%, 예상 API 비용을 38.05% 줄였고, on-device decoding은 BF16 대비 LFM3-1.7B에서 2.83x, MiniCPM-V-4.7-35B-A3B에서 3.40x 빨라졌습니다.",
+        "대신 평균 composite score가 95.53에서 86.44로 떨어졌고, 평가는 simulated multi-turn 대화 9개에 그칩니다."
+      ],
+      "efficiency": "API 비용은 약 38% 줄고 local decoding은 최대 3.40x 빨라지지만, 품질 점수가 약 9점 떨어지는 trade-off가 있습니다.",
+      "tags": [
+        "on-device",
+        "hybrid-inference",
+        "speculative-decoding",
+        "quantization"
+      ]
+    },
+    {
+      "id": "arxiv:2612.35593",
+      "title": "MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction",
+      "url": "https://arxiv.org/abs/2612.35593",
+      "category": "VLM",
+      "published": "2026-12-23",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 65,
+        "github_stars": 701
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.35593",
+        "hf": "https://huggingface.co/papers/2612.35593",
+        "code": "https://github.com/MiG-NJU/MiniSkydive"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/653b268cd1041ca9188954da/YqAsExuqKLGmnW9OO5Wpj.mp4"
+      },
+      "headline": "training-free full-duplex CUA MiniSkydive, OSWorld-Verified에서 deliberative CUA 수준 성능을 18.4% 적은 step으로 달성",
+      "tldr": "open-source CUA는 turn-based 구조에 무거운 reasoning에 의존해 실시간 협업이 어렵고, full-duplex 모델은 음성 대화 위주라 desktop task에 약합니다. MiniSkydive는 audio-visual 지각과 action 실행을 분리하고, System 1(빠른 실행)과 System 2(느린 추론)를 같은 context 위에서 결합했으며, 짧은 rolling context에 필요할 때 원본 interaction history를 불러오는 recall을 더했습니다.",
+      "key_points": [
+        "연속적인 지각과 실행을 분리해, 사용자가 말하는 도중에도 먼저 행동하고 끼어들기(interruption)에 즉시 반응합니다.",
+        "OSWorld-Verified에서 deliberative CUA와 비슷한 성능을 18.4% 적은 step으로 냈고, Freefall보다 28.1%, Skydive-Arena에서 Open-Skydive보다 22.6%, OmniInteract에서 기존 baseline보다 최소 12.9% 높았습니다.",
+        "closed-source Skydive와의 격차는 여전히 큽니다."
+      ],
+      "efficiency": "step 수를 18.4% 줄이고, context 길이에 상한을 두면서도 필요하면 recall로 세부 기억을 되살려 실시간 응답성을 높였습니다.",
+      "tags": [
+        "computer-use-agent",
+        "full-duplex",
+        "real-time",
+        "agent-memory"
+      ]
+    },
+    {
+      "id": "arxiv:2612.35234",
+      "title": "Keep Moving, Robot",
+      "url": "https://arxiv.org/abs/2612.35234",
+      "category": "VLA",
+      "published": "2026-12-22",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 43,
+        "github_stars": 41
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.35234",
+        "hf": "https://huggingface.co/papers/2612.35234",
+        "code": "https://github.com/SuhZhang/AsyncRUA"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/6624f53748e016b5ea587d40/1yv-RPKVJWa9UD8d86u0X.mp4"
+      },
+      "headline": "AsyncRUA, 다음 command를 미리 예측해 VLM 기반 로봇 제어 루프를 비동기화하고 대기 시간을 줄임",
+      "tldr": "VLM 기반 robot-use agent는 추론 한 번에 EEF command 하나를 내는 동기식 루프라, 로봇이 다음 command를 기다리며 멈추게 됩니다. AsyncRUA는 로봇이 현재 동작을 실행하는 동안 VLM이 다음 command를 미리 draft하는 Speculative Forecasting, 새 observation으로 예측을 고치는 Command Correction, 예측을 이용해 목표를 일찍 전환하는 Motion Blending으로 루프를 비동기로 바꿨습니다.",
+      "key_points": [
+        "예측한 command를 speculative decoding의 draft로 재사용해 correction 단계도 빠르게 합니다.",
+        "LIBERO, LIBERO-Plus, LIBERO-PRO에서 성공률은 비슷하게 유지하면서 더 빠르고 부드럽게 실행했지만, abstract에는 구체적인 수치가 없습니다.",
+        "예측이 필요한 command와 어긋나는 경우가 있어 correction에 의존하며, end-effector command를 내는 native RUA를 대상으로 합니다."
+      ],
+      "efficiency": "동작 사이 VLM 대기 시간을 줄이거나 없애 실행 속도와 부드러움을 높였다고 주장하지만, abstract에 정량 수치는 없습니다.",
+      "tags": [
+        "vla",
+        "speculative-decoding",
+        "asynchronous-control",
+        "robotics"
+      ]
+    },
+    {
+      "id": "arxiv:2612.18102",
+      "title": "CyberPlayground: A Controllable Benchmark for Repository-Level Agentic Vulnerability Discovery",
+      "url": "https://arxiv.org/abs/2612.18102",
+      "category": "LLM",
+      "published": "2026-12-22",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 168,
+        "github_stars": 77
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.18102",
+        "hf": "https://huggingface.co/papers/2612.18102",
+        "code": "https://github.com/cyberplayground-bench/cyberplayground"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/6b0fd3be11fd38457b3e85f5/CbtRfUHRzaoH-6TierjRB.mp4"
+      },
+      "headline": "CyberPlayground 벤치마크에서 frontier 모델 최고 성능도 verified recall 61.7%에 그침",
+      "tldr": "agentic 취약점 탐지 벤치마크는 알려진 CVE를 쓰면 pre-training contamination 위험이 있고, 기존 synthetic 데이터는 현실성이 부족합니다. CyberPlayground는 실제 open-source 프로젝트 90개에 새로운 취약점 501개를 합성해 audit task 178개를 만들고, 취약점의 현실성을 체계적으로 검증했습니다.",
+      "key_points": [
+        "취약점이 있는 위치, 패턴, 공존하는 취약점 간 상호작용을 통제할 수 있어, auditing 행동을 여러 차원으로 나눠 분석할 수 있습니다.",
+        "frontier 모델 9개를 평가한 결과 최고 성능도 verified recall 61.7%로, 벤치마크가 아직 포화되지 않았습니다.",
+        "분석 결과 exploration scaling, 취약점 식별, audit 완전성(exhaustiveness)에서 구조적 병목이 드러났습니다."
+      ],
+      "efficiency": "efficiency 연구는 아니지만, exploration scaling이 병목으로 드러났다는 점은 agent의 탐색 compute 배분을 설계할 때 참고할 만합니다.",
+      "tags": [
+        "benchmark",
+        "security",
+        "code-agent"
+      ]
+    }
+  ]
+}
