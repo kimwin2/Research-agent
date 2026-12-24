@@ -1,0 +1,198 @@
+{
+  "date": "2026-12-25",
+  "generated_at": "2026-12-24T11:40:26+00:00",
+  "candidates": {
+    "hackernews": 30,
+    "hf_daily": 60,
+    "arxiv": 20
+  },
+  "usage": {
+    "input_tokens": 20052,
+    "output_tokens": 3360,
+    "calls": 2,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "items": [
+    {
+      "id": "arxiv:2612.37079",
+      "title": "Parallelizing Flows for One-Pass Action Generation",
+      "url": "https://arxiv.org/abs/2612.37079",
+      "category": "VLA",
+      "published": "2026-12-24",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 78,
+        "github_stars": 6
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.37079",
+        "hf": "https://huggingface.co/papers/2612.37079",
+        "code": "https://github.com/ky-ji/OneFlow"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/66249e13d4ac8f8fd26337b1/NwBH77dcWc19UdCTrpRb7.mp4"
+      },
+      "headline": "OneFlow는 사전학습된 flow 기반 로봇 policy를 단일 forward pass로 action을 생성하게 만들고, 최대 30배까지 빨라진다",
+      "tldr": "Flow 기반 로봇 policy는 반복 denoising 때문에 closed-loop 반응이 느리다. OneFlow는 noise level이 서로 다른 action chunk들을 rolling pipeline으로 유지한다. replanning step마다 forward pass 한 번으로 이 chunk들을 병렬로 전진시키는 방식으로, multi-step과 같거나 더 나은 성능을 낸다.",
+      "key_points": [
+        "순차적인 denoising을 replanning step에 걸쳐 분산(amortize)하고, streaming alignment와 parallel reconstruction으로 chunk를 최신 observation에 맞춰 갱신한다.",
+        "전용 execution engine을 붙인 OneFlow+는 native 구현보다 end-to-end 최대 30배 빠르며, latency는 GR00T N1.7에서 9.77 ms, Fast-WAM에서 16.62 ms다.",
+        "RoboTwin, SimplerEnv, RoboMimic에서 flow-matching policy, VLA, world action model에 모두 적용했지만, 결과는 시뮬레이션 벤치마크에서만 보고됐다."
+      ],
+      "efficiency": "연산량을 줄이는 대신 forward pass 한 번 안에서 test-time compute를 병렬화하는 방식으로, action 생성 latency가 최대 30배 줄어든다.",
+      "tags": [
+        "vla",
+        "flow-matching",
+        "parallel-denoising",
+        "inference-latency"
+      ]
+    },
+    {
+      "id": "arxiv:2612.37536",
+      "title": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents",
+      "url": "https://arxiv.org/abs/2612.37536",
+      "category": "LLM",
+      "published": "2026-12-24",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 126
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.37536",
+        "hf": "https://huggingface.co/papers/2612.37536"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/6b2a67284453dc5dd5d4d085/q-c04Dz8eq6XfLEuKp_Gh.mp4"
+      },
+      "headline": "Qwen3.5-9B 기반 전용 memory writer가 memory token을 52.1% 줄이고, QA 하락은 3.13점에 그친다",
+      "tldr": "prompt만으로 범용 LLM을 memory writer로 쓰면 정보 완결성, 구조 일관성, 출력 비용을 동시에 맞추기 어렵다. MemoraX W1은 five-field 구조화 protocol을 쓰고, SFT 뒤에 RL을 두 단계로 이어 Quality Writer와 Efficient Writer를 만든다. 비공개 benchmark와 공개 benchmark 8개의 모든 설정에서 둘 중 하나를 쓴 MemorySystem 구성이 최고점을 냈다.",
+      "key_points": [
+        "reward는 downstream 답변 품질과 출력 길이 penalty를 결합한 형태이며, 1단계는 품질에, 2단계는 길이 제어에 더 큰 가중치를 둔다.",
+        "Efficient Writer는 Quality Writer보다 직렬화된 memory token 총량을 52.1% 줄였고, 대신 평균 offline QA가 3.13점 떨어졌다.",
+        "token 절감은 내부 monitoring set 기준 수치이고, 한 모델이 system prompt로 Quality/Efficient 모드를 전환하는 실험은 아직 offline 단계다."
+      ],
+      "efficiency": "agent memory 저장과 컨텍스트 주입에 드는 token이 약 절반으로 줄어, 장기 agent 운영 비용이 내려간다.",
+      "tags": [
+        "agent-memory",
+        "rl",
+        "output-length-control"
+      ]
+    },
+    {
+      "id": "arxiv:2612.39625",
+      "title": "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence",
+      "url": "https://arxiv.org/abs/2612.39625",
+      "category": "LLM",
+      "published": "2026-12-24",
+      "sources": [
+        "hf_daily",
+        "arxiv"
+      ],
+      "signals": {
+        "hf_upvotes": 51,
+        "github_stars": 27
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.39625",
+        "hf": "https://huggingface.co/papers/2612.39625",
+        "code": "https://github.com/inclusionAI/Agent-Venus"
+      },
+      "media": {
+        "type": "image",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/64db88993725f8d9a908c077/CPIucgvsEuDe7Fn9xzNDc.jpeg"
+      },
+      "headline": "Agent-Venus-125BA6B는 active 6B로 capability benchmark 20개 중 18개에서 모든 baseline을 앞선다",
+      "tldr": "compact한 규모에서 agent의 능력을 키우면서 over-refusal 같은 safety tax 없이 안전성까지 확보하기는 어렵다. 저자들은 MoE agent 두 종(125BA6B, 35BA3B)을 공개했다. self-improvement loop로 능력을 키우고, intent·evidence·permission을 바꾼 counterfactual 학습과 3단계 post-training으로 안전성을 함께 학습시켰다.",
+      "key_points": [
+        "tri-engine recursive self-improvement loop가 반복되는 실패와 비용이 큰 성공 사례를 활용해 검증 가능한 environment, harness, supervision을 함께 진화시킨다.",
+        "125BA6B는 benchmark 20개 중 18개에서 1위를 했고, harness를 맞춘 16개 중 12개에서 backbone보다 생성 token을 줄였다(최대 61.7%).",
+        "안전성 결과는 저자들이 로컬에서 재현한 Artificial Analysis Safety Index v1과 자체 10-benchmark aggregate 기준이다."
+      ],
+      "efficiency": "active 6B/3B MoE로 baseline 대비 높은 성능을 내면서, backbone보다 생성 token을 최대 61.7% 줄였다.",
+      "tags": [
+        "moe",
+        "agents",
+        "safety-alignment"
+      ]
+    },
+    {
+      "id": "arxiv:2612.37744",
+      "title": "Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE",
+      "url": "https://arxiv.org/abs/2612.37744",
+      "category": "LLM",
+      "published": "2026-12-23",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 42,
+        "github_stars": 49
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.37744",
+        "hf": "https://huggingface.co/papers/2612.37744",
+        "code": "https://github.com/Transl9/Nested-MoE"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/64b914c8ace99c0723ad83a9/myaus-5ceSKFvwXkFXkdP.mp4"
+      },
+      "headline": "Nested-MoE는 사전학습된 MoE 하나를 memory budget별로 중첩된 sub-model family로 바꾸며, 절반 용량에서도 teacher 정확도의 97% 이상을 유지한다",
+      "tldr": "MoE는 routed expert를 모두 메모리에 올려야 해서 checkpoint 하나로 다양한 memory budget에 대응하기 어렵다. Nested-MoE는 먼저 recalibrated backward expert ordering으로 expert를 통째로 제거해 엄격히 중첩된 sub-model을 만들고, 이어 verifier-protected joint distillation으로 복원한다.",
+      "key_points": [
+        "작은 sub-model이 verification을 통과한 prompt에서는 큰 sub-model이 겹치는 routed expert에 직접 주는 weight gradient를 차단해, 작은 모델의 정답 예측이 흔들리지 않게 한다.",
+        "절반 용량에서 Qwen3.5-35B-A3B는 BF16 weight memory를 45.9% 줄이고도 teacher 정확도의 97.1%를, DeepSeek-V4.1-Flash는 134.5 GiB(28.8%)를 줄이고 98.4%를 유지했다.",
+        "multimodal MoE backbone 7종에서 width-sliced supernet보다 10~36점 높았지만, Sandwich KD를 넘은 것은 7개 중 6개 모델뿐이다."
+      ],
+      "efficiency": "checkpoint 하나로 여러 memory tier를 커버하므로 저장 공간이 줄고, 절반 용량에서 weight memory를 최대 45.9% 아낄 수 있다.",
+      "tags": [
+        "moe",
+        "expert-pruning",
+        "distillation",
+        "elastic-models"
+      ]
+    },
+    {
+      "id": "hn:51008586",
+      "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+      "url": "https://mistral.ai/news/mistral-discovery/",
+      "category": "LLM",
+      "published": "2026-12-22",
+      "sources": [
+        "hackernews"
+      ],
+      "signals": {
+        "hn_points": 1576,
+        "hn_comments": 330
+      },
+      "links": {
+        "hn": "https://news.ycombinator.com/item?id=51008586"
+      },
+      "media": {
+        "type": "image",
+        "url": "https://mistral.ai/cms-media/api/media/file/Social%20post.png"
+      },
+      "headline": "Mistral이 과학 연구 전담팀 Mistral Discovery를 출범하고, 노트북에서도 돌아가는 frontier 추론 모델을 내세웠다",
+      "tldr": "Mistral이 domain scientist, AI 연구자, 엔지니어로 구성된 Bell Labs식 연구팀 Mistral Discovery를 발표했다. 이 팀은 물리 시뮬레이션 도구를 만들고, 학계 하드웨어에서도 돌아가는 open-weight 추론 모델을 개발하는 데 집중한다.",
+      "key_points": [
+        "팀은 현재 과학자 10여 명 규모이고, CNRS, INRIA, CERN 등과 협력하며 방법론, 데이터셋, thinking trace를 공개하겠다고 밝혔다.",
+        "Mistral은 Mistral 5 Flash와 Nano가 CritPt와 RiemannBench에서 Claude Fable 5.1을 앞서며 open-weight 모델 중 1위라고 주장하고, Kimi K3.1보다 7배 작다고 밝혔다.",
+        "회사 블로그의 홍보성 발표이며, benchmark 점수 같은 구체적 수치는 제시되지 않았다."
+      ],
+      "efficiency": "Nano가 단일 노트북에서 연구 수준의 수학 추론을 돌릴 수 있다고 주장하지만, latency나 메모리 같은 효율 수치는 제시되지 않았다.",
+      "tags": [
+        "open-weights",
+        "ai-for-science",
+        "small-models"
+      ]
+    }
+  ]
+}
