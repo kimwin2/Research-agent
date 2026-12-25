@@ -1,0 +1,192 @@
+{
+  "date": "2026-12-26",
+  "generated_at": "2026-12-25T06:22:58+00:00",
+  "candidates": {
+    "hackernews": 30,
+    "hf_daily": 60,
+    "arxiv": 20
+  },
+  "usage": {
+    "input_tokens": 19795,
+    "output_tokens": 3658,
+    "calls": 2,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "items": [
+    {
+      "id": "arxiv:2612.39766",
+      "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+      "url": "https://arxiv.org/abs/2612.39766",
+      "category": "LLM",
+      "published": "2026-12-24",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 204,
+        "github_stars": 1202
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.39766",
+        "hf": "https://huggingface.co/papers/2612.39766",
+        "code": "https://github.com/TIGER-AI-Lab/WebsiteBench"
+      },
+      "media": null,
+      "headline": "브라우저 탐색만으로 웹사이트를 재구축하는 과제에서 frontier 모델 최고 통과율은 26.1%에 그침",
+      "tldr": "WebsiteBench는 전문가가 만든 full-stack 웹사이트 70개로 구성되며, agent는 소스 코드 없이 16시간 동안 브라우저로 참조 사이트를 탐색해 오프라인 복제본을 만들어야 한다. 46,916개의 hidden test로 평가한 결과 8개 frontier 모델의 전체 통과율은 7.3~26.1%였다.",
+      "key_points": [
+        "page response, visual fidelity, multi-step interaction, 재시작 후 state persistence를 hidden test로 평가한다.",
+        "최고 모델 Claude Opus 5.5는 개별 page response test는 71.2% 통과했지만 interactive workflow는 21.8%에 그쳤고, agent들은 탐색한 stateful workflow의 89.7%를 재현하지 못했다.",
+        "실패 원인은 탐색 부족, 관찰한 동작을 구현하지 못함, 시간이 남았는데 조기 종료하는 것 세 가지이며, 18개 사이트 실험에서 human exploration trace를 주자 Grok 4.6 점수가 2.8%에서 9.8%로 올랐다."
+      ],
+      "efficiency": "효율성 연구는 아니며, 장시간(16시간) agent의 탐색 전략과 compute 예산을 어떻게 쓰는지가 병목이라는 점을 보여준다.",
+      "tags": [
+        "agent-benchmark",
+        "web-agents",
+        "code-generation"
+      ]
+    },
+    {
+      "id": "hn:50991550",
+      "title": "Getting Started with Open Models",
+      "url": "https://gist.github.com/abalashov/8d0dcc9f036381b235c0e229541b78c0",
+      "category": "Systems",
+      "published": "2026-12-21",
+      "sources": [
+        "hackernews"
+      ],
+      "signals": {
+        "hn_points": 905,
+        "hn_comments": 130
+      },
+      "links": {
+        "hn": "https://news.ycombinator.com/item?id=50991550"
+      },
+      "media": {
+        "type": "image",
+        "url": "https://github.githubassets.com/assets/gist-og-image-54fd7dc0713e.png"
+      },
+      "headline": "open-weight 모델 입문 가이드: harness, model, inference 서버는 서로 교체할 수 있다",
+      "tldr": "Claude Code 같은 closed 스택에서 open model로 옮기려는 사람을 위한 실전 입문 gist다. harness·모델·inference API를 분리해서 보는 관점을 제시하고, hosted 모델은 OpenRouter, 로컬 모델은 LM Studio와 HuggingFace로 시작하라고 권한다.",
+      "key_points": [
+        "agent harness(agentic loop, tool call, context 관리)와 모델, inference API 서버는 교체 가능한 구성요소이며 OpenCode, Goose 같은 open-source 대안이 있다고 설명한다.",
+        "Kimi 같은 frontier급 open model을 서빙하는 8xB300 장비는 수십만 달러 후반에서 수백만 달러가 들고, RAM offloading 등을 써서 GLM 5.3 Flash나 DeepSeek V4.1 Flash를 돌리는 구성도 여전히 다섯 자리(달러) 수준이라고 추정한다.",
+        "정량 벤치마크가 없는 저자 개인의 의견형 가이드이며, 수집된 본문은 OpenRouter 설정(US 제공자, ZDR) 부분에서 잘려 있다."
+      ],
+      "efficiency": "로컬에서 돌리려면 크기가 '자릿수 단위로' 작은 모델을 써야 하고 frontier급 open model 자체 서빙은 비용 부담이 매우 크다는 현실적인 비용 감각을 제공하지만, 별도의 측정값은 없다.",
+      "tags": [
+        "open-weights",
+        "local-inference",
+        "agent-harness"
+      ]
+    },
+    {
+      "id": "arxiv:2612.32186",
+      "title": "ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM",
+      "url": "https://arxiv.org/abs/2612.32186",
+      "category": "LLM",
+      "published": "2026-12-25",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 39
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.32186",
+        "hf": "https://huggingface.co/papers/2612.32186"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/660185f428cd45c44710c654/lVEGPr6tcZwy-B7z-ogVo.mp4"
+      },
+      "headline": "ReSink는 KV eviction 후 hybrid LLM의 반복 루프를 학습 없이 막고, 1M 토큰까지 안정적으로 생성한다",
+      "tldr": "linear recurrence와 attention을 섞은 hybrid 모델은 KV를 evict하면서 recurrent state를 유지하면 심한 반복 루프에 빠진다. 원인은 zero 초기 linear state가 경계 토큰을 sink key와 non-zero sink value로 만드는데, state를 이어받으면 이 sink가 사라지기 때문이다. ReSink는 경계 토큰만 zero state에서 평가해 이 문제를 해결한다.",
+      "key_points": [
+        "9개 hybrid family를 분석한 결과, short-conv나 recurrent state를 eviction 경계 너머로 넘기면 sink가 사라지고, zero-value virtual sink도 hybrid 모델에서는 state drift를 일으킨다.",
+        "ReSink는 추가 KV slot이나 special token 없이 latency overhead 0.7% 미만으로 동작하며, 7개 eviction 정책, 3개 sparse router, long-video QA, mid-CoT reasoning에서 기존 sink 기법보다 일관되게 좋았다.",
+        "training-free 방식이라 수정하지 않은 vLLM과 SGLang에 바로 붙일 수 있지만, KV eviction을 쓰는 hybrid 모델 서빙 환경에만 해당한다."
+      ],
+      "efficiency": "hybrid 모델에서 KV eviction으로 메모리를 묶어 두면서도 반복 루프 없이 1M 토큰까지 생성할 수 있고 valid goodput이 크게 좋아지며, 추가 비용은 latency 0.7% 미만이다.",
+      "tags": [
+        "kv-cache-eviction",
+        "hybrid-models",
+        "attention-sink",
+        "long-context"
+      ]
+    },
+    {
+      "id": "arxiv:2612.33656",
+      "title": "Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality",
+      "url": "https://arxiv.org/abs/2612.33656",
+      "category": "LLM",
+      "published": "2026-12-22",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 115,
+        "github_stars": 4
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.33656",
+        "hf": "https://huggingface.co/papers/2612.33656",
+        "code": "https://github.com/GigaCode-AI/MegaCode-Embeddings"
+      },
+      "media": null,
+      "headline": "code retrieval 벤치마크는 정답 구현을 negative로 처리하며, LLM judge로 재평가하면 0.5B embedding이 8B를 이긴다",
+      "tldr": "code retrieval 벤치마크는 유효한 대체 구현을 negative로 취급해 모델 성능을 과소평가한다. 저자들은 단일 LLM judge가 top-10 후보를 다시 라벨링하는 통일 프로토콜을 제안하고, LLM이 감독한 reranker로 193M쌍 규모의 MegaCode 데이터셋을 만들어 embedding 모델을 학습했다.",
+      "key_points": [
+        "6개 벤치마크의 11,861개 query-code 쌍을 감사한 결과, GPT-5.4가 relevant로 판정한 후보 중 58.9~92.6%가 원래 positive 라벨에 없었다.",
+        "MegaCode(193M positive pair, 기존 curated corpus보다 약 10배)로 0.5B~7B 모델을 contrastive learning으로 학습했고, 0.5B 모델이 최대 8B인 기존 open embedding보다 평균 MRR@10이 높았으며 7B 모델은 최강 baseline보다 4.6점 높았다.",
+        "결과는 LLM judge 기반 프로토콜에서 나온 것이어서 judge 모델의 편향에 영향을 받을 수 있다."
+      ],
+      "efficiency": "고품질 데이터로 학습하면 0.5B embedding 모델이 최대 8B급 baseline을 넘어서므로, code search 서빙 모델을 최대 16배가량 작게 만들 수 있음을 시사한다.",
+      "tags": [
+        "code-retrieval",
+        "embeddings",
+        "benchmark-audit",
+        "data-curation"
+      ]
+    },
+    {
+      "id": "arxiv:2612.32044",
+      "title": "Concentrated Gradients Amplify Forgetting: Dominant-direction Projection for Continual Multimodal Learning",
+      "url": "https://arxiv.org/abs/2612.32044",
+      "category": "VLM",
+      "published": "2026-12-24",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 64,
+        "github_stars": 67
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.32044",
+        "hf": "https://huggingface.co/papers/2612.32044",
+        "code": "https://github.com/AMAP-ML/DiGPro"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/66f3800367e707182cfabc92/5P4typmJTZJdez6CN9BWY.mp4"
+      },
+      "headline": "DiGPro는 최근 gradient의 dominant direction을 줄여 LoRA 기반 MLLM continual learning의 forgetting을 낮춘다",
+      "tldr": "LoRA 기반 multimodal continual instruction tuning에서는 업데이트가 여러 task가 공유하는 민감한 파라미터에 집중될 때 forgetting이 커진다. 이 집중은 최근 gradient의 dominant direction에 나타나므로, DiGPro는 이 방향의 성분을 줄여 forgetting을 낮춘다.",
+      "key_points": [
+        "diagonal Fisher 분석 결과, 업데이트를 좁은 파라미터 부분집합에 몰아넣는 task가 이전 task가 의존하는 파라미터와 크게 간섭한다.",
+        "DiGPro는 최근 gradient 방향을 짧은 buffer에 저장하고, adaptive rank로 dominant subspace를 뽑은 뒤 매 optimizer step마다 그 평행 성분을 감쇠시킨다.",
+        "cross-modal 및 vision-centric 벤치마크에서 forgetting을 일관되게 줄였다고 하지만, abstract에는 구체적인 수치가 없다."
+      ],
+      "efficiency": "이전 task 데이터나 저장된 subspace 없이 현재 gradient 이력만 쓰므로 replay 메모리와 저장 비용이 들지 않으며, 계산 overhead 수치는 제시되지 않았다.",
+      "tags": [
+        "continual-learning",
+        "lora",
+        "mllm",
+        "gradient-projection"
+      ]
+    }
+  ]
+}
