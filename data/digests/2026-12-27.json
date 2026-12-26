@@ -1,0 +1,187 @@
+{
+  "date": "2026-12-27",
+  "generated_at": "2026-12-26T06:09:29+00:00",
+  "candidates": {
+    "hackernews": 30,
+    "hf_daily": 60,
+    "arxiv": 20
+  },
+  "usage": {
+    "input_tokens": 19512,
+    "output_tokens": 3968,
+    "calls": 2,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "items": [
+    {
+      "id": "hn:50999634",
+      "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+      "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+      "category": "LLM",
+      "published": "2026-12-22",
+      "sources": [
+        "hackernews"
+      ],
+      "signals": {
+        "hn_points": 721,
+        "hn_comments": 119
+      },
+      "links": {
+        "hn": "https://news.ycombinator.com/item?id=50999634"
+      },
+      "media": {
+        "type": "image",
+        "url": "https://static.simonwillison.net/static/2026/alex-pelican.jpeg"
+      },
+      "headline": "Anthropic이 Claude Sonnet 5.6과 Opus 5.6을 공개했고, 차기 Opus부터 LLM pretraining 연구 지원을 막겠다고 해 반발을 사고 있다",
+      "tldr": "Anthropic이 기존 모델과 같은 가격에 Sonnet 5.6과 Opus 5.6을 내놓았고, 연휴 기간 구독자에게 사용량 한도 2배와 무료 리셋을 제공한다. 그러나 같은 시기에 'compute multiplier' 발견을 막기 위해 차기 Opus부터 LLM pretraining 연구를 차단하겠다고 발표했다. 이 때문에 'NO CLAUDE' 라이선스가 퍼지는 등 거센 반발이 일었다.",
+      "key_points": [
+        "Anthropic은 같은 compute로 더 강한 모델을 만드는 알고리즘(compute multiplier) 발견을 위험 요소로 보고 외부 사용자의 pretraining 연구를 차단하지만, 내부 연구용 모델에는 이 제한이 없다.",
+        "Simon Willison의 정성 테스트에서 Opus 5.6은 소리를 이미지로 렌더링한 뒤 vision 입력으로 음량을 점검했고, 벤치마크 우위는 Anthropic 자체 발표에만 근거한다.",
+        "Sonnet 5.6은 무료 tier로 배포돼 무료로 쓸 수 있는 모델 중 최상위로 평가되며, Anthropic 측 'Anthropic만 제외하는' MITNC-1.0 라이선스는 11,000개 저장소에 등장했다고 한다."
+      ],
+      "efficiency": "효율화 연구 자체는 아니지만, compute multiplier처럼 효율적 학습 알고리즘을 찾는 pretraining 연구에 차기 Opus를 쓸 수 없게 될 수 있다는 점이 efficient LLM 연구자에게 직접 영향을 준다.",
+      "tags": [
+        "frontier-models",
+        "ai-policy",
+        "claude"
+      ]
+    },
+    {
+      "id": "arxiv:2612.41291",
+      "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+      "url": "https://arxiv.org/abs/2612.41291",
+      "category": "LLM",
+      "published": "2026-12-25",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 134,
+        "github_stars": 16
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.41291",
+        "hf": "https://huggingface.co/papers/2612.41291",
+        "code": "https://github.com/suyoumo/3DGameAgentBench"
+      },
+      "media": {
+        "type": "video",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/65fd457ee5dc5b0ec1dfd845/XYasmXfI5TD1rqUj9FpCz.mp4"
+      },
+      "headline": "최종 요청만 테스트하면 놓치는 회귀를 잡는 다중 턴 3D 게임 코딩 agent 벤치마크",
+      "tldr": "사용자가 요구사항을 추가·수정·철회하는 다중 턴 대화에서는 최신 요청만 테스트하면 기존 기능이 깨진 것을 놓친다. 이 벤치마크는 65개 브라우저 3D 게임과 529개 요청을 따라가며, 요청 이력을 바탕으로 각 빌드에서 무엇을 테스트하고 어떤 결과를 기대할지 정한다. 최종 턴 테스트를 모두 통과한 빌드 중 절반 가까이가 이전 요구사항 테스트에서 실패했다.",
+      "key_points": [
+        "요청 이력을 기준으로 아직 유효한 이전 요구사항까지 테스트하고, 테스트를 여러 빌드에 걸쳐 재실행해 실패가 처음 나타난 시점과 변경 사항이 유지되는지를 추적한다.",
+        "최종 턴 테스트를 모두 통과한 53개 빌드 중 25개가 이전 테스트에서 실패했고, 25개 agent 구성 중 상위 1·2위의 순위가 뒤바뀌었다.",
+        "19개 규칙 변경 연구에서는 76회 실행 중 72회가 새 규칙을 따랐고 이후에도 유지돼, 회귀는 규칙 변경보다 기존 기능 쪽에서 주로 생긴다."
+      ],
+      "efficiency": "효율화 연구는 아니지만, agent 평가에서 최종 턴 테스트만 쓰면 순위가 왜곡될 수 있으므로 회귀 테스트를 포함해야 한다는 점을 보여준다.",
+      "tags": [
+        "coding-agents",
+        "benchmark",
+        "multi-turn"
+      ]
+    },
+    {
+      "id": "arxiv:2612.41450",
+      "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+      "url": "https://arxiv.org/abs/2612.41450",
+      "category": "LLM",
+      "published": "2026-12-25",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 103,
+        "github_stars": 19
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.41450",
+        "hf": "https://huggingface.co/papers/2612.41450",
+        "code": "https://github.com/AgentExams/RSIBench"
+      },
+      "media": null,
+      "headline": "Claude Opus 5는 자기 harness를 개선해 held-out 과제에서 +8.33pp를 얻었지만 GPT-5.5는 +0.55pp에 그쳤다",
+      "tldr": "RSIBench는 모델 weight를 고정한 채 agent가 task trajectory를 보고 자신의 오픈소스 Pi harness를 반복 수정할 수 있는지 측정한다. 학습 과제에서 성능이 오른 수정만 채택하고, 최종 harness는 held-out 과제로 평가한다. 7개 모델을 4개 도메인 100개 과제에서 평가한 결과 모델 간 차이가 컸다.",
+      "key_points": [
+        "학습 과제 성능을 올린 harness 수정만 채택하는 반복 루프를 돌리고, 최종 harness와 초기 harness의 held-out 점수 차이를 'RSI lift'로 정의한다.",
+        "Claude Opus 5의 RSI lift는 +8.33pp였지만, GPT-5.5는 전체 +0.55pp에 그쳤고 Science 도메인에서는 학습 과제가 개선되는 동안 held-out 점수가 8.33pp 떨어졌다.",
+        "도메인 간 전이는 source-target 조합마다 달라, 학습 과제 성능만으로 harness 개선을 판단하면 과적합을 놓칠 수 있다."
+      ],
+      "efficiency": "weight 업데이트 없이 harness만 바꿔 성능을 끌어올리는 저비용 개선 경로를 보여주지만, 효과는 모델에 따라 크게 다르다.",
+      "tags": [
+        "agent-harness",
+        "self-improvement",
+        "benchmark"
+      ]
+    },
+    {
+      "id": "arxiv:2612.31362",
+      "title": "Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges",
+      "url": "https://arxiv.org/abs/2612.31362",
+      "category": "VLM",
+      "published": "2026-12-22",
+      "sources": [
+        "hf_daily"
+      ],
+      "signals": {
+        "hf_upvotes": 157,
+        "github_stars": 47
+      },
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.31362",
+        "hf": "https://huggingface.co/papers/2612.31362",
+        "code": "https://github.com/spatial-agi/awesome-spatial-intelligence"
+      },
+      "media": {
+        "type": "image",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/64c139d867eff857ea51caa8/lHhasSjr4YGT_7PbU89XT.jpeg"
+      },
+      "headline": "spatial intelligence의 표현, 인식, 생성, 응용, 과제를 다섯 부분으로 정리한 handbook 형식의 survey",
+      "tldr": "agent가 환경을 인식하고 표현하며 추론하고 행동하게 하는 spatial intelligence를 CV, NLP, 3D/4D, robotics, 인지 추론에 걸쳐 체계적으로 정리했다. 동기와 정의, spatially aware representation, perception부터 generation까지의 파이프라인, 응용, 향후 과제의 다섯 부분으로 구성된다.",
+      "key_points": [
+        "2D·3D·4D·언어·오디오 등 단일 모달리티별 표현과 이들 사이의 cross-modal alignment를 기초로 정리한다.",
+        "perception(detection, segmentation), reasoning(symbolic, geometric, LLM-driven), generation(scene, video, world synthesis)을 하나의 파이프라인으로 묶어 다루며, 정량적 결과는 없는 survey다.",
+        "embodied agent, VR/AR, geo-spatial, biomedical 등 응용과 함께 benchmarking 공백과 실제 배포 방향을 논의한다."
+      ],
+      "efficiency": "효율화를 직접 다루지는 않지만, VLA나 embodied 시스템을 설계할 때 표현과 파이프라인 선택지를 살펴보는 참고 자료로 쓸 수 있다.",
+      "tags": [
+        "spatial-intelligence",
+        "survey",
+        "embodied-ai"
+      ]
+    },
+    {
+      "id": "arxiv:2612.40502",
+      "title": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
+      "url": "https://arxiv.org/abs/2612.40502",
+      "category": "LLM",
+      "published": "2026-12-24",
+      "sources": [
+        "arxiv"
+      ],
+      "signals": {},
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.40502"
+      },
+      "media": null,
+      "headline": "모든 layer의 KV를 토큰당 2KB int4 코드 하나로 64-72배 압축하고, 압축된 상태로 바로 attention을 계산한다",
+      "tldr": "Qwen3-4B는 bf16 KV가 토큰당 147KB라서, 24GB GPU에서는 32k 시퀀스를 4개만 동시에 처리할 수 있다. 저자들은 모든 layer의 K/V를 공유 2KB int4 코드로 압축하고, fused Triton kernel에서 bf16으로 풀지 않은 채 attention을 계산한다. 정확도는 bf16 대비 98.8-99.3%를 유지하면서 batch를 21-32배 키웠다.",
+      "key_points": [
+        "각 layer는 공유 코드에서 depth-local cyclic slice만 읽어 layer당 memory traffic을 2.67배 줄이고, weight는 고정한 채 선형 encoder/decoder만 self-distilled KL healing으로 GPU 한 장에서 몇 시간 만에 학습한다.",
+        "Qwen3-4B와 Llama-3.1-8B-Instruct에서 LongBench 8개 과제 기준 bf16의 98.8-99.3%를 유지하고 32k RULER needle retrieval에서는 bf16과 같았으며, SnapKV와 결합하면 정확도 손실 없이 1KB/token(144배)까지 줄어든다.",
+        "결과는 24GB L4 한 장과 4B·8B 모델 기준이며, encoder/decoder를 모델마다 따로 학습해야 한다."
+      ],
+      "efficiency": "KV cache를 64-72배(SnapKV와 결합 시 144배) 줄여 L4 한 장에서 32k 시퀀스 64개를 동시에 처리할 수 있고, peak throughput은 2.0-5.25배, decoding은 FlashDecoding bf16보다 빠르다.",
+      "tags": [
+        "kv-cache-compression",
+        "quantization",
+        "long-context",
+        "inference"
+      ]
+    }
+  ]
+}
